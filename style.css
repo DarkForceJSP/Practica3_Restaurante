@@ -1256,7 +1256,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 .mini-hero h1 { line-height: 1; }
 
 /* Index: portada, historia y menús */
-.hero-inner { min-height: 45.625rem; align-items: start; }
+.hero-inner { min-height: min(100vh, 45.625rem); align-items: start; }
 .hero-copy { padding: 10.5625rem 0 3rem; }
 .hero h1 { line-height: 1.04; }
 .hero h1 br { display: none; }
@@ -1313,7 +1313,7 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
 
 /* Portátil: composición de escritorio con medidas fluidas. */
 @media screen and (min-width: 1001px) and (max-width: 1919px) {
-  .hero-inner { min-height: clamp(625px, 50.694vw, 730px); }
+  .hero-inner { min-height: min(100vh, clamp(625px, 50.694vw, 730px)); }
   .hero-copy { padding-top: clamp(138px, 11.736vw, 169px); }
   .mini-hero { min-height: clamp(264px, 21.528vw, 310px); }
   #story .split, .tasting-preview { gap: clamp(38px, 5.278vw, 76px); }
@@ -1322,7 +1322,7 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
 /* Tableta: medidas del marco de 834 px. */
 @media screen and (min-width: 651px) and (max-width: 1000px) {
   :root { --gutter: clamp(32px, 5.7554vw, 48px); }
-  .hero-inner { min-height: 625px; }
+  .hero-inner { min-height: min(100vh, 625px); }
   .hero-copy { padding-top: 138px; }
   .hero-copy h1 { font-size: clamp(66px, 10.19vw, 85px); }
   .hero-copy em { font-size: clamp(51px, 7.434vw, 62px); }
@@ -1349,8 +1349,12 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
 @media screen and (max-width: 650px) {
   :root { --gutter: clamp(16px, 6.154vw, 24px); --space: 45px; }
   .header-inner { min-height: 61px; }
-  .hero-inner { min-height: 650px; align-items: start; }
-  .hero-copy { flex-shrink: 0; width: calc(100% + var(--gutter)); padding: 320px 0 59px; }
+  .hero {
+    --hero-photo-height: clamp(220px, calc(100vh - 330px), 320px);
+  }
+  .hero-inner { min-height: min(100vh, 650px); align-items: start; }
+  .hero .hero-photo { height: var(--hero-photo-height); }
+  .hero-copy { flex-shrink: 0; width: calc(100% + var(--gutter)); padding: var(--hero-photo-height) 0 59px; }
   .hero-copy p { max-width: calc(100% - var(--gutter)); }
   .hero-copy h1 { font-size: clamp(47px, 16.667vw, 65px); }
   .hero-copy em { font-size: clamp(44px, 15.641vw, 61px); }
