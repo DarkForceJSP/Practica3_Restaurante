@@ -447,7 +447,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 
 #story { scroll-margin-top: var(--story-offset); }
 .story-photo, .preview-photo {
-  width: 100%;
+  width: 94%;
   object-fit: cover;
 }
 /* Index: Our Story */
@@ -475,7 +475,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   font-size: .8125rem;
 }
 .portrait, .brigade img {
-  width: 100%;
+  width: 94%;
   object-fit: cover;
 }
 
@@ -691,7 +691,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 .featured { grid-column: 1 / -1; }
 .dish-photo {
-  width: 100%;
+  width: 94%;
   aspect-ratio: 1.67;
   object-fit: cover;
   border-radius: 8px;
@@ -798,6 +798,8 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 /* Contact: galería y carrusel CSS */
 
 .carousel {
+  max-width: 94%;
+  margin-inline: auto;
   position: relative;
   min-width: 0;
   padding: 0;
