@@ -495,8 +495,11 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 
 .team-index {
-  width: 100%;
+  width: calc(100% - 4.3125rem);
   max-width: 27rem;
+  margin-top: 3rem;
+  margin-right: 4.3125rem;
+  align-self: start;
   justify-self: end;
 
   ul {
@@ -526,6 +529,8 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   }
 
   .team-index {
+    width: 100%;
+    margin: 0;
     justify-self: start;
   }
 }
