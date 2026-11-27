@@ -77,7 +77,6 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   margin-inline: auto;
 }
 .section,
-.mini-hero,
 .hero-inner {
   min-height: 100vh;
 }
@@ -398,6 +397,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 /* Miniportadas de Team, Menu y Contact */
 .mini-hero {
+  min-height: clamp(230px, 24vw, 310px);
   display: flex;
   align-items: center;
 }
@@ -919,6 +919,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   }
   /* Team, Menu y Contact: miniportadas */
   .mini-hero {
+    min-height: 19.375rem;
     align-items: start;
     padding-top: 4.875rem;
   }
