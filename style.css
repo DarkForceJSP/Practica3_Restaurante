@@ -481,6 +481,52 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 
 /* ==================== TEAM (team.html) ==================== */
 
+/* Introducción e índice del equipo */
+.team-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 583fr) minmax(0, 617fr);
+  gap: clamp(24px, 3vw, 54px);
+  align-items: center;
+  margin-bottom: clamp(32px, 4vw, 73px);
+
+  .section-intro {
+    margin-bottom: 0;
+  }
+}
+
+.team-index {
+  width: 100%;
+  max-width: 27rem;
+  justify-self: start;
+
+  ul {
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font: 400 1.75rem/1.1 var(--heading);
+    text-decoration: none;
+  }
+
+  a:hover, a span {
+    color: var(--gold);
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .team-intro {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 /* Chef y perfiles */
 .lead-profile {
   display: grid;
@@ -957,7 +1003,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   .preview-menus div { padding-block: .625rem; }
 
   /* Team: perfiles y brigada */
-  section[aria-labelledby="team-title"] .section-intro { margin-bottom: 3.4375rem; }
+  .team-intro { margin-bottom: 3.4375rem; }
   .lead-profile {
     grid-template-columns: minmax(0, 583fr) minmax(0, 617fr);
     gap: 2.5rem;

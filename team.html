@@ -34,12 +34,23 @@
       </section>
       <section class="section grain" aria-labelledby="team-title">
         <div class="container">
-          <div class="section-intro">
-            <p class="eyebrow"><span>01</span> Meet the team</p>
-            <h2 id="team-title">Meet the people<br>behind Triore.</h2>
-            <p>From the <span class="highlight">kitchen pass</span> to the dining room, our team brings the care of a <span class="highlight">shared table</span> to every service.</p>
+          <div class="team-intro">
+            <div class="section-intro">
+              <p class="eyebrow"><span>01</span> Meet the team</p>
+              <h2 id="team-title">Meet the people<br>behind Triore.</h2>
+              <p>From the <span class="highlight">kitchen pass</span> to the dining room, our team brings the care of a <span class="highlight">shared table</span> to every service.</p>
+            </div>
+
+            <nav class="team-index" aria-label="Explore the team">
+              <p class="small-title">Explore the team</p>
+              <ul>
+                <li><a href="#head-chef">Head chef <span aria-hidden="true">↓</span></a></li>
+                <li><a href="#dining-room-team">Dining room <span aria-hidden="true">↓</span></a></li>
+                <li><a href="#kitchen-brigade">Kitchen brigade <span aria-hidden="true">↓</span></a></li>
+              </ul>
+            </nav>
           </div>
-          <article class="profile lead-profile">
+          <article class="profile lead-profile" id="head-chef">
               <img class="portrait" src="assets/nicolas.png" alt="Nicolás Rivas, head chef & co-founder" loading="lazy" decoding="async">
               <div>
                 <h3>Nicolás Rivas</h3>
@@ -56,7 +67,7 @@
                 <p>Alba leads the brigade during service and develops the <span class="highlight">vegetable courses</span> with growers in the <span class="highlight">Vega de Granada</span>.</p>
               </div>
             </article>
-            <article class="profile">
+            <article class="profile" id="dining-room-team">
               <img class="portrait" src="assets/irene.png" alt="Irene Salas, head sommelier" loading="lazy" decoding="async">
               <div>
                 <h3>Irene Salas</h3>
@@ -75,7 +86,7 @@
           </div>
         </div>
       </section>
-      <section class="section dark grain" aria-labelledby="brigade-title">
+      <section class="section dark grain" id="kitchen-brigade" aria-labelledby="brigade-title">
         <div class="container">
           <p class="eyebrow"><span>02</span> The kitchen brigade</p>
           <h2 id="brigade-title">The team behind the pass.</h2>
