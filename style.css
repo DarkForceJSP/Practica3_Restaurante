@@ -76,11 +76,6 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
 }
-.section,
-.hero-inner {
-  min-height: 100vh;
-}
-
 .section { padding-block: var(--space); }
 .dark {
   background-color: var(--ink);
@@ -1238,6 +1233,153 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 @media screen and (max-width: 360px) {
   :root { --gutter: 14px; }
   .tasting-card { padding-inline: 14px; }
+}
+
+/* ==================== MEDIDAS DEL MOCKUP ==================== */
+/* Escritorio Full HD es la referencia. Portátil, tableta y móvil adaptan el espacio disponible. */
+
+:root {
+  --space: 4.75rem;
+  --gutter: clamp(48px, 6.944vw, 100px);
+}
+
+.section-intro { gap: .75rem; }
+.eyebrow { gap: .5625rem; }
+.footer { padding-block: 3rem 2.25rem; }
+.carousel { margin-inline: 0 auto; }
+.mini-hero { align-items: start; padding-top: 4.875rem; }
+.mini-hero h1 { line-height: 1; }
+
+/* Index: portada, historia y menús */
+.hero-inner { min-height: 45.625rem; align-items: start; }
+.hero-copy { padding: 10.5625rem 0 3rem; }
+.hero h1 { line-height: 1.04; }
+.hero h1 br { display: none; }
+.hero-copy em { display: block; margin-top: .4375rem; }
+.hero-copy p { max-width: 23.5rem; margin-block: .4375rem; }
+#story { padding-block: 6rem; }
+#story .section-copy { gap: 1.125rem; }
+#story .split { grid-template-columns: minmax(0, 570fr) minmax(0, 594fr); gap: 4.75rem; }
+.story-photo { aspect-ratio: 594 / 480; }
+.photo-label { margin-top: .75rem; }
+section[aria-labelledby="dining-title"] { padding-block: 5rem; }
+.tasting-preview { grid-template-columns: minmax(0, 594fr) minmax(0, 570fr); gap: 4.75rem; }
+.tasting-preview .section-copy { gap: .9375rem; }
+.preview-photo { aspect-ratio: 594 / 462; }
+
+/* Team: índice, perfiles y brigada */
+.team-intro { margin-bottom: 3.4375rem; }
+.team-intro .section-intro { margin-bottom: 0; }
+.team-index a { min-height: 3.5rem; padding-block: .625rem; }
+.lead-profile { grid-template-columns: minmax(0, 583fr) minmax(0, 617fr); gap: 2.5rem; padding-bottom: 3.75rem; margin-bottom: 3.75rem; }
+.lead-profile .portrait { aspect-ratio: 583 / 490; }
+.team-grid { gap: 1.5rem; }
+.team-grid .portrait { aspect-ratio: 397 / 421; margin-bottom: 1.25rem; }
+#brigade-title { margin-top: 1.125rem; }
+.brigade { margin-top: 1.125rem; }
+.brigade img { aspect-ratio: 1240 / 570; }
+
+/* Menu: carta, guía de alérgenos y platos */
+section[aria-labelledby="tasting-title"] .section-intro { margin-bottom: 2.375rem; }
+.tasting-grid { gap: 1.375rem; margin-block: 2.375rem; }
+.menu-note { margin-bottom: 2.375rem; }
+#signatures-title { margin-top: 2.375rem; }
+.dish-grid { gap: 2.75rem 1.375rem; margin-top: 2.375rem; }
+
+/* Contact: reserva, mapa y galería */
+.contact-grid { grid-template-columns: minmax(0, 494fr) minmax(0, 694fr); gap: 3.25rem; }
+.contact-grid .section-copy { gap: .8125rem; }
+.reservation { padding: 2.0625rem; }
+.fields { gap: 1.125rem 1rem; margin-block: 1.125rem; }
+.fields input, .fields select, .fields textarea { min-height: 3.0625rem; }
+.location-section { padding-block: 4.125rem; }
+.location-grid { grid-template-columns: minmax(0, 340fr) minmax(0, 864fr); gap: 2.25rem; }
+.location-grid .section-copy { gap: 1rem; }
+.location-map { aspect-ratio: 864 / 400; }
+section[aria-labelledby="gallery-title"] { padding-block: 4.5rem 4.625rem; }
+section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bottom: 1.625rem; }
+
+/* Full HD: marco de escritorio de 1440 px escalado a 1920 px. */
+@media screen and (min-width: 1920px) {
+  :root { --gutter: 6.25rem; }
+  .home-header .header-inner { min-height: 6.25rem; }
+  .home-header .brand img { width: 7rem; height: 3.875rem; }
+}
+
+/* Portátil: composición de escritorio con medidas fluidas. */
+@media screen and (min-width: 1001px) and (max-width: 1919px) {
+  .hero-inner { min-height: clamp(625px, 50.694vw, 730px); }
+  .hero-copy { padding-top: clamp(138px, 11.736vw, 169px); }
+  .mini-hero { min-height: clamp(264px, 21.528vw, 310px); }
+  #story .split, .tasting-preview { gap: clamp(38px, 5.278vw, 76px); }
+}
+
+/* Tableta: medidas del marco de 834 px. */
+@media screen and (min-width: 651px) and (max-width: 1000px) {
+  :root { --gutter: clamp(32px, 5.7554vw, 48px); }
+  .hero-inner { min-height: 625px; }
+  .hero-copy { padding-top: 138px; }
+  .hero-copy h1 { font-size: clamp(66px, 10.19vw, 85px); }
+  .hero-copy em { font-size: clamp(51px, 7.434vw, 62px); }
+  .hero-copy p { max-width: 285px; }
+  .mini-hero { min-height: 264px; padding-top: 76px; }
+  .mini-hero h1 { font-size: 83px; }
+  #story .split, .tasting-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px; }
+  .story-photo { aspect-ratio: 350 / 365; }
+  .preview-photo { aspect-ratio: 350 / 360; }
+  #story-title { font-size: clamp(49px, 8.154vw, 68px); }
+  #dining-title { font-size: clamp(47px, 7.194vw, 60px); }
+  #team-title, #tasting-title, #contact-title { font-size: clamp(62px, 10.31vw, 86px); }
+  .team-intro { grid-template-columns: 1fr; gap: 38px; }
+  .team-index { width: 100%; margin: 0; justify-self: start; }
+  .lead-profile { grid-template-columns: minmax(0, 347fr) minmax(0, 351fr); }
+  .lead-profile .portrait { aspect-ratio: 347 / 490; }
+  .team-grid .portrait { aspect-ratio: 230 / 244; }
+  .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+  .location-grid { grid-template-columns: minmax(0, 260fr) minmax(0, 442fr); }
+  .location-map { aspect-ratio: 442 / 330; }
+}
+
+/* Móvil: medidas del marco de 390 px. */
+@media screen and (max-width: 650px) {
+  :root { --gutter: clamp(16px, 6.154vw, 24px); --space: 45px; }
+  .header-inner { min-height: 61px; }
+  .hero-inner { min-height: 650px; align-items: start; }
+  .hero-copy { width: calc(100% + var(--gutter)); padding: 320px 0 59px; }
+  .hero-copy p { max-width: calc(100% - var(--gutter)); }
+  .hero-copy h1 { font-size: clamp(47px, 16.667vw, 65px); }
+  .hero-copy em { font-size: clamp(44px, 15.641vw, 61px); }
+  .mini-hero { min-height: 230px; align-items: start; padding: 120px 0 24px; }
+  .mini-hero h1 { font-size: 65px; }
+  #story { padding-block: 54px; }
+  section[aria-labelledby="dining-title"] { padding-block: 50px; }
+  #story .split, .tasting-preview { grid-template-columns: 1fr; gap: 28px; }
+  #story-title { font-size: 59px; }
+  #dining-title { font-size: clamp(47px, 14.615vw, 57px); }
+  .story-photo { aspect-ratio: 342 / 260; }
+  .tasting-preview .preview-photo { aspect-ratio: 342 / 252; justify-self: center; }
+  .team-intro { gap: 25px; margin-bottom: 40px; }
+  .lead-profile { grid-template-columns: 1fr; gap: 40px; padding-bottom: 36px; margin-bottom: 36px; }
+  .lead-profile .portrait { aspect-ratio: 342 / 360; }
+  .team-grid { gap: 32px; }
+  .team-grid .portrait { aspect-ratio: 342 / 270; }
+  #brigade-title { font-size: 44px; }
+  .brigade img { aspect-ratio: 342 / 225; }
+  section[aria-labelledby="tasting-title"] .section-intro { margin-bottom: 25px; }
+  .tasting-grid { margin-block: 25px; }
+  .menu-note { margin-bottom: 25px; }
+  #tasting-title { font-size: 51px; }
+  #signatures-title { font-size: 46px; margin-top: 25px; }
+  .dish-grid { margin-top: 25px; gap: 38px; }
+  .contact-grid, .location-grid { grid-template-columns: 1fr; }
+  .contact-grid { gap: 38px; }
+  .location-grid { gap: 26px; }
+  .reservation { padding: 19px; }
+  .location-section { padding-block: 45px; }
+  .location-map { aspect-ratio: 342 / 285; }
+  section[aria-labelledby="gallery-title"] { padding-block: 46px 48px; }
+  .gallery-photo { aspect-ratio: 342 / 230; }
+  .footer-info { gap: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
