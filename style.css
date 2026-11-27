@@ -32,7 +32,6 @@ button, input, select, textarea { font: inherit; }
   --body: "Inter", Arial, sans-serif;
   --gutter: clamp(20px, 2.22vw, 42px);
   --space: clamp(52px, 6.67vw, 96px);
-  --hero-height: clamp(625px, 50.7vw, 730px);
   --compact-nav-height: 62px;
   --compact-logo-width: 82px;
   --compact-logo-height: 45px;
@@ -77,6 +76,12 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
 }
+.section,
+.mini-hero,
+.hero-inner {
+  min-height: 100vh;
+}
+
 .section { padding-block: var(--space); }
 .dark {
   background-color: var(--ink);
@@ -393,7 +398,6 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 /* Miniportadas de Team, Menu y Contact */
 .mini-hero {
-  min-height: clamp(230px, 24vw, 310px);
   display: flex;
   align-items: center;
 }
@@ -408,7 +412,6 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 
 /* Hero y enlace a Our Story */
 .hero-inner {
-  min-height: var(--hero-height);
   display: flex;
   align-items: center;
   position: relative;
@@ -870,7 +873,6 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
     font-size: min(1.111111vw, 22.5px);
     --gutter: 6.25rem;
     --space: 4.75rem;
-    --hero-height: 45.625rem;
     --compact-nav-height: 3.875rem;
     --compact-logo-width: 5.125rem;
     --compact-logo-height: 2.8125rem;
@@ -917,7 +919,6 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   }
   /* Team, Menu y Contact: miniportadas */
   .mini-hero {
-    min-height: 19.375rem;
     align-items: start;
     padding-top: 4.875rem;
   }
@@ -1098,7 +1099,6 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 @media screen and (max-width: 650px) {
   :root {
     --gutter: 16px;
-    --hero-height: 650px;
   }
   .header-inner { min-height: 64px; }
   .section-copy, .section-intro { gap: 12px; }
