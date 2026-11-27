@@ -864,6 +864,11 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   font-size: .6875rem;
   font-weight: 600;
 }
+/* El foco de las flechas queda a la altura de los controles. */
+.carousel .slide-choice {
+  left: 16px;
+  bottom: 32px;
+}
 .slide-choice:focus-visible ~ .viewport {
   outline: 2px solid var(--light-gold);
   outline-offset: 4px;
