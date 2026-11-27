@@ -401,10 +401,11 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   display: flex;
   align-items: center;
 }
-.mini-hero::after { background: linear-gradient(90deg, var(--black) 32%, #101010a3 47%, #10101036 63%, transparent 80%); }
+/* La foto se funde con el fondo desde su propio borde. */
 .mini-hero .hero-photo {
   width: 70%;
   object-position: center 38%;
+  mask-image: linear-gradient(90deg, transparent 0%, #0005 17%, #000b 31%, #000 55%);
 }
 .mini-hero h1 { font-size: clamp(4rem, 7.8vw, 7rem); }
 
@@ -1125,6 +1126,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   .mini-hero .hero-photo {
     width: 100%;
     object-position: center;
+    mask-image: none;
   }
   .mini-hero::after { background: linear-gradient(180deg,transparent 25%,#10101040 46%,#101010f5 100%); }
   /* Index: historia y menús */
