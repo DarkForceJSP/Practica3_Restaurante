@@ -401,7 +401,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   display: flex;
   align-items: center;
 }
-.mini-hero::after { background: linear-gradient(90deg,#101010 27%,#101010a3 50%,#10101016 86%); }
+.mini-hero::after { background: linear-gradient(90deg, var(--black) 32%, #101010a3 47%, #10101036 63%, transparent 80%); }
 .mini-hero .hero-photo {
   width: 70%;
   object-position: center 38%;
