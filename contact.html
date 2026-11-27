@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find Triore in Granada, explore the restaurant gallery and try the reservation form.">
+    <title>Contact · Triore</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/burguer.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Triore home"><img src="assets/logo.svg" width="112" height="62" alt="Triore"></a>
+        <button class="menu-toggle" type="button" id="nav-icon" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
+          <ul>
+            <li><a href="index.html">Home<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="team.html">Team<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="menu.html">Menu<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="contact.html" aria-current="page">Contact<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+          <a class="btn btn-outline" href="contact.html#reservation">Book a table<span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="mini-hero" aria-labelledby="page-title">
+        <img class="hero-photo" src="assets/contact-hero.png" alt="A candlelit table for two beside an arched window" loading="eager" decoding="async">
+        <div class="container"><h1 id="page-title">Contact</h1></div>
+      </section>
+      <section class="section grain" aria-labelledby="contact-title">
+        <div class="container contact-grid">
+          <div class="section-copy">
+            <p class="eyebrow"><span>01</span> Dinner reservations</p>
+            <h2 id="contact-title">Join us<br>for dinner.</h2>
+            <p>For special occasions, <span class="highlight">groups of seven or more</span>, or <span class="highlight">accessibility requests</span>, reach us directly.</p>
+            <dl class="contact-details">
+              <dt>Address</dt><dd>12 Calle del Laurel<br>18009 Granada, Spain</dd>
+              <dt>Dinner service</dt><dd>Wednesday–Saturday · 19:00–23:00<br>Last seating at 21:00</dd>
+              <dt>Reservations</dt><dd><a href="mailto:reservations@triore.example">reservations@triore.example</a><br><a href="tel:+34958000000">+34 958 000 000</a></dd>
+            </dl>
+          </div>
+          <!-- Static classroom prototype. Fields have no name, so personal details stay out of the URL. -->
+          <form class="reservation" id="reservation" action="#reservation" method="get" aria-labelledby="reservation-title">
+            <h2 id="reservation-title">Reserve a table</h2>
+            <p>Fields marked * are <span class="highlight">required</span>.</p>
+            <div class="fields">
+              <div class="form-field"><label for="guest">Full name *</label><input id="guest" type="text" placeholder="Enter your name" autocomplete="name" required></div>
+              <div class="form-field"><label for="email">Email address *</label><input id="email" type="email" placeholder="name@example.com" autocomplete="email" required></div>
+              <div class="form-field"><label for="date">Date *</label><input id="date" type="date" required></div>
+              <div class="form-field"><label for="time">Time *</label><select id="time" required><option value="">Choose a time</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+              <div class="form-field wide"><label for="guests">Party size *</label><select id="guests" required><option value="">Select number of guests</option><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select></div>
+              <div class="form-field wide"><label for="requests">Dietary requirements or requests</label><textarea id="requests" rows="2" placeholder="Optional"></textarea></div>
+            </div>
+            <button class="btn" type="submit">Request reservation <span aria-hidden="true">↗</span></button>
+            <p class="form-note">Demo form. No reservation request is sent.</p>
+          </form>
+        </div>
+      </section>
+      <section class="section grain location-section" aria-labelledby="location-title">
+        <div class="container location-grid">
+          <div class="section-copy">
+            <p class="eyebrow"><span>02</span> Location</p>
+            <h2 id="location-title">Find us</h2>
+            <p>Triore brings <span class="highlight">seasonal Andalusian dining</span> to the heart of <span class="highlight">Granada</span>.</p>
+            <div class="address">
+              <strong class="small-title">Triore Restaurant</strong>
+              <p>12 Calle del Laurel<br>18009 Granada, Spain</p>
+            </div>
+            <p>Wednesday–Saturday · 19:00–23:00</p>
+          </div>
+          <figure>
+            <img class="location-map" src="assets/map.svg" alt="Illustrative street map with a pin for Triore in Granada" loading="lazy" decoding="async">
+            <figcaption class="map-caption">Illustrative map · Granada, Spain</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section dark grain" aria-labelledby="gallery-title">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow"><span>03</span> Photo gallery</p>
+            <h2 id="gallery-title">Inside Triore</h2>
+            <p>A look at the <span class="highlight">dining room</span> and the <span class="highlight">people behind each service</span>.</p>
+          </div>
+          <div class="carousel" role="group" aria-label="Restaurant photo gallery">
+            <input class="sr-only slide-choice" type="radio" name="slide" id="slide1" aria-label="Show The dining room" checked>
+            <input class="sr-only slide-choice" type="radio" name="slide" id="slide2" aria-label="Show A table for two">
+            <input class="sr-only slide-choice" type="radio" name="slide" id="slide3" aria-label="Show Behind the pass">
+            <input class="sr-only slide-choice" type="radio" name="slide" id="slide4" aria-label="Show The wine cellar">
+            <input class="sr-only slide-choice" type="radio" name="slide" id="slide5" aria-label="Show A seat by the bar">
+            <input class="sr-only slide-choice" type="radio" name="slide" id="slide6" aria-label="Show Ready for service">
+            <div class="viewport">
+              <div class="slider">
+                <figure class="slide slide1">
+                  <img class="gallery-photo" src="assets/gallery-dining.png" alt="Candlelit dining room with stone arches" loading="lazy" decoding="async">
+                  <figcaption><h3>The dining room</h3><p>Stone arches and <span class="highlight">candlelit tables</span>.</p></figcaption>
+                </figure>
+                <figure class="slide slide2">
+                  <img class="gallery-photo" src="assets/contact-hero.png" alt="A candlelit table for two beside an arched window" loading="lazy" decoding="async">
+                  <figcaption><h3>A table for two</h3><p>An evening setting beside the <span class="highlight">arched window</span>.</p></figcaption>
+                </figure>
+                <figure class="slide slide3">
+                  <img class="gallery-photo" src="assets/gallery-kitchen.png" alt="Chefs finishing a dish before service" loading="lazy" decoding="async">
+                  <figcaption><h3>Behind the pass</h3><p>The kitchen team putting the <span class="highlight">finishing touches</span> on a dish.</p></figcaption>
+                </figure>
+                <figure class="slide slide4">
+                  <img class="gallery-photo" src="assets/cellar.png" alt="The restaurant's wine cellar" loading="lazy" decoding="async">
+                  <figcaption><h3>The wine cellar</h3><p><span class="highlight">Spanish wines</span> stored beneath the original stone arches.</p></figcaption>
+                </figure>
+                <figure class="slide slide5">
+                  <img class="gallery-photo" src="assets/bar.png" alt="A dark stone bar and upholstered stools" loading="lazy" decoding="async">
+                  <figcaption><h3>A seat by the bar</h3><p>A quiet spot for <span class="highlight">an aperitif</span> before dinner.</p></figcaption>
+                </figure>
+                <figure class="slide slide6">
+                  <img class="gallery-photo" src="assets/service.png" alt="Linen and table settings ready for service" loading="lazy" decoding="async">
+                  <figcaption><h3>Ready for service</h3><p>The dining room set for <span class="highlight">the evening ahead</span>.</p></figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="slide-controls controls1">
+              <label class="arrow" for="slide6" title="Previous image"><span aria-hidden="true">‹</span><span class="sr-only">Previous image</span></label>
+              <span class="slide-count">01 / 06</span>
+              <label class="arrow" for="slide2" title="Next image"><span aria-hidden="true">›</span><span class="sr-only">Next image</span></label>
+            </div>
+            <div class="slide-controls controls2">
+              <label class="arrow" for="slide1" title="Previous image"><span aria-hidden="true">‹</span><span class="sr-only">Previous image</span></label>
+              <span class="slide-count">02 / 06</span>
+              <label class="arrow" for="slide3" title="Next image"><span aria-hidden="true">›</span><span class="sr-only">Next image</span></label>
+            </div>
+            <div class="slide-controls controls3">
+              <label class="arrow" for="slide2" title="Previous image"><span aria-hidden="true">‹</span><span class="sr-only">Previous image</span></label>
+              <span class="slide-count">03 / 06</span>
+              <label class="arrow" for="slide4" title="Next image"><span aria-hidden="true">›</span><span class="sr-only">Next image</span></label>
+            </div>
+            <div class="slide-controls controls4">
+              <label class="arrow" for="slide3" title="Previous image"><span aria-hidden="true">‹</span><span class="sr-only">Previous image</span></label>
+              <span class="slide-count">04 / 06</span>
+              <label class="arrow" for="slide5" title="Next image"><span aria-hidden="true">›</span><span class="sr-only">Next image</span></label>
+            </div>
+            <div class="slide-controls controls5">
+              <label class="arrow" for="slide4" title="Previous image"><span aria-hidden="true">‹</span><span class="sr-only">Previous image</span></label>
+              <span class="slide-count">05 / 06</span>
+              <label class="arrow" for="slide6" title="Next image"><span aria-hidden="true">›</span><span class="sr-only">Next image</span></label>
+            </div>
+            <div class="slide-controls controls6">
+              <label class="arrow" for="slide5" title="Previous image"><span aria-hidden="true">‹</span><span class="sr-only">Previous image</span></label>
+              <span class="slide-count">06 / 06</span>
+              <label class="arrow" for="slide1" title="Next image"><span aria-hidden="true">›</span><span class="sr-only">Next image</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer dark">
+      <div class="container">
+        <div class="footer-info">
+          <div class="footer-brand">
+            <a href="index.html" aria-label="Triore home"><img src="assets/logo.svg" width="112" height="62" alt="Triore"></a>
+            <p>Seasonal Andalusian tasting menus</p>
+          </div>
+          <div>
+            <h2 class="small-title">Visit us</h2>
+            <p>Granada, Spain · Wed–Sat, 19:00–23:00</p>
+          </div>
+          <a class="btn btn-outline" href="contact.html#reservation">Book a table<span aria-hidden="true">↗</span></a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <p class="copyright">© Triore Restaurant</p>
+        
+      </div>
+    </footer>
+  </body>
+</html>

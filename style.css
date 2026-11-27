@@ -1,0 +1,1186 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap");
+
+/* ==================== ESTILOS COMPARTIDOS ==================== */
+
+/* Reset y variables */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+button, input, select, textarea { font: inherit; }
+
+:root {
+  --paper: #eff4f1;
+  --ink: #272d2c;
+  --black: #101010;
+  --gold: #785831;
+  --light-gold: #d6b27b;
+  --line: #272d2c38;
+  --light-line: #eff4f146;
+  --heading: "Instrument Serif", Georgia, serif;
+  --body: "Inter", Arial, sans-serif;
+  --gutter: clamp(20px, 2.22vw, 42px);
+  --space: clamp(52px, 6.67vw, 96px);
+  --hero-height: clamp(625px, 50.7vw, 730px);
+  --compact-nav-height: 62px;
+  --compact-logo-width: 82px;
+  --compact-logo-height: 45px;
+  --story-offset: 80px;
+  --texture: url("assets/grain.svg");
+}
+
+/* Base y accesibilidad */
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--body);
+}
+::selection {
+  background: var(--light-gold);
+  color: var(--black);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.dark :focus-visible, .site-header :focus-visible { outline-color: var(--light-gold); }
+a { color: inherit; }
+.highlight { color: var(--gold); }
+.dark .highlight, .hero .highlight { color: var(--light-gold); }
+
+h1, h2, h3 {
+  font-family: var(--heading);
+  font-weight: 400;
+  line-height: 1.04;
+}
+h1 { font-size: clamp(4rem, 8.4vw, 7.56rem); }
+h2 { font-size: clamp(3.15rem, 6vw, 5.35rem); }
+h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
+.container {
+  width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.section { padding-block: var(--space); }
+.dark {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+.grain {
+  background-image: var(--texture);
+  background-blend-mode: multiply;
+}
+.grain.dark { background-blend-mode: soft-light; }
+.section-copy, .section-intro {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.section-intro { margin-bottom: clamp(24px, 3.6vw, 50px); }
+.section-copy > p, .section-intro > p:not(.eyebrow) { max-width: 59ch; }
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5.3vw, 76px);
+  align-items: center;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  z-index: 9;
+  top: 12px;
+  left: 12px;
+  padding: .65rem 1rem;
+  background: var(--paper);
+  color: var(--black);
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: translateY(0); }
+.eyebrow {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: .625rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-weight: 600;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: .5;
+}
+.eyebrow span { color: var(--gold); }
+.dark .eyebrow span { color: var(--light-gold); }
+.small-title, .photo-label {
+  font: 600 .68rem/1.5 var(--body);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.photo-label, .map-caption { margin-top: 10px; }
+
+/* Botones y navegación */
+
+.btn {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 15px;
+  padding: 5px 5px 5px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 30px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font: 600 .8125rem/1.2 var(--body);
+  cursor: pointer;
+  transition: background .18s, color .18s;
+}
+.btn span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--black);
+  font-size: 1rem;
+}
+.btn:hover { background: var(--black); }
+.btn-light {
+  background: var(--paper);
+  color: var(--black);
+  border-color: var(--paper);
+}
+.btn-light span {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-light:hover { background: #dce6df; }
+.btn-outline {
+  border-color: var(--paper);
+  background: var(--black);
+  color: var(--paper);
+}
+.btn-outline:hover { background: var(--ink); }
+.site-header {
+  background: var(--black);
+  color: var(--paper);
+  position: relative;
+  z-index: 2;
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--compact-nav-height);
+}
+/* El SVG de Figma exporta el grupo del logo con el eje vertical invertido. */
+.brand img, .footer-brand img { transform: scaleY(-1); }
+.brand {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.brand img {
+  width: var(--compact-logo-width);
+  height: var(--compact-logo-height);
+  object-fit: contain;
+  object-position: left center;
+}
+.primary-nav ul, .footer-nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 31px);
+}
+.primary-nav a, .footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+.primary-nav a:hover, .primary-nav [aria-current="page"], .footer-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Index: cabecera fija */
+.home-header {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  z-index: 3;
+}
+
+/* ---------------- MENU HAMBURGUESA ---------------- */
+
+.primary-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.primary-nav ul {
+  margin-inline: auto;
+}
+
+.nav-arrow {
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--light-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  z-index: 3;
+
+  span {
+    position: absolute;
+    left: 50%;
+    top: 21px;
+    width: 17px;
+    height: 1px;
+    border-radius: 99px;
+    background: currentColor;
+    transform: translateX(-50%);
+    transition: transform .3s ease, opacity .2s ease;
+
+    &:nth-child(1) {
+      transform: translate(-50%, -5px);
+    }
+
+    &:nth-child(3) {
+      transform: translate(-50%, 5px);
+    }
+  }
+}
+
+@media screen and (max-width: 650px) {
+  .site-header .brand {
+    position: relative;
+    z-index: 3;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .primary-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    overflow: auto;
+    padding: 76px var(--gutter) 24px;
+    background: var(--black);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(100%);
+    transition: transform .3s ease, opacity .3s ease;
+
+    ul {
+      display: block;
+      margin: 0 0 16px;
+      border-top: 1px solid var(--light-line);
+    }
+
+    li a {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--light-line);
+      text-decoration: none;
+    }
+
+    a[aria-current="page"] {
+      color: var(--light-gold);
+    }
+
+    .nav-arrow {
+      display: inline;
+    }
+  }
+
+  body.menu-open {
+    overflow: hidden;
+
+    .primary-nav {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .menu-toggle span {
+      &:nth-child(1) {
+        transform: translateX(-50%) rotate(45deg);
+      }
+
+      &:nth-child(2) {
+        opacity: 0;
+      }
+
+      &:nth-child(3) {
+        transform: translateX(-50%) rotate(-45deg);
+      }
+    }
+  }
+}
+
+/* ==================== PORTADAS COMPARTIDAS ==================== */
+
+.hero, .mini-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--paper);
+}
+.hero::after, .mini-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero::after { background: linear-gradient(90deg, #101010 0%, #101010ec 28%, #10101070 51%, transparent 81%); }
+.hero-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 15%;
+}
+/* Miniportadas de Team, Menu y Contact */
+.mini-hero {
+  min-height: clamp(230px, 24vw, 310px);
+  display: flex;
+  align-items: center;
+}
+.mini-hero::after { background: linear-gradient(90deg,#101010 27%,#101010a3 50%,#10101016 86%); }
+.mini-hero .hero-photo {
+  width: 70%;
+  object-position: center 38%;
+}
+.mini-hero h1 { font-size: clamp(4rem, 7.8vw, 7rem); }
+
+/* ==================== INDEX (index.html) ==================== */
+
+/* Hero y enlace a Our Story */
+.hero-inner {
+  min-height: var(--hero-height);
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.hero-copy { padding-block: 105px 74px; }
+.hero-copy em {
+  font-weight: 400;
+  font-size: .885em;
+}
+.hero-copy p {
+  max-width: 370px;
+  margin-block: 15px 13px;
+}
+.explore, .back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: .6rem .95rem;
+  border: 1px solid var(--light-line);
+  border-radius: 24px;
+  font: 600 .75rem/1.3 var(--body);
+  text-decoration: none;
+  color: var(--paper);
+}
+.explore {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  background: #101010b8;
+}
+/* Index: contenido */
+
+#story { scroll-margin-top: var(--story-offset); }
+.story-photo, .preview-photo {
+  width: 100%;
+  object-fit: cover;
+}
+/* Index: Our Story */
+.story-photo { aspect-ratio: 1.24; }
+.preview-photo { aspect-ratio: 1.28; }
+/* Index: Two Ways to Dine */
+.preview-menus {
+  width: 100%;
+  margin-block: 2px;
+}
+.preview-menus div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--light-line);
+}
+.preview-menus div:last-child { border-bottom: 1px solid var(--light-line); }
+.preview-menus dt {
+  color: var(--light-gold);
+  font: 2.15rem/1.1 var(--heading);
+}
+.preview-menus dd:last-child {
+  grid-column: 1 / -1;
+  font-size: .8125rem;
+}
+.portrait, .brigade img {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* ==================== TEAM (team.html) ==================== */
+
+/* Chef y perfiles */
+.lead-profile {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding-bottom: 56px;
+  margin-bottom: 56px;
+  border-bottom: 1px solid var(--line);
+}
+.lead-profile .portrait {
+  aspect-ratio: 1.19;
+  object-position: center 10%;
+}
+.lead-profile h3 { font-size: clamp(2.55rem, 4.3vw, 3.9rem); }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0, 1fr));
+  gap: 24px;
+}
+.team-grid .portrait {
+  aspect-ratio: .94;
+  object-position: center top;
+  margin-bottom: 16px;
+}
+.profile p { font-size: .9375rem; }
+.profile .role {
+  font-size: .8125rem;
+  font-weight: 600;
+  margin-block: 5px 8px;
+}
+/* Team: brigada de cocina */
+.brigade { margin-top: 24px; }
+.brigade img { aspect-ratio: 2.18; }
+.brigade figcaption {
+  font-size: .8125rem;
+  margin-top: 12px;
+}
+
+/* ==================== MENU (menu.html) ==================== */
+
+/* Guía de alérgenos */
+
+.allergen-guide, .reservation {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  background: var(--paper);
+}
+.allergen-grid {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 8px;
+  margin-block: 11px;
+}
+.allergen-grid li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: .75rem;
+  line-height: 1.35;
+}
+.allergen-grid img, .allergen-tags img {
+  flex: none;
+  object-fit: contain;
+}
+.allergen-guide p { font-size: .8125rem; }
+/* Menu: menús degustación */
+.tasting-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+  gap: 22px;
+  margin-block: 36px;
+}
+.tasting-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px,2.75vw,32px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.tasting-card.dark {
+  background: var(--black);
+  border-color: var(--light-line);
+}
+.tasting-card h3 {
+  font-size: clamp(3rem,4.7vw,4.25rem);
+  margin-bottom: 10px;
+}
+.menu-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: .8125rem;
+}
+.tasting-card > p:not(.menu-meta) { font-size: .875rem; }
+.courses { margin-block: 24px; }
+.courses > li {
+  display: grid;
+  grid-template-columns: 25px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+  font-size: .875rem;
+}
+.dark .courses > li, .dark .wine { border-color: var(--light-line); }
+.course-number {
+  font-size: .6875rem;
+  font-weight: 600;
+}
+.allergen-tags {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.allergen-tags li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.dark .allergen-tags li { border-color: var(--light-line); }
+.dark .allergen-tags img { filter: brightness(0) invert(.93); }
+.allergen-labels {
+  gap: 6px;
+  margin-top: 10px;
+}
+.allergen-labels li {
+  gap: 5px;
+  padding-inline: 7px;
+  font-size: .6875rem;
+}
+.wine {
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+.menu-note {
+  max-width: 62ch;
+  margin-block: 0 20px;
+}
+/* Menu: platos de autor */
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 42px 22px;
+  margin-top: 34px;
+}
+.featured { grid-column: 1 / -1; }
+.dish-photo {
+  width: 100%;
+  aspect-ratio: 1.67;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 13px;
+}
+.featured .dish-photo { aspect-ratio: 2.48; }
+.featured h3 { font-size: clamp(2.75rem,4.8vw,4.3rem); }
+.dish p {
+  max-width: 70ch;
+  margin-top: 7px;
+  font-size: .9375rem;
+}
+
+/* ==================== CONTACT (contact.html) ==================== */
+
+/* Información y formulario */
+
+#reservation { scroll-margin-top: 80px; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: clamp(30px,4vw,58px);
+  align-items: start;
+}
+.contact-details {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.contact-details dt {
+  font-size: .6875rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .13em;
+  margin-bottom: 5px;
+}
+.contact-details dd { margin-bottom: 14px; }
+.contact-details a {
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-details a:hover { text-decoration: underline; }
+.reservation { padding: clamp(19px,2.8vw,34px); }
+.reservation h2 {
+  font-size: clamp(2.75rem,4vw,3.5rem);
+  margin-bottom: 8px;
+}
+/* Contact: campos de reserva */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  margin-block: 16px 20px;
+}
+.fields .wide { grid-column: 1 / -1; }
+.fields label {
+  display: block;
+  font-size: .8125rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.fields input, .fields select, .fields textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #272d2c62;
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-size: .875rem;
+}
+.fields textarea { resize: vertical; }
+.fields input::placeholder, .fields textarea::placeholder { color: #4c5451; }
+.form-note {
+  font-size: .75rem;
+  margin-top: 12px;
+}
+.location-section { padding-top: clamp(24px,3vw,50px); }
+/* Contact: ubicación y mapa */
+.location-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .41fr) minmax(0,1fr);
+  gap: 36px;
+  align-items: center;
+}
+.location-grid .address {
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.map-caption {
+  font-size: .8125rem;
+  margin-top: 12px;
+}
+
+.location-map {
+  width: 100%;
+  aspect-ratio: 2.05;
+  object-fit: cover;
+}
+/* Contact: galería y carrusel CSS */
+
+.carousel {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  isolation: isolate;
+}
+.viewport {
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--black);
+}
+.slider {
+  display: flex;
+  width: 100%;
+  transition: transform .42s ease;
+}
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  color: var(--paper);
+}
+.gallery-photo {
+  width: 100%;
+  aspect-ratio: 2.53;
+  object-fit: cover;
+}
+.slide figcaption {
+  min-height: 98px;
+  padding: 13px 180px 16px 18px;
+}
+.slide figcaption h3 { font-size: clamp(2rem,3vw,2.6rem); }
+.slide figcaption p {
+  margin-top: 4px;
+  font-size: .8125rem;
+}
+.slide-controls {
+  position: absolute;
+  right: 17px;
+  bottom: 22px;
+  align-items: center;
+  gap: 8px;
+  display: none;
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--light-line);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.35rem;
+  user-select: none;
+}
+.arrow:hover {
+  background: var(--ink);
+  border-color: var(--paper);
+}
+.slide-count {
+  min-width: 42px;
+  text-align: center;
+  font-size: .6875rem;
+  font-weight: 600;
+}
+.slide-choice:focus-visible ~ .viewport {
+  outline: 2px solid var(--light-gold);
+  outline-offset: 4px;
+}
+#slide1:checked ~ .viewport .slider { transform: translateX(-0%); }
+#slide1:checked ~ .controls1 { display: flex; }
+#slide2:checked ~ .viewport .slider { transform: translateX(-100%); }
+#slide2:checked ~ .controls2 { display: flex; }
+#slide3:checked ~ .viewport .slider { transform: translateX(-200%); }
+#slide3:checked ~ .controls3 { display: flex; }
+#slide4:checked ~ .viewport .slider { transform: translateX(-300%); }
+#slide4:checked ~ .controls4 { display: flex; }
+#slide5:checked ~ .viewport .slider { transform: translateX(-400%); }
+#slide5:checked ~ .controls5 { display: flex; }
+#slide6:checked ~ .viewport .slider { transform: translateX(-500%); }
+#slide6:checked ~ .controls6 { display: flex; }
+
+/* ==================== PIE COMPARTIDO ==================== */
+
+.footer {
+  padding-block: clamp(35px,4.4vw,60px) 35px;
+  background-color: var(--black);
+}
+.footer-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.footer-brand img {
+  width: 128px;
+  height: 70px;
+  object-fit: contain;
+  object-position: left center;
+}
+.footer-info p {
+  font-size: .875rem;
+  margin-top: 3px;
+}
+.footer-nav {
+  border-top: 1px solid var(--light-line);
+  padding-block: 9px;
+}
+.footer-nav a { font-size: .8125rem; }
+.copyright {
+  font-size: .75rem;
+  margin-top: 10px;
+}
+.back-top {
+  display: flex;
+  width: fit-content;
+  margin: 24px auto 0;
+}
+
+/* Escritorio Full HD: referencia visual 1920 × 1080. El portátil usa los estilos base. */
+/* ==================== ADAPTACIÓN POR TAMAÑO ==================== */
+@media screen and (min-width: 1920px) {
+  :root {
+    font-size: min(1.111111vw, 22.5px);
+    --gutter: 6.25rem;
+    --space: 4.75rem;
+    --hero-height: 45.625rem;
+    --compact-nav-height: 3.875rem;
+    --compact-logo-width: 5.125rem;
+    --compact-logo-height: 2.8125rem;
+    --story-offset: 5rem;
+  }
+
+  .header-inner { gap: 0; }
+  .primary-nav ul { gap: .75rem; }
+  .primary-nav a {
+    min-height: 2.3125rem;
+    padding-inline: .625rem;
+  }
+  .btn {
+    gap: .94rem;
+    padding: .375rem .375rem .375rem 1.0625rem;
+  }
+  .btn span {
+    width: 2rem;
+    height: 2rem;
+  }
+  /* Index: hero */
+  .hero-inner { align-items: start; }
+  .hero .hero-photo { object-position: right 12%; }
+  .hero::after { background: linear-gradient(90deg, #000 0%, #070707 30%, #10101073 51%, transparent 80%); }
+  .hero-copy { padding: 10.5625rem 0 4.625rem; }
+  .hero h1 {
+    font-size: 7.5625rem;
+    line-height: 1.04;
+  }
+  .hero h1 br { display: none; }
+  .hero-copy em {
+    display: block;
+    margin-top: .4375rem;
+    font-size: 6.6875rem;
+  }
+  .hero-copy p {
+    max-width: 23.5rem;
+    margin-block: .4375rem;
+    line-height: 1.5;
+  }
+  .explore {
+    bottom: 1.25rem;
+    padding: .65rem .875rem;
+  }
+  /* Team, Menu y Contact: miniportadas */
+  .mini-hero {
+    min-height: 19.375rem;
+    align-items: start;
+    padding-top: 4.875rem;
+  }
+  .mini-hero h1 {
+    font-size: 7rem;
+    line-height: 1;
+  }
+
+  h2 { font-size: 5.375rem; }
+  .section-copy { gap: 1.125rem; }
+  .section-intro {
+    gap: .75rem;
+    margin-bottom: 2.375rem;
+  }
+  .section-intro > p:not(.eyebrow) { max-width: 35.9375rem; }
+  .eyebrow { gap: .5625rem; }
+  .eyebrow::before { width: 1.5rem; }
+  /* Index: historia y menús */
+  #story { padding-block: 6rem; }
+  #story .split {
+    grid-template-columns: minmax(0, 570fr) minmax(0, 594fr);
+    gap: 4.75rem;
+  }
+  .story-photo { aspect-ratio: 594 / 480; }
+  .photo-label { margin-top: .75rem; }
+  section[aria-labelledby="dining-title"] { padding-block: 5rem; }
+  .tasting-preview {
+    grid-template-columns: minmax(0, 594fr) minmax(0, 570fr);
+    gap: 4.75rem;
+  }
+  .tasting-preview .section-copy { gap: .9375rem; }
+  .preview-photo { aspect-ratio: 594 / 462; }
+  #dining-title { font-size: 4.9375rem; }
+  .preview-menus div { padding-block: .625rem; }
+
+  /* Team: perfiles y brigada */
+  section[aria-labelledby="team-title"] .section-intro { margin-bottom: 3.4375rem; }
+  .lead-profile {
+    grid-template-columns: minmax(0, 583fr) minmax(0, 617fr);
+    gap: 2.5rem;
+    padding-bottom: 3.75rem;
+    margin-bottom: 3.75rem;
+  }
+  .lead-profile .portrait { aspect-ratio: 583 / 490; }
+  .lead-profile h3 { font-size: 3.875rem; }
+  .team-grid { gap: 1.5rem; }
+  .team-grid h3 { font-size: 2.5625rem; }
+  .team-grid .portrait {
+    aspect-ratio: 397 / 421;
+    margin-bottom: 1.25rem;
+  }
+  #brigade-title {
+    font-size: 4.375rem;
+    margin-top: 1.125rem;
+  }
+  .brigade { margin-top: 1.125rem; }
+  .brigade img { aspect-ratio: 1240 / 570; }
+  .brigade figcaption {
+    max-width: 37.5rem;
+    margin-top: 1.125rem;
+  }
+
+  /* Menu: alérgenos y degustación */
+  .allergen-guide { padding: 1rem 1.125rem; }
+  .allergen-grid {
+    gap: .5rem;
+    margin-block: .625rem;
+  }
+  .allergen-grid li { padding: .4375rem .5625rem; }
+  .allergen-grid img {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .tasting-grid {
+    gap: 1.375rem;
+    margin-block: 2.375rem;
+  }
+  .tasting-card {
+    min-height: 40.3125rem;
+    padding: 2rem;
+  }
+  .tasting-card h3 { font-size: 4.25rem; }
+  .courses { margin-block: 1.5rem; }
+  .courses > li {
+    grid-template-columns: 1.5625rem minmax(0,1fr) auto;
+    gap: .5rem;
+    padding-block: .5rem;
+  }
+  .allergen-tags li {
+    min-width: 1.5rem;
+    height: 1.5rem;
+  }
+  .allergen-tags img {
+    width: 1rem;
+    height: 1rem;
+  }
+  /* Menu: platos de autor */
+  #signatures-title {
+    font-size: 4.5rem;
+    margin-top: 2.375rem;
+  }
+  .dish-grid {
+    gap: 2.75rem 1.375rem;
+    margin-top: 2.375rem;
+  }
+  .dish-photo {
+    aspect-ratio: 609 / 365;
+    margin-bottom: 1rem;
+  }
+  .featured .dish-photo { aspect-ratio: 1240 / 500; }
+  .featured h3 { font-size: 4.3125rem; }
+
+  /* Contact: reserva */
+  .contact-grid {
+    grid-template-columns: minmax(0, 494fr) minmax(0, 694fr);
+    gap: 3.25rem;
+  }
+  .contact-grid .section-copy { gap: .8125rem; }
+  #contact-title { font-size: 5.5rem; }
+  .reservation { padding: 2.0625rem; }
+  .reservation h2 {
+    font-size: 3.5rem;
+    margin-bottom: 1.125rem;
+  }
+  .fields {
+    gap: 1.125rem 1rem;
+    margin-block: 1.125rem;
+  }
+  .fields input, .fields select, .fields textarea {
+    min-height: 3rem;
+    padding: .5625rem .6875rem;
+  }
+  /* Contact: mapa y galería */
+  .location-section { padding-block: 4.125rem; }
+  .location-grid {
+    grid-template-columns: minmax(0, 340fr) minmax(0, 864fr);
+    gap: 2.25rem;
+  }
+  #location-title, #gallery-title { font-size: 4.6875rem; }
+  .location-map { aspect-ratio: 864 / 400; }
+  section[aria-labelledby="gallery-title"] { padding-block: 4.5rem 4.625rem; }
+  section[aria-labelledby="gallery-title"] .section-intro {
+    gap: .5rem;
+    margin-bottom: 1.625rem;
+  }
+  .gallery-photo { aspect-ratio: 1240 / 490; }
+  .slide figcaption {
+    min-height: 6.125rem;
+    padding: .8125rem 11.25rem 1rem 1.125rem;
+  }
+  .slide-controls {
+    right: 1.0625rem;
+    bottom: 1.375rem;
+  }
+  .arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* Compartido: pie */
+  .footer { padding-block: 3rem 2.25rem; }
+  .footer-info { margin-bottom: 1.375rem; }
+  .footer-brand img {
+    width: 8rem;
+    height: 4.375rem;
+  }
+}
+
+@media screen and (max-width: 1000px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .allergen-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .location-map { aspect-ratio: 1.36; }
+  .hero-copy h1 { font-size: clamp(4rem,9.9vw,5.5rem); }
+  .hero-copy p { max-width: 285px; }
+  .gallery-photo { aspect-ratio: 2.14; }
+}
+
+@media screen and (max-width: 650px) {
+  :root {
+    --gutter: 16px;
+    --hero-height: 650px;
+  }
+  .header-inner { min-height: 64px; }
+  .section-copy, .section-intro { gap: 12px; }
+  .split, .lead-profile, .team-grid, .tasting-grid, .dish-grid, .location-grid { grid-template-columns: 1fr; }
+  /* Index: hero */
+  .hero-inner { align-items: end; }
+  .hero .hero-photo {
+    height: 320px;
+    object-position: 80% top;
+  }
+  .hero::after { background: linear-gradient(180deg,transparent 22%,#10101075 43%,var(--black) 53%); }
+  .hero-copy { padding-block: 0 76px; }
+  .hero-copy h1 { font-size: clamp(3.05rem,15vw,4.1rem); }
+  .hero-copy em { font-size: 1em; }
+  .hero-copy p { margin-top: 12px; }
+  .explore { bottom: 16px; }
+  .explore span { display: none; }
+  /* Team, Menu y Contact: miniportadas */
+  .mini-hero {
+    align-items: end;
+    padding-bottom: 24px;
+  }
+  .mini-hero .hero-photo {
+    width: 100%;
+    object-position: center;
+  }
+  .mini-hero::after { background: linear-gradient(180deg,transparent 25%,#10101040 46%,#101010f5 100%); }
+  /* Index: historia y menús */
+  .story-photo { aspect-ratio: 1.32; }
+  .tasting-preview .preview-photo {
+    grid-row: 2;
+    aspect-ratio: 1.32;
+  }
+  /* Team: perfiles y brigada */
+  .lead-profile {
+    gap: 20px;
+    padding-bottom: 34px;
+    margin-bottom: 34px;
+  }
+  .lead-profile .portrait { aspect-ratio: .95; }
+  .team-grid { gap: 32px; }
+  .team-grid .portrait {
+    aspect-ratio: 1.26;
+    object-position: center 9%;
+  }
+  .brigade img { aspect-ratio: 1.52; }
+  /* Menu: alérgenos y platos */
+  .allergen-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .course-number { width: 18px; }
+  .courses > li {
+    grid-template-columns: 18px minmax(0,1fr) auto;
+    gap: 7px;
+  }
+  .courses .allergen-tags { max-width: 105px; }
+  .featured .dish-photo { aspect-ratio: 1.24; }
+  /* Contact: reserva, mapa y galería */
+  .fields { grid-template-columns: 1fr; }
+  .location-map { aspect-ratio: 1.2; }
+  .gallery-photo { aspect-ratio: 1.49; }
+  .slide figcaption {
+    min-height: 159px;
+    padding: 13px 14px 58px;
+  }
+  .slide-controls {
+    right: auto;
+    left: 14px;
+    bottom: 10px;
+  }
+  /* Compartido: pie */
+  .footer-info {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .footer-info > .btn { display: none; }
+}
+
+@media screen and (max-width: 360px) {
+  :root { --gutter: 14px; }
+  .tasting-card { padding-inline: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
