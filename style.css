@@ -241,6 +241,54 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   z-index: 3;
 }
 
+/* Index: la cabecera cambia al salir del hero */
+@supports (animation-timeline: view()) and (timeline-scope: --hero-scroll) {
+  body {
+    timeline-scope: --hero-scroll;
+  }
+
+  .hero {
+    view-timeline: --hero-scroll block;
+  }
+
+  .home-header {
+    --hero-nav-height: 100px;
+    animation: fondo-nav auto linear both;
+    animation-timeline: --hero-scroll;
+    animation-range: exit calc(100% - var(--story-offset) - 64px) exit calc(100% - var(--story-offset));
+  }
+
+  .home-header .header-inner {
+    animation: altura-nav auto linear both;
+    animation-timeline: --hero-scroll;
+    animation-range: exit calc(100% - var(--story-offset) - 64px) exit calc(100% - var(--story-offset));
+  }
+
+  @media screen and (min-width: 1920px) {
+    .home-header { --hero-nav-height: 6.25rem; }
+  }
+
+  @media screen and (max-width: 650px) {
+    .home-header { --hero-nav-height: 64px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-header, .home-header .header-inner {
+      animation-timing-function: steps(1, end);
+    }
+  }
+}
+
+@keyframes fondo-nav {
+  from { background-color: transparent; }
+  to { background-color: var(--black); }
+}
+
+@keyframes altura-nav {
+  from { min-height: var(--hero-nav-height); }
+  to { min-height: var(--compact-nav-height); }
+}
+
 /* ---------------- MENU HAMBURGUESA ---------------- */
 
 .primary-nav {
