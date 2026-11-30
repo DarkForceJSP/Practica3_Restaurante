@@ -58,7 +58,10 @@ textarea {
 /* ------------------- BASE Y ACCESIBILIDAD ------------------------ */
 
 html {
-  scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    /* Los enlaces internos se desplazan suavemente solo si el usuario no ha pedido reducir el movimiento. */
+    scroll-behavior: smooth;
+  }
   color-scheme: light;
 }
 body {
@@ -220,11 +223,14 @@ h3 {
   text-decoration: none;
   font: 600 0.8125rem/1.2 var(--body);
   cursor: pointer;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
 }
 .btn span {
   display: grid;
@@ -313,10 +319,13 @@ main .btn {
 .footer-nav a {
   text-decoration: underline transparent;
   text-underline-offset: 4px;
-  transition:
-    color 0.25s ease,
-    text-decoration-color 0.25s ease,
-    background-color 0.25s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+    transition:
+      color 0.25s ease,
+      text-decoration-color 0.25s ease,
+      background-color 0.25s ease;
+  }
 
   &:is(:hover, :focus-visible) {
     text-decoration-color: currentColor;
@@ -335,48 +344,50 @@ main .btn {
 }
 
 /* ------------------- INDEX: LA CABECERA CAMBIA AL SALIR DEL HERO ------------------------ */
-/* La línea de tiempo se define en el hero, pero la usa la cabecera, que está fuera de esa sección. Con timeline-scope ambas pueden compartirla. */
-body {
-  timeline-scope: --hero-scroll;
-}
-
-.hero {
-  /* Esta línea de tiempo avanza según la posición del hero al hacer scroll vertical. */
-  view-timeline: --hero-scroll block;
-}
-
 .home-header {
   --hero-nav-height: 100px;
-  animation: fondo-nav auto linear both;
 }
 
-.home-header .header-inner {
-  animation: altura-nav auto linear both;
-}
+/* El nav parte de su estilo oscuro y compacto. Solo cambia con el scroll si el usuario permite el movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  /* La cabecera cambia gradualmente con el scroll solo si el usuario no ha pedido reducir el movimiento. */
+  /* La línea de tiempo se define en el hero, pero la usa la cabecera, que está fuera de esa sección. Con timeline-scope ambas pueden compartirla. */
+  body {
+    timeline-scope: --hero-scroll;
+  }
 
-/* La cabecera está fija. Al salir el hero de la pantalla, fondo-nav cambia de transparente a negro
-   y altura-nav reduce la altura. animation-range limita ambos cambios a los 64 px anteriores
-   a que Our Story llegue debajo de la cabecera. El scroll marca el avance, así que al volver
-   hacia arriba el efecto se invierte. Todo se hace con CSS. */
-.home-header,
-.home-header .header-inner {
-  /* Las dos animaciones siguen la misma línea de tiempo del hero. */
-  animation-timeline: --hero-scroll;
-  animation-range: exit calc(100% - var(--story-offset) - 64px) exit
-    calc(100% - var(--story-offset));
+  .hero {
+    /* Esta línea de tiempo avanza según la posición del hero al hacer scroll vertical. */
+    view-timeline: --hero-scroll block;
+  }
+
+  .home-header {
+    animation: fondo-nav auto linear both;
+  }
+
+  .home-header .header-inner {
+    animation: altura-nav auto linear both;
+  }
+
+  /* Para conseguir este efecto había que averiguar cómo usar el scroll como reloj de una animación CSS.
+     El hero define --hero-scroll con view-timeline. Como la cabecera fija está fuera del hero,
+     timeline-scope permite compartir esa línea de tiempo y animation-timeline la conecta con ambas animaciones.
+     fondo-nav cambia de transparente a negro y altura-nav reduce la altura. animation-range toma como
+     referencia la salida del hero (exit) y resta --story-offset para que el cambio termine cuando
+     Our Story llega debajo de la cabecera. Restar otros 64 px al inicio hace que el cambio sea gradual.
+     El efecto se invierte al volver arriba porque el avance depende de la posición del scroll. */
+  .home-header,
+  .home-header .header-inner {
+    /* Las dos animaciones siguen la misma línea de tiempo del hero. */
+    animation-timeline: --hero-scroll;
+    animation-range: exit calc(100% - var(--story-offset) - 64px) exit
+      calc(100% - var(--story-offset));
+  }
 }
 
 @media screen and (max-width: 650px) {
   .home-header {
     --hero-nav-height: 64px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-header,
-  .home-header .header-inner {
-    /* Con movimiento reducido, el cambio ocurre de golpe al final del tramo. */
-    animation-timing-function: steps(1, end);
   }
 }
 
@@ -437,9 +448,12 @@ body {
     border-radius: 99px;
     background: currentColor;
     transform: translateX(-50%);
-    transition:
-      transform 0.3s ease,
-      opacity 0.2s ease;
+    @media (prefers-reduced-motion: no-preference) {
+      /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+      transition:
+        transform 0.3s ease,
+        opacity 0.2s ease;
+    }
 
     /* Las tres barras parten del mismo centro. Subo la primera y bajo la tercera 5 px para dibujar el icono. */
     &:nth-child(1) {
@@ -482,9 +496,12 @@ body {
     visibility: hidden;
     pointer-events: none;
     transform: translateX(100%);
-    transition:
-      transform 0.3s ease,
-      opacity 0.3s ease;
+    @media (prefers-reduced-motion: no-preference) {
+      /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+      transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+    }
 
     /* El menú abierto usa la tipografía de los títulos y deja una fila amplia para cada enlace. */
     ul {
@@ -673,10 +690,13 @@ body {
 }
 .explore,
 .back-top {
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
 
   &:is(:hover, :focus-visible) {
     background-color: var(--ink);
@@ -778,9 +798,12 @@ body {
     border-bottom: 1px solid var(--line);
     font: 400 1.75rem/1.1 var(--heading);
     text-decoration: none;
-    transition:
-      color 0.25s ease,
-      border-color 0.25s ease;
+    @media (prefers-reduced-motion: no-preference) {
+      /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+      transition:
+        color 0.25s ease,
+        border-color 0.25s ease;
+    }
 
     &:is(:hover, :focus-visible) {
       color: var(--gold);
@@ -789,7 +812,10 @@ body {
 
     span {
       color: var(--gold);
-      transition: transform 0.25s ease;
+      @media (prefers-reduced-motion: no-preference) {
+        /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+        transition: transform 0.25s ease;
+      }
     }
   }
 }
@@ -906,10 +932,13 @@ body {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--paper);
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
 }
 .tasting-card.dark {
   background: var(--black);
@@ -986,9 +1015,12 @@ body {
 /* Resalto la etiqueta al pasar el cursor con un fondo suave y un borde dorado. */
 /* Agrupo las dos listas de alérgenos para compartir el efecto entre sus li directos. */
 :is(.allergen-grid, .allergen-tags) > li {
-  transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+    transition:
+      background-color 0.22s ease,
+      border-color 0.22s ease;
+  }
 
   &:hover {
     background-color: #78583118;
@@ -1222,7 +1254,10 @@ body {
 .slider {
   display: flex;
   width: 100%;
-  transition: transform 0.42s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+    transition: transform 0.42s ease;
+  }
 }
 .slide {
   flex: 0 0 100%;
@@ -1263,11 +1298,14 @@ body {
   cursor: pointer;
   font-size: 1.35rem;
   user-select: none;
-  transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    transform 0.22s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
+    transition:
+      background-color 0.22s ease,
+      border-color 0.22s ease,
+      color 0.22s ease,
+      transform 0.22s ease;
+  }
 
   &:hover {
     background-color: var(--light-gold);
@@ -2239,6 +2277,7 @@ section[aria-labelledby="gallery-title"] .section-intro {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Las tarjetas y las flechas se desplazan al pasar el cursor solo si el usuario no ha pedido reducir el movimiento. */
   .tasting-card:hover {
     transform: translateY(-4px);
   }
@@ -2247,17 +2286,5 @@ section[aria-labelledby="gallery-title"] .section-intro {
   }
   .slide-controls .arrow:hover {
     transform: translateY(-3px);
-  }
-}
-
-/* Con movimiento reducido, los enlaces internos saltan al destino y las transiciones son casi instantáneas. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
   }
 }
