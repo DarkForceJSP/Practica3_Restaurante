@@ -1,15 +1,26 @@
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap");
 
-/* ==================== ESTILOS COMPARTIDOS ==================== */
+/* ------------------- ESTILOS COMPARTIDOS ------------------------ */
 
-/* Reset y variables */
+/* ------------------- RESET Y VARIABLES ------------------------ */
 
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
-h1, h2, h3, p, figure, dl, dd { margin: 0; }
-ul, ol {
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+ul,
+ol {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -18,7 +29,12 @@ img {
   display: block;
   max-width: 100%;
 }
-button, input, select, textarea { font: inherit; }
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
 
 :root {
   --paper: #eff4f1;
@@ -30,7 +46,6 @@ button, input, select, textarea { font: inherit; }
   --light-line: #eff4f146;
   --heading: "Instrument Serif", Georgia, serif;
   --body: "Inter", Arial, sans-serif;
-  /* Hago que los márgenes y la separación entre secciones crezcan con el ancho de la ventana. En clamp, el primer valor es el mínimo, el del centro es el que varía y el último es el máximo. */
   --gutter: clamp(20px, 2.22vw, 42px);
   --space: clamp(52px, 6.67vw, 96px);
   --compact-nav-height: 62px;
@@ -40,7 +55,7 @@ button, input, select, textarea { font: inherit; }
   --texture: url("assets/grain.svg");
 }
 
-/* Base y accesibilidad */
+/* ------------------- BASE Y ACCESIBILIDAD ------------------------ */
 
 html {
   scroll-behavior: smooth;
@@ -61,45 +76,71 @@ body {
   outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
-.dark :focus-visible, .site-header :focus-visible { outline-color: var(--light-gold); }
-a { color: inherit; }
-.highlight { color: var(--gold); }
-.dark .highlight, .hero .highlight { color: var(--light-gold); }
+.dark :focus-visible,
+.site-header :focus-visible {
+  outline-color: var(--light-gold);
+}
+a {
+  color: inherit;
+}
+.highlight {
+  color: var(--gold);
+}
+.dark .highlight,
+.hero .highlight {
+  color: var(--light-gold);
+}
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--heading);
   font-weight: 400;
   line-height: 1.04;
 }
-/* Los títulos crecen con la pantalla entre dos tamaños límite. Los rem respetan el tamaño de letra base y los vw toman como referencia el ancho de la ventana. */
-h1 { font-size: clamp(4rem, 8.4vw, 7.56rem); }
-h2 { font-size: clamp(3.15rem, 6vw, 5.35rem); }
-h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
+h1 {
+  font-size: clamp(4rem, 8.4vw, 7.56rem);
+}
+h2 {
+  font-size: clamp(3.15rem, 6vw, 5.35rem);
+}
+h3 {
+  font-size: clamp(2rem, 3.35vw, 3rem);
+}
 .container {
   /* Resto el margen dos veces porque hay uno a cada lado. Con margin-inline: auto centro el espacio restante. */
   width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
 }
-.section { padding-block: var(--space); }
+.section {
+  padding-block: var(--space);
+}
 .dark {
   background-color: var(--ink);
   color: var(--paper);
 }
-/* Uso la misma textura en fondos claros y oscuros. Multiply la integra sobre el fondo claro y soft-light suaviza el efecto sobre el oscuro. */
+/* background-blend-mode mezcla la textura con el color de fondo. Multiply oscurece el grano sobre el fondo claro y soft-light lo deja más suave sobre el oscuro. */
 .grain {
   background-image: var(--texture);
   background-blend-mode: multiply;
 }
-.grain.dark { background-blend-mode: soft-light; }
-.section-copy, .section-intro {
+.grain.dark {
+  background-blend-mode: soft-light;
+}
+.section-copy,
+.section-intro {
   display: grid;
   gap: 16px;
   justify-items: start;
 }
-.section-intro { margin-bottom: clamp(24px, 3.6vw, 50px); }
-/* Uso 59ch para que las líneas de texto no se alarguen demasiado. Cada ch toma como referencia el ancho del cero de la fuente. Excluyo el rótulo pequeño de encima del título. */
+.section-intro {
+  margin-bottom: clamp(24px, 3.6vw, 50px);
+}
 /* El signo > selecciona los párrafos que están justo dentro de esos bloques. Con :not(.eyebrow) dejo fuera el rótulo pequeño. */
-.section-copy > p, .section-intro > p:not(.eyebrow) { max-width: 59ch; }
+.section-copy > p,
+.section-intro > p:not(.eyebrow) {
+  max-width: 59ch;
+}
 /* La foto y el texto van en dos columnas. Con minmax(0, 1fr) ambas pueden encogerse aunque tengan contenido ancho. */
 .split {
   display: grid;
@@ -122,20 +163,22 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   z-index: 9;
   top: 12px;
   left: 12px;
-  padding: .65rem 1rem;
+  padding: 0.65rem 1rem;
   background: var(--paper);
   color: var(--black);
   transform: translateY(-160%);
 }
 /* El enlace para saltar al contenido está fuera de la vista hasta que recibe el foco. Así aparece al pulsar Tab. */
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus {
+  transform: translateY(0);
+}
 .eyebrow {
   display: flex;
   gap: 9px;
   align-items: center;
-  font-size: .625rem;
+  font-size: 0.625rem;
   text-transform: uppercase;
-  letter-spacing: .14em;
+  letter-spacing: 0.14em;
   font-weight: 600;
 }
 .eyebrow::before {
@@ -143,18 +186,26 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   width: 24px;
   height: 1px;
   background: currentColor;
-  opacity: .5;
+  opacity: 0.5;
 }
-.eyebrow span { color: var(--gold); }
-.dark .eyebrow span { color: var(--light-gold); }
-.small-title, .photo-label {
-  font: 600 .68rem/1.5 var(--body);
+.eyebrow span {
+  color: var(--gold);
+}
+.dark .eyebrow span {
+  color: var(--light-gold);
+}
+.small-title,
+.photo-label {
+  font: 600 0.68rem/1.5 var(--body);
   text-transform: uppercase;
-  letter-spacing: .14em;
+  letter-spacing: 0.14em;
 }
-.photo-label, .map-caption { margin-top: 10px; }
+.photo-label,
+.map-caption {
+  margin-top: 10px;
+}
 
-/* Botones y navegación */
+/* ------------------- BOTONES Y NAVEGACIÓN ------------------------ */
 
 .btn {
   display: inline-flex;
@@ -167,10 +218,13 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   background: var(--ink);
   color: var(--paper);
   text-decoration: none;
-  font: 600 .8125rem/1.2 var(--body);
+  font: 600 0.8125rem/1.2 var(--body);
   cursor: pointer;
-  /* Declaro la transición en el botón para suavizar tanto la entrada como la salida del hover. */
-  transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 .btn span {
   display: grid;
@@ -183,11 +237,15 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   font-size: 1rem;
 }
 /* Separacion entre los botones y el contenido de cada seccion. */
-main .btn { margin-block: .75rem .375rem; }
+main .btn {
+  margin-block: 0.75rem 0.375rem;
+}
 /* :is() agrupa alternativas. Aquí aplico el mismo fondo cuando paso el cursor
    (:hover) o cuando el botón recibe foco visible con el teclado (:focus-visible).
    Así evito repetir la regla. Su especificidad es la de la opción más específica. */
-.btn:is(:hover, :focus-visible) { background-color: var(--black); }
+.btn:is(:hover, :focus-visible) {
+  background-color: var(--black);
+}
 .btn-light {
   background: var(--paper);
   color: var(--black);
@@ -197,13 +255,17 @@ main .btn { margin-block: .75rem .375rem; }
   background: var(--ink);
   color: var(--paper);
 }
-.btn-light:is(:hover, :focus-visible) { background-color: #dce6df; }
+.btn-light:is(:hover, :focus-visible) {
+  background-color: #dce6df;
+}
 .btn-outline {
   border-color: var(--paper);
   background: var(--black);
   color: var(--paper);
 }
-.btn-outline:is(:hover, :focus-visible) { background-color: var(--ink); }
+.btn-outline:is(:hover, :focus-visible) {
+  background-color: var(--ink);
+}
 .site-header {
   background: var(--black);
   color: var(--paper);
@@ -217,8 +279,6 @@ main .btn { margin-block: .75rem .375rem; }
   gap: 16px;
   min-height: var(--compact-nav-height);
 }
-/* El SVG se exportó boca abajo. scaleY(-1) lo voltea en vertical para mostrarlo en la orientación correcta. */
-.brand img, .footer-brand img { transform: scaleY(-1); }
 /* Mantengo el ancho del logo cuando el menú ocupa espacio y lo centro en la altura de la cabecera. */
 .brand {
   flex: none;
@@ -232,31 +292,41 @@ main .btn { margin-block: .75rem .375rem; }
   object-fit: contain;
   object-position: left center;
 }
-.primary-nav ul, .footer-nav ul {
+.primary-nav ul,
+.footer-nav ul {
   display: flex;
   align-items: center;
   gap: clamp(14px, 2vw, 31px);
 }
-.primary-nav a, .footer-nav a {
+.primary-nav a,
+.footer-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: inherit;
   text-decoration: none;
-  font-size: .875rem;
+  font-size: 0.875rem;
   white-space: nowrap;
 }
 /* Dejo el subrayado transparente para que pueda aparecer poco a poco al pasar el ratón o navegar con el teclado. */
-.primary-nav li a, .footer-nav a {
+.primary-nav li a,
+.footer-nav a {
   text-decoration: underline transparent;
   text-underline-offset: 4px;
-  transition: color .25s ease, text-decoration-color .25s ease, background-color .25s ease;
+  transition:
+    color 0.25s ease,
+    text-decoration-color 0.25s ease,
+    background-color 0.25s ease;
 
-  &:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+  &:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+  }
 }
 /* aria-current marca la página actual y mantiene su subrayado visible. */
-.primary-nav a[aria-current="page"] { text-decoration-color: currentColor; }
-/* Index: cabecera fija */
+.primary-nav a[aria-current="page"] {
+  text-decoration-color: currentColor;
+}
+/* ------------------- INDEX: CABECERA FIJA ------------------------ */
 .home-header {
   position: fixed;
   inset: 0 0 auto;
@@ -264,54 +334,71 @@ main .btn { margin-block: .75rem .375rem; }
   z-index: 3;
 }
 
-/* Index: la cabecera cambia al salir del hero */
-/* Activo el efecto solo si el navegador admite las animaciones ligadas al scroll. El hero marca el avance y la cabecera se oscurece y se hace más baja justo antes de llegar a Our Story. */
-@supports (animation-timeline: view()) and (timeline-scope: --hero-scroll) {
-  /* La línea de tiempo se define en el hero, pero la usa la cabecera, que está fuera de esa sección. Con timeline-scope ambas pueden compartirla. */
-  body {
-    timeline-scope: --hero-scroll;
-  }
+/* ------------------- INDEX: LA CABECERA CAMBIA AL SALIR DEL HERO ------------------------ */
+/* La línea de tiempo se define en el hero, pero la usa la cabecera, que está fuera de esa sección. Con timeline-scope ambas pueden compartirla. */
+body {
+  timeline-scope: --hero-scroll;
+}
 
-  .hero {
-    view-timeline: --hero-scroll block;
-  }
+.hero {
+  /* Esta línea de tiempo avanza según la posición del hero al hacer scroll vertical. */
+  view-timeline: --hero-scroll block;
+}
 
+.home-header {
+  --hero-nav-height: 100px;
+  animation: fondo-nav auto linear both;
+}
+
+.home-header .header-inner {
+  animation: altura-nav auto linear both;
+}
+
+/* La cabecera está fija. Al salir el hero de la pantalla, fondo-nav cambia de transparente a negro
+   y altura-nav reduce la altura. animation-range limita ambos cambios a los 64 px anteriores
+   a que Our Story llegue debajo de la cabecera. El scroll marca el avance, así que al volver
+   hacia arriba el efecto se invierte. Todo se hace con CSS. */
+.home-header,
+.home-header .header-inner {
+  /* Las dos animaciones siguen la misma línea de tiempo del hero. */
+  animation-timeline: --hero-scroll;
+  animation-range: exit calc(100% - var(--story-offset) - 64px) exit
+    calc(100% - var(--story-offset));
+}
+
+@media screen and (max-width: 650px) {
   .home-header {
-    --hero-nav-height: 100px;
-    animation: fondo-nav auto linear both;
-    animation-timeline: --hero-scroll;
-    /* Tomo el final del hero y resto el espacio reservado para la cabecera. Empiezo 64 px antes de ese punto para que el cambio termine al llegar al contenido. */
-    animation-range: exit calc(100% - var(--story-offset) - 64px) exit calc(100% - var(--story-offset));
+    --hero-nav-height: 64px;
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
+  .home-header,
   .home-header .header-inner {
-    animation: altura-nav auto linear both;
-    animation-timeline: --hero-scroll;
-    animation-range: exit calc(100% - var(--story-offset) - 64px) exit calc(100% - var(--story-offset));
-  }
-
-  @media screen and (max-width: 650px) {
-    .home-header { --hero-nav-height: 64px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .home-header, .home-header .header-inner {
-      animation-timing-function: steps(1, end);
-    }
+    /* Con movimiento reducido, el cambio ocurre de golpe al final del tramo. */
+    animation-timing-function: steps(1, end);
   }
 }
 
 @keyframes fondo-nav {
-  from { background-color: transparent; }
-  to { background-color: var(--black); }
+  from {
+    background-color: transparent;
+  }
+  to {
+    background-color: var(--black);
+  }
 }
 
 @keyframes altura-nav {
-  from { min-height: var(--hero-nav-height); }
-  to { min-height: var(--compact-nav-height); }
+  from {
+    min-height: var(--hero-nav-height);
+  }
+  to {
+    min-height: var(--compact-nav-height);
+  }
 }
 
-/* ---------------- MENU HAMBURGUESA ---------------- */
+/* ------------------- MENU HAMBURGUESA ------------------------ */
 
 .primary-nav {
   flex: 1;
@@ -350,10 +437,11 @@ main .btn { margin-block: .75rem .375rem; }
     border-radius: 99px;
     background: currentColor;
     transform: translateX(-50%);
-    transition: transform .3s ease, opacity .2s ease;
+    transition:
+      transform 0.3s ease,
+      opacity 0.2s ease;
 
     /* Las tres barras parten del mismo centro. Subo la primera y bajo la tercera 5 px para dibujar el icono. */
-    /* En una regla anidada, & representa el selector exterior, aquí las barras del botón. :nth-child(1) apunta a la primera y :nth-child(3) a la tercera. */
     &:nth-child(1) {
       transform: translate(-50%, -5px);
     }
@@ -384,13 +472,19 @@ main .btn { margin-block: .75rem .375rem; }
     overflow: auto;
     /* Adapto el hueco bajo el logo a la altura del móvil. Con svh tomo la altura disponible cuando se ven las barras del navegador. */
     padding: clamp(88px, 15svh, 134px) var(--gutter) 28px;
-    background: radial-gradient(ellipse at top right, var(--ink), var(--black) 75%);
+    background: radial-gradient(
+      ellipse at top right,
+      var(--ink),
+      var(--black) 75%
+    );
     /* Cuando el panel está cerrado lo desplazo fuera de la pantalla y lo oculto para que sus enlaces no reciban clics ni el foco. La clase menu-open lo trae de vuelta. */
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transform: translateX(100%);
-    transition: transform .3s ease, opacity .3s ease;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
 
     /* El menú abierto usa la tipografía de los títulos y deja una fila amplia para cada enlace. */
     ul {
@@ -429,10 +523,9 @@ main .btn { margin-block: .75rem .375rem; }
       height: 32px;
       border: 1px solid var(--light-line);
       border-radius: 50%;
-      font: 500 .875rem/1 var(--body);
+      font: 500 0.875rem/1 var(--body);
     }
 
-    /* El margen automático baja el botón cuando sobra espacio. En pantallas bajas el panel se puede desplazar. */
     /* Dentro de .primary-nav, > .btn apunta al botón que cuelga directamente del menú. Los enlaces que están dentro de la lista siguen su propia regla. */
     > .btn {
       position: relative;
@@ -446,10 +539,9 @@ main .btn { margin-block: .75rem .375rem; }
       color: var(--paper);
       border-color: var(--light-gold);
 
-      /* Saco la flecha del flujo para que su ancho no desplace el texto. */
       span {
         position: absolute;
-        inset-inline-end: .375rem;
+        inset-inline-end: 0.375rem;
       }
     }
   }
@@ -482,17 +574,18 @@ main .btn { margin-block: .75rem .375rem; }
   }
 }
 
-/* ==================== PORTADAS COMPARTIDAS ==================== */
+/* ------------------- PORTADAS COMPARTIDAS ------------------------ */
 
-/* Aíslo las capas para que la foto y el degradado queden detrás del texto sin escapar de la portada. */
-.hero, .mini-hero {
+.hero,
+.mini-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background: var(--black);
   color: var(--paper);
 }
-.hero::after, .mini-hero::after {
+.hero::after,
+.mini-hero::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -500,7 +593,13 @@ main .btn { margin-block: .75rem .375rem; }
 }
 /* El degradado horizontal oscurece el lado del titular y pierde opacidad hacia la derecha para que el plato siga visible. */
 .hero::after {
-  background: linear-gradient(90deg, #101010 0%, #101010ec 28%, #10101070 51%, transparent 81%);
+  background: linear-gradient(
+    90deg,
+    #101010 0%,
+    #101010ec 28%,
+    #10101070 51%,
+    transparent 81%
+  );
 }
 .hero-photo {
   position: absolute;
@@ -508,61 +607,76 @@ main .btn { margin-block: .75rem .375rem; }
   inset: 0 0 0 auto;
   width: 100%;
   height: 100%;
-  /* La imagen cubre toda su caja sin deformarse. Si sobra foto, object-position indica qué parte conservo al recortar. */
   object-fit: cover;
   object-position: right 15%;
 }
-/* Miniportadas de Team, Menu y Contact */
+/* ------------------- MINIPORTADAS DE TEAM, MENU Y CONTACT ------------------------ */
 .mini-hero {
   min-height: clamp(230px, 24vw, 310px);
   display: flex;
   align-items: center;
 }
-/* La foto se funde con el fondo desde su propio borde. */
+.mini-hero::after {
+  background: linear-gradient(
+    90deg,
+    var(--black) 30%,
+    #101010aa 41.9%,
+    #10101044 51.7%,
+    transparent 68.5%
+  );
+}
 .mini-hero {
   .hero-photo {
     width: 70%;
     object-position: center 38%;
-    /* La máscara controla la opacidad de la foto. Empieza transparente y la recupera poco a poco para que el borde no se vea como un corte. */
-    mask-image: linear-gradient(90deg, transparent 0%, #0005 17%, #000b 31%, #000 55%);
   }
-  h1 { font-size: clamp(4rem, 7.8vw, 7rem); }
+  h1 {
+    font-size: clamp(4rem, 7.8vw, 7rem);
+  }
 }
 
-/* ==================== INDEX (index.html) ==================== */
+/* ------------------- INDEX (index.html) ------------------------ */
 
-/* Hero y enlace a Our Story */
+/* ------------------- HERO Y ENLACE A OUR STORY ------------------------ */
 .hero-inner {
   display: flex;
   align-items: center;
   position: relative;
 }
-.hero-copy { padding-block: 105px 74px; }
-/* Dejo un poco más de aire entre el texto del hero y el botón. */
 .hero-copy {
-  .btn { margin-top: 1.25rem; }
+  padding-block: 105px 74px;
+}
+.hero-copy {
+  .btn {
+    margin-top: 1.25rem;
+  }
   em {
     font-weight: 400;
-    font-size: .885em;
+    font-size: 0.885em;
   }
   p {
     max-width: 370px;
     margin-block: 15px 13px;
   }
 }
-.explore, .back-top {
+.explore,
+.back-top {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: .6rem .95rem;
+  padding: 0.6rem 0.95rem;
   border: 1px solid var(--light-line);
   border-radius: 24px;
-  font: 600 .75rem/1.3 var(--body);
+  font: 600 0.75rem/1.3 var(--body);
   text-decoration: none;
   color: var(--paper);
 }
-.explore, .back-top {
-  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+.explore,
+.back-top {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 
   &:is(:hover, :focus-visible) {
     background-color: var(--ink);
@@ -576,24 +690,30 @@ main .btn { margin-block: .75rem .375rem; }
   bottom: 22px;
   background: #101010b8;
 }
-/* Index: contenido */
+/* ------------------- INDEX: CONTENIDO ------------------------ */
 
-/* Al seguir el enlace a Our Story, dejo un hueco arriba para que la cabecera fija no tape el inicio de la sección. */
-#story { scroll-margin-top: var(--story-offset); }
-.story-photo, .preview-photo {
+/* scroll-margin-top deja un hueco al saltar a Our Story para que la cabecera fija no tape el inicio. */
+#story {
+  scroll-margin-top: var(--story-offset);
+}
+.story-photo,
+.preview-photo {
   width: 94%;
   object-fit: cover;
 }
-/* Index: Our Story */
-/* Fijo una proporción entre ancho y alto para que las fotos conserven su encuadre cuando cambia el ancho de la columna. */
-.story-photo { aspect-ratio: 1.24; }
-.preview-photo { aspect-ratio: 1.28; }
-/* Index: Two Ways to Dine */
+/* ------------------- INDEX: OUR STORY ------------------------ */
+/* Aspect ratio para que las fotos conserven su encuadre cuando cambia el ancho de la columna. */
+.story-photo {
+  aspect-ratio: 1.24;
+}
+.preview-photo {
+  aspect-ratio: 1.28;
+}
+/* ------------------- INDEX: TWO WAYS TO DINE ------------------------ */
 .preview-menus {
   width: 100%;
   margin-block: 2px;
 }
-/* El nombre usa el espacio libre y el precio solo ocupa lo que mide. Así los precios quedan alineados a la derecha. */
 .preview-menus div {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -601,23 +721,26 @@ main .btn { margin-block: .75rem .375rem; }
   padding: 10px 0;
   border-top: 1px solid var(--light-line);
 }
-.preview-menus div:last-child { border-bottom: 1px solid var(--light-line); }
+.preview-menus div:last-child {
+  border-bottom: 1px solid var(--light-line);
+}
 .preview-menus dt {
   color: var(--light-gold);
   font: 2.15rem/1.1 var(--heading);
 }
 .preview-menus dd:last-child {
   grid-column: 1 / -1;
-  font-size: .8125rem;
+  font-size: 0.8125rem;
 }
-.portrait, .brigade img {
+.portrait,
+.brigade img {
   width: 94%;
   object-fit: cover;
 }
 
-/* ==================== TEAM (team.html) ==================== */
+/* ------------------- TEAM (team.html) ------------------------ */
 
-/* Introducción e índice del equipo */
+/* ------------------- INTRODUCCIÓN E ÍNDICE DEL EQUIPO ------------------------ */
 /* Reparto el espacio en dos columnas casi iguales. Dejo un poco más de ancho a la derecha para el índice. */
 .team-intro {
   display: grid;
@@ -655,7 +778,9 @@ main .btn { margin-block: .75rem .375rem; }
     border-bottom: 1px solid var(--line);
     font: 400 1.75rem/1.1 var(--heading);
     text-decoration: none;
-    transition: color .25s ease, border-color .25s ease;
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease;
 
     &:is(:hover, :focus-visible) {
       color: var(--gold);
@@ -664,7 +789,7 @@ main .btn { margin-block: .75rem .375rem; }
 
     span {
       color: var(--gold);
-      transition: transform .25s ease;
+      transition: transform 0.25s ease;
     }
   }
 }
@@ -681,56 +806,61 @@ main .btn { margin-block: .75rem .375rem; }
   }
 }
 
-
-/* Chef y perfiles */
-/* Coloco el retrato del chef al lado de su biografía y doy un poco más de ancho al texto. */
+/* ------------------- CHEF Y PERFILES ------------------------ */
 .lead-profile {
   display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
   align-items: center;
   gap: 40px;
   padding-bottom: 56px;
   margin-bottom: 56px;
   border-bottom: 1px solid var(--line);
 }
-/* Doy al retrato principal una caja más ancha y desplazo el recorte hacia arriba para mantener visible la cara. */
 .lead-profile {
   .portrait {
     aspect-ratio: 1.19;
     object-position: center 10%;
   }
-  h3 { font-size: clamp(2.55rem, 4.3vw, 3.9rem); }
+  h3 {
+    font-size: clamp(2.55rem, 4.3vw, 3.9rem);
+  }
 }
-/* Los otros tres perfiles van en columnas iguales para que sus fotos y nombres se lean como un grupo. */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   .portrait {
-    aspect-ratio: .94;
+    aspect-ratio: 0.94;
     object-position: center top;
     margin-bottom: 16px;
   }
 }
-.profile p { font-size: .9375rem; }
+.profile p {
+  font-size: 0.9375rem;
+}
 .profile .role {
-  font-size: .8125rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   margin-block: 5px 8px;
 }
-/* Team: brigada de cocina */
-.brigade { margin-top: 24px; }
-.brigade img { aspect-ratio: 2.18; }
+/* ------------------- TEAM: BRIGADA DE COCINA ------------------------ */
+.brigade {
+  margin-top: 24px;
+}
+.brigade img {
+  aspect-ratio: 2.18;
+}
 .brigade figcaption {
-  font-size: .8125rem;
+  font-size: 0.8125rem;
   margin-top: 12px;
 }
 
-/* ==================== MENU (menu.html) ==================== */
+/* ------------------- MENU (menu.html) ------------------------ */
 
-/* Guía de alérgenos */
+/* ------------------- GUÍA DE ALÉRGENOS ------------------------ */
 
-.allergen-guide, .contact-form {
+.allergen-guide,
+.contact-form {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 18px;
@@ -739,7 +869,7 @@ main .btn { margin-block: .75rem .375rem; }
 /* Reparto la leyenda en cinco columnas en pantallas anchas y reduzco el número de columnas cuando hay menos sitio. */
 .allergen-grid {
   display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin-block: 11px;
   li {
@@ -749,20 +879,22 @@ main .btn { margin-block: .75rem .375rem; }
     padding: 6px 9px;
     border: 1px solid var(--line);
     border-radius: 7px;
-    font-size: .75rem;
+    font-size: 0.75rem;
     line-height: 1.35;
   }
 }
-.allergen-grid img, .allergen-tags img {
+.allergen-grid img,
+.allergen-tags img {
   flex: none;
   object-fit: contain;
 }
-.allergen-guide p { font-size: .8125rem; }
-/* Menu: menús degustación */
-/* Pongo los dos menús degustación uno al lado del otro. Las tarjetas se estiran hasta la altura de la más larga. */
+.allergen-guide p {
+  font-size: 0.8125rem;
+}
+/* ------------------- MENU: MENÚS DEGUSTACIÓN ------------------------ */
 .tasting-grid {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 22px;
   margin-block: 36px;
@@ -770,20 +902,19 @@ main .btn { margin-block: .75rem .375rem; }
 .tasting-card {
   display: flex;
   flex-direction: column;
-  padding: clamp(20px,2.75vw,32px);
+  padding: clamp(20px, 2.75vw, 32px);
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--paper);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 .tasting-card.dark {
   background: var(--black);
   border-color: var(--light-line);
 }
-/* Destaco las dos tarjetas al pasar el cursor. */
-.tasting-card {
-  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
-}
-
 @media (hover: hover) {
   .tasting-card:hover {
     border-color: var(--gold);
@@ -796,7 +927,7 @@ main .btn { margin-block: .75rem .375rem; }
 }
 
 .tasting-card h3 {
-  font-size: clamp(3rem,4.7vw,4.25rem);
+  font-size: clamp(3rem, 4.7vw, 4.25rem);
   margin-bottom: 10px;
 }
 .menu-meta {
@@ -804,27 +935,31 @@ main .btn { margin-block: .75rem .375rem; }
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 7px;
-  font-size: .8125rem;
+  font-size: 0.8125rem;
 }
-/* Aplico este tamaño al texto descriptivo. Dejo fuera el párrafo corto con los datos del menú porque tiene su propio estilo. */
 /* El > limita la regla a los párrafos que cuelgan directamente de la tarjeta. :not(.menu-meta) excluye el párrafo con los datos del menú. */
-.tasting-card > p:not(.menu-meta) { font-size: .875rem; }
-.courses { margin-block: 24px; }
-/* Cada pase tiene tres columnas: un hueco para el número, el nombre que puede saltar de línea y el espacio justo para los iconos. */
+.tasting-card > p:not(.menu-meta) {
+  font-size: 0.875rem;
+}
+.courses {
+  margin-block: 24px;
+}
 /* El signo > significa «hijo directo». Aplico la cuadrícula a cada pase de la lista .courses. Los li de la lista de alérgenos están un nivel más abajo y conservan su propio estilo. */
 .courses > li {
   display: grid;
-  grid-template-columns: 25px minmax(0,1fr) auto;
+  grid-template-columns: 25px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
   padding-block: 8px;
   border-top: 1px solid var(--line);
-  font-size: .875rem;
+  font-size: 0.875rem;
 }
-/* El espacio después de .dark busca elementos que estén dentro de cualquier bloque oscuro. El > sigue limitando la regla a los pases de la lista principal. */
-.dark .courses > li, .dark .wine { border-color: var(--light-line); }
+.dark .courses > li,
+.dark .wine {
+  border-color: var(--light-line);
+}
 .course-number {
-  font-size: .6875rem;
+  font-size: 0.6875rem;
   font-weight: 600;
 }
 .allergen-tags {
@@ -841,12 +976,19 @@ main .btn { margin-block: .75rem .375rem; }
   border: 1px solid var(--line);
   border-radius: 18px;
 }
-.dark .allergen-tags li { border-color: var(--light-line); }
-.dark .allergen-tags img { filter: brightness(0) invert(.93); }
+.dark .allergen-tags li {
+  border-color: var(--light-line);
+}
+/* brightness(0) pone el icono en negro e invert(.93) lo vuelve gris claro para que se lea sobre el fondo oscuro. */
+.dark .allergen-tags img {
+  filter: brightness(0) invert(0.93);
+}
 /* Resalto la etiqueta al pasar el cursor con un fondo suave y un borde dorado. */
 /* Agrupo las dos listas de alérgenos para compartir el efecto entre sus li directos. */
 :is(.allergen-grid, .allergen-tags) > li {
-  transition: background-color .22s ease, border-color .22s ease;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease;
 
   &:hover {
     background-color: #78583118;
@@ -864,7 +1006,7 @@ main .btn { margin-block: .75rem .375rem; }
 .allergen-labels li {
   gap: 5px;
   padding-inline: 7px;
-  font-size: .6875rem;
+  font-size: 0.6875rem;
 }
 .wine {
   margin-top: auto;
@@ -875,12 +1017,11 @@ main .btn { margin-block: .75rem .375rem; }
   max-width: 62ch;
   margin-block: 0 20px;
 }
-/* Menu: platos de autor */
+/* ------------------- MENU: PLATOS DE AUTOR ------------------------ */
 .dish-grid {
   --dish-column-gap: 1.375rem;
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  /* Repito el área destacada en la primera fila para que el plato ocupe las dos columnas. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
     "featured featured"
     "prawn turbot"
@@ -889,11 +1030,21 @@ main .btn { margin-block: .75rem .375rem; }
   margin-top: 34px;
 
   /* El primero usa featured. :nth-child coloca los demás según su posición en el HTML. */
-  > .featured { grid-area: featured; }
-  > .dish:nth-child(2) { grid-area: prawn; }
-  > .dish:nth-child(3) { grid-area: turbot; }
-  > .dish:nth-child(4) { grid-area: lamb; }
-  > .dish:nth-child(5) { grid-area: dessert; }
+  > .featured {
+    grid-area: featured;
+  }
+  > .dish:nth-child(2) {
+    grid-area: prawn;
+  }
+  > .dish:nth-child(3) {
+    grid-area: turbot;
+  }
+  > .dish:nth-child(4) {
+    grid-area: lamb;
+  }
+  > .dish:nth-child(5) {
+    grid-area: dessert;
+  }
 }
 .dish-photo {
   /* En el mockup la foto ocupa un 94 % de la tarjeta y el texto puede usar todo su ancho. */
@@ -906,38 +1057,53 @@ main .btn { margin-block: .75rem .375rem; }
 /* Vega Gold ocupa dos columnas y usa el encuadre panorámico del mockup de escritorio. */
 .featured .dish-photo {
   /* La foto derecha deja libre el 6 % de su columna. Resto ese mismo hueco para que ambos bordes coincidan. */
-  width: calc(100% - (100% - var(--dish-column-gap)) * .03);
+  width: calc(100% - (100% - var(--dish-column-gap)) * 0.03);
   aspect-ratio: 2.48;
 }
 .dish {
-  h3 { font-size: 3rem; line-height: 1.06; }
+  h3 {
+    font-size: 3rem;
+    line-height: 1.06;
+  }
 
   p {
-    margin-top: .5rem;
+    margin-top: 0.5rem;
     color: #eff4f1de;
-    font-size: .9375rem;
+    font-size: 0.9375rem;
     line-height: 1.43;
   }
 }
 .featured {
-  h3 { font-size: 4.3125rem; }
-  p { max-width: 40rem; }
+  h3 {
+    font-size: 4.3125rem;
+  }
+  p {
+    max-width: 40rem;
+  }
 }
 
-/* ==================== CONTACT (contact.html) ==================== */
+/* ------------------- CONTACT (contact.html) ------------------------ */
 
-/* Información y formulario */
+/* ------------------- INFORMACIÓN Y FORMULARIO ------------------------ */
 
 /* Al abrir un enlace directo a un formulario, dejo 80 px de espacio arriba para que su inicio quede por debajo de la cabecera. */
-#reservation, #contact-message { scroll-margin-top: 80px; }
+#reservation,
+#contact-message {
+  scroll-margin-top: 80px;
+}
 
 /* En reservas, reparto el espacio entre la información y el formulario, con más sitio para los campos. */
 .contact-grid {
   display: grid;
   /* La columna del formulario recibe más ancho. El 0 de minmax permite que las columnas se encojan aunque un campo o un texto tenga un ancho mayor. */
-  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
-  gap: clamp(30px,4vw,58px);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(30px, 4vw, 58px);
   align-items: start;
+}
+/* El formulario de contacto coloca su título encima, en una sola columna. */
+.message-section .contact-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
 }
 .contact-details {
   width: 100%;
@@ -945,44 +1111,51 @@ main .btn { margin-block: .75rem .375rem; }
   padding-top: 13px;
 }
 .contact-details dt {
-  font-size: .6875rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   font-weight: 700;
-  letter-spacing: .13em;
+  letter-spacing: 0.13em;
   margin-bottom: 5px;
 }
-.contact-details dd { margin-bottom: 14px; }
+.contact-details dd {
+  margin-bottom: 14px;
+}
 .contact-details a {
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.contact-details a:hover { text-decoration: underline; }
+.contact-details a:hover {
+  text-decoration: underline;
+}
 .contact-form {
-  padding: clamp(19px,2.8vw,34px);
+  padding: clamp(19px, 2.8vw, 34px);
   h2 {
-    font-size: clamp(2.75rem,4vw,3.5rem);
+    font-size: clamp(2.75rem, 4vw, 3.5rem);
     margin-bottom: 8px;
   }
 }
-/* Contact: campos de los formularios */
+/* ------------------- CONTACT: CAMPOS DE LOS FORMULARIOS ------------------------ */
 /* Agrupo los campos cortos de dos en dos. Los largos, como el mensaje, cruzan las dos columnas con la clase wide. */
 .fields {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-block: 16px 20px;
 }
-/* La línea 1 es el inicio de la cuadrícula y -1 es su final. Así el mensaje ocupa una fila entera aunque cambie el número de columnas. */
 .fields {
-  .wide { grid-column: 1 / -1; }
+  .wide {
+    grid-column: 1 / -1;
+  }
   label {
     display: block;
-    font-size: .8125rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     margin-bottom: 6px;
   }
 }
-.fields input, .fields select, .fields textarea {
+.fields input,
+.fields select,
+.fields textarea {
   display: block;
   width: 100%;
   min-width: 0;
@@ -992,21 +1165,26 @@ main .btn { margin-block: .75rem .375rem; }
   border: 1px solid #272d2c62;
   border-radius: 6px;
   padding: 9px 11px;
-  font-size: .875rem;
+  font-size: 0.875rem;
 }
-.fields textarea { resize: vertical; }
-.fields input::placeholder, .fields textarea::placeholder { color: #4c5451; }
+.fields textarea {
+  resize: vertical;
+}
+.fields input::placeholder,
+.fields textarea::placeholder {
+  color: #4c5451;
+}
 .form-note {
-  font-size: .75rem;
+  font-size: 0.75rem;
   margin-top: 12px;
 }
-/* Reduzco el hueco antes del mapa para acercarlo a la información de contacto. Aun así, lo dejo crecer un poco en pantallas anchas. */
-.location-section { padding-top: clamp(24px,3vw,50px); }
-/* Contact: ubicación y mapa */
-/* Dejo una columna estrecha para la dirección y otra más ancha para que el mapa se pueda leer. */
+.location-section {
+  padding-top: clamp(24px, 3vw, 50px);
+}
+/* ------------------- CONTACT: UBICACIÓN Y MAPA ------------------------ */
 .location-grid {
   display: grid;
-  grid-template-columns: minmax(0, .41fr) minmax(0,1fr);
+  grid-template-columns: minmax(0, 0.41fr) minmax(0, 1fr);
   gap: 36px;
   align-items: center;
 }
@@ -1016,7 +1194,7 @@ main .btn { margin-block: .75rem .375rem; }
   border-top: 1px solid var(--line);
 }
 .map-caption {
-  font-size: .8125rem;
+  font-size: 0.8125rem;
   margin-top: 12px;
 }
 
@@ -1025,7 +1203,7 @@ main .btn { margin-block: .75rem .375rem; }
   aspect-ratio: 2.05;
   object-fit: cover;
 }
-/* Contact: galería y carrusel CSS */
+/* ------------------- CONTACT: GALERÍA Y CARRUSEL CSS ------------------------ */
 
 .carousel {
   max-width: 94%;
@@ -1036,7 +1214,6 @@ main .btn { margin-block: .75rem .375rem; }
   border: 0;
   isolation: isolate;
 }
-/* La galería pone las fotos en fila y este marco oculta las que quedan fuera. Cada foto ocupa el ancho de una vista completa. */
 .viewport {
   overflow: hidden;
   border-radius: 8px;
@@ -1045,9 +1222,8 @@ main .btn { margin-block: .75rem .375rem; }
 .slider {
   display: flex;
   width: 100%;
-  transition: transform .42s ease;
+  transition: transform 0.42s ease;
 }
-/* Cada foto ocupa el 100 % del ancho visible y flex evita que se comprima. Por eso desplazar la tira un 100 % avanza exactamente una foto. */
 .slide {
   flex: 0 0 100%;
   min-width: 0;
@@ -1058,14 +1234,15 @@ main .btn { margin-block: .75rem .375rem; }
   aspect-ratio: 2.53;
   object-fit: cover;
 }
-/* Reservo espacio a la derecha del pie de foto para que las flechas y el contador no se monten sobre el texto. */
 .slide figcaption {
   min-height: 98px;
   padding: 13px 180px 16px 18px;
-  h3 { font-size: clamp(2rem,3vw,2.6rem); }
+  h3 {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+  }
   p {
     margin-top: 4px;
-    font-size: .8125rem;
+    font-size: 0.8125rem;
   }
 }
 .slide-controls {
@@ -1086,7 +1263,11 @@ main .btn { margin-block: .75rem .375rem; }
   cursor: pointer;
   font-size: 1.35rem;
   user-select: none;
-  transition: background-color .22s ease, border-color .22s ease, color .22s ease, transform .22s ease;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
 
   &:hover {
     background-color: var(--light-gold);
@@ -1097,42 +1278,63 @@ main .btn { margin-block: .75rem .375rem; }
 .slide-count {
   min-width: 42px;
   text-align: center;
-  font-size: .6875rem;
+  font-size: 0.6875rem;
   font-weight: 600;
 }
-/* El foco de las flechas queda a la altura de los controles. */
-/* Coloco el radio oculto a la altura de las flechas para que el navegador no suba al principio de la galería al enfocarlo. */
 .carousel .slide-choice {
   left: 16px;
   bottom: 32px;
 }
-/* Como el radio no se ve, dibujo el contorno en la parte visible de la galería para indicar dónde está el foco. */
 .slide-choice:focus-visible ~ .viewport {
   outline: 2px solid var(--light-gold);
   outline-offset: 4px;
 }
-/* El radio marcado indica qué foto toca mostrar. Con ~ selecciono los elementos que vienen después del radio para desplazar la tira y mostrar las flechas de esa foto. */
-/* El # apunta al id del radio y :checked exige que esté marcado. El ~ alcanza la ventana del carrusel porque va después del radio y ambos tienen el mismo elemento padre. */
-#slide1:checked ~ .viewport .slider { transform: translateX(-0%); }
-#slide1:checked ~ .controls1 { display: flex; }
-#slide2:checked ~ .viewport .slider { transform: translateX(-100%); }
-#slide2:checked ~ .controls2 { display: flex; }
-#slide3:checked ~ .viewport .slider { transform: translateX(-200%); }
-#slide3:checked ~ .controls3 { display: flex; }
-#slide4:checked ~ .viewport .slider { transform: translateX(-300%); }
-#slide4:checked ~ .controls4 { display: flex; }
-#slide5:checked ~ .viewport .slider { transform: translateX(-400%); }
-#slide5:checked ~ .controls5 { display: flex; }
-#slide6:checked ~ .viewport .slider { transform: translateX(-500%); }
-#slide6:checked ~ .controls6 { display: flex; }
+/* El radio marcado indica qué foto toca mostrar. Con ~ selecciono los elementos que vienen después
+ del radio para desplazar la tira y mostrar las flechas de esa foto. */
+#slide1:checked ~ .viewport .slider {
+  transform: translateX(0);
+}
+#slide1:checked ~ .controls1 {
+  display: flex;
+}
+#slide2:checked ~ .viewport .slider {
+  transform: translateX(-100%);
+}
+#slide2:checked ~ .controls2 {
+  display: flex;
+}
+#slide3:checked ~ .viewport .slider {
+  transform: translateX(-200%);
+}
+#slide3:checked ~ .controls3 {
+  display: flex;
+}
+#slide4:checked ~ .viewport .slider {
+  transform: translateX(-300%);
+}
+#slide4:checked ~ .controls4 {
+  display: flex;
+}
+#slide5:checked ~ .viewport .slider {
+  transform: translateX(-400%);
+}
+#slide5:checked ~ .controls5 {
+  display: flex;
+}
+#slide6:checked ~ .viewport .slider {
+  transform: translateX(-500%);
+}
+#slide6:checked ~ .controls6 {
+  display: flex;
+}
 
-/* ==================== PIE COMPARTIDO ==================== */
+/* ------------------- PIE COMPARTIDO ------------------------ */
 
 .footer {
-  padding-block: clamp(35px,4.4vw,60px) 35px;
+  padding-block: clamp(35px, 4.4vw, 60px) 35px;
   background-color: var(--black);
 }
-/* Uso dos columnas que se reparten el hueco para los datos y una tercera que se ajusta al ancho del botón. */
+
 .footer-info {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
@@ -1147,16 +1349,18 @@ main .btn { margin-block: .75rem .375rem; }
   object-position: left center;
 }
 .footer-info p {
-  font-size: .875rem;
+  font-size: 0.875rem;
   margin-top: 3px;
 }
 .footer-nav {
   border-top: 1px solid var(--light-line);
   padding-block: 9px;
 }
-.footer-nav a { font-size: .8125rem; }
+.footer-nav a {
+  font-size: 0.8125rem;
+}
 .copyright {
-  font-size: .75rem;
+  font-size: 0.75rem;
   margin-top: 10px;
 }
 .back-top {
@@ -1166,48 +1370,88 @@ main .btn { margin-block: .75rem .375rem; }
 }
 
 @media screen and (max-width: 1000px) {
-  .contact-grid { grid-template-columns: 1fr; }
-  .allergen-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .location-map { aspect-ratio: 1.36; }
-  .hero-copy {
-    h1 { font-size: clamp(4rem,9.9vw,5.5rem); }
-    p { max-width: 285px; }
+  .contact-grid {
+    grid-template-columns: 1fr;
   }
-  .gallery-photo { aspect-ratio: 2.14; }
+  .allergen-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .location-map {
+    aspect-ratio: 1.36;
+  }
+  .hero-copy {
+    h1 {
+      font-size: clamp(4rem, 9.9vw, 5.5rem);
+    }
+    p {
+      max-width: 285px;
+    }
+  }
+  .gallery-photo {
+    aspect-ratio: 2.14;
+  }
 }
 
 @media screen and (max-width: 650px) {
   :root {
     --gutter: 16px;
   }
-  .header-inner { min-height: 64px; }
-  .section-copy, .section-intro { gap: 12px; }
-  .split, .lead-profile, .team-grid, .tasting-grid, .location-grid { grid-template-columns: 1fr; }
-  .explore { bottom: 16px; }
-  .explore span { display: none; }
-  /* Team, Menu y Contact: miniportadas */
+  .header-inner {
+    min-height: 64px;
+  }
+  .section-copy,
+  .section-intro {
+    gap: 12px;
+  }
+  .split,
+  .lead-profile,
+  .team-grid,
+  .tasting-grid,
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+  .explore {
+    bottom: 16px;
+  }
+  .explore span {
+    display: none;
+  }
+  /* ------------------- TEAM, MENU Y CONTACT: MINIPORTADAS ------------------------ */
   .mini-hero {
     align-items: end;
     padding-bottom: 24px;
     .hero-photo {
       width: 100%;
       object-position: center;
-      mask-image: none;
     }
   }
-  .mini-hero::after { background: linear-gradient(180deg,transparent 25%,#10101040 46%,#101010f5 100%); }
-  /* Index: historia y menús */
-  .story-photo { aspect-ratio: 1.32; }
+  /* En móvil puse la foto a todo lo ancho y cambié el degradado de ::after 
+  para oscurecer la parte de abajo. Dejé el degradado entre la foto y el título para 
+  que el texto se lea bien. */
+  .mini-hero::after {
+    background: linear-gradient(
+      180deg,
+      transparent 25%,
+      #10101040 46%,
+      #101010f5 100%
+    );
+  }
+  /* ------------------- INDEX: HISTORIA Y MENÚS ------------------------ */
+  .story-photo {
+    aspect-ratio: 1.32;
+  }
   .tasting-preview .preview-photo {
     grid-row: 2;
     aspect-ratio: 1.32;
   }
-  /* Team: perfiles y brigada */
+  /* ------------------- TEAM: PERFILES Y BRIGADA ------------------------ */
   .lead-profile {
     gap: 20px;
     padding-bottom: 34px;
     margin-bottom: 34px;
-    .portrait { aspect-ratio: .95; }
+    .portrait {
+      aspect-ratio: 0.95;
+    }
   }
   .team-grid {
     gap: 32px;
@@ -1216,23 +1460,41 @@ main .btn { margin-block: .75rem .375rem; }
       object-position: center 9%;
     }
   }
-  .brigade img { aspect-ratio: 1.52; }
-  /* Menu: alérgenos y platos */
-  .allergen-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .course-number { width: 18px; }
+  .brigade img {
+    aspect-ratio: 1.52;
+  }
+  /* ------------------- MENU: ALÉRGENOS Y PLATOS ------------------------ */
+  .allergen-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .course-number {
+    width: 18px;
+  }
   .courses > li {
-    grid-template-columns: 18px minmax(0,1fr) auto;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
     gap: 7px;
   }
-  .courses .allergen-tags { max-width: 105px; }
-  /* En móvil los encuadres son más altos para seguir las proporciones del mockup. */
-  .dish-photo { aspect-ratio: 1.52; }
-  .featured .dish-photo { width: 94%; aspect-ratio: 1.24; }
-  /* Contact: reserva, mapa y galería */
-  /* En móvil dejo un campo por fila para que las etiquetas y las cajas tengan anchura suficiente. */
-  .fields { grid-template-columns: 1fr; }
-  .location-map { aspect-ratio: 1.2; }
-  .gallery-photo { aspect-ratio: 1.49; }
+  .courses .allergen-tags {
+    max-width: 105px;
+  }
+  /* En móvil los ratio son más altos para seguir las proporciones del mockup. */
+  .dish-photo {
+    aspect-ratio: 1.52;
+  }
+  .featured .dish-photo {
+    width: 94%;
+    aspect-ratio: 1.24;
+  }
+  /* ------------------- CONTACT: RESERVA, MAPA Y GALERÍA ------------------------ */
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .location-map {
+    aspect-ratio: 1.2;
+  }
+  .gallery-photo {
+    aspect-ratio: 1.49;
+  }
   .slide figcaption {
     min-height: 159px;
     padding: 13px 14px 58px;
@@ -1242,107 +1504,209 @@ main .btn { margin-block: .75rem .375rem; }
     left: 14px;
     bottom: 10px;
   }
-  /* Compartido: pie */
+  /* ------------------- COMPARTIDO: PIE ------------------------ */
   .footer-info {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  /* En móvil oculto el botón que es hijo directo del bloque de información del pie. Los enlaces del logo y de navegación siguen visibles. */
-  .footer-info > .btn { display: none; }
+  .footer-info > .btn {
+    display: none;
+  }
 }
 
 @media screen and (max-width: 360px) {
-  :root { --gutter: 14px; }
-  .tasting-card { padding-inline: 14px; }
+  :root {
+    --gutter: 14px;
+  }
+  .tasting-card {
+    padding-inline: 14px;
+  }
 }
 
-/* ==================== MEDIDAS DEL MOCKUP ==================== */
-/* Escritorio Full HD es la referencia. Portátil, tableta y móvil adaptan el espacio disponible. */
+/* ------------------- MEDIDAS DEL MOCKUP ------------------------ */
 
 :root {
   --space: 4.75rem;
-  /* En la composición del mockup doy más aire a los lados. El límite superior evita que los márgenes sigan creciendo en pantallas grandes. */
   --gutter: clamp(48px, 6.944vw, 100px);
 }
 
-.section-intro { gap: .75rem; }
-.eyebrow { gap: .5625rem; }
-.footer { padding-block: 3rem 2.25rem; }
-.carousel { margin-inline: 0 auto; }
+.section-intro {
+  gap: 0.75rem;
+}
+.eyebrow {
+  gap: 0.5625rem;
+}
+.footer {
+  padding-block: 3rem 2.25rem;
+}
+.carousel {
+  margin-inline: 0 auto;
+}
 .mini-hero {
-  align-items: start; padding-top: 4.875rem;
-  h1 { line-height: 1; }
+  align-items: start;
+  padding-top: 4.875rem;
+  h1 {
+    line-height: 1;
+  }
 }
 
-/* Index: portada, historia y menús */
+/* ------------------- INDEX: PORTADA, HISTORIA Y MENÚS ------------------------ */
 /* Elijo el menor valor como altura mínima para que la portada base no reserve más altura que la ventana. Si el contenido necesita más sitio, la caja aún puede crecer. */
-.hero-inner { min-height: min(100vh, 45.625rem); align-items: start; }
-.hero-copy { padding: 10.5625rem 0 3rem; }
-.hero h1 { line-height: 1.04; }
-.hero h1 br { display: none; }
+.hero-inner {
+  min-height: min(100vh, 45.625rem);
+  align-items: start;
+}
 .hero-copy {
-  em { display: block; margin-top: .4375rem; }
-  p { max-width: 23.5rem; margin-block: .4375rem; }
+  padding: 10.5625rem 0 3rem;
 }
-#story { padding-block: 6rem; }
-#story .section-copy { gap: 1.125rem; }
-#story .split { grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr); gap: 4.75rem; }
-.story-photo { aspect-ratio: 594 / 480; }
-.photo-label { margin-top: .75rem; }
-section[aria-labelledby="dining-title"] { padding-block: 5rem; }
+.hero h1 {
+  line-height: 1.04;
+}
+.hero h1 br {
+  display: none;
+}
+.hero-copy {
+  em {
+    display: block;
+    margin-top: 0.4375rem;
+  }
+  p {
+    max-width: 23.5rem;
+    margin-block: 0.4375rem;
+  }
+}
+#story {
+  padding-block: 6rem;
+}
+#story .section-copy {
+  gap: 1.125rem;
+}
+#story .split {
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
+  gap: 4.75rem;
+}
+.story-photo {
+  aspect-ratio: 594 / 480;
+}
+.photo-label {
+  margin-top: 0.75rem;
+}
+section[aria-labelledby="dining-title"] {
+  padding-block: 5rem;
+}
 .tasting-preview {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr); gap: 4.75rem;
-  .section-copy { gap: .9375rem; }
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+  gap: 4.75rem;
+  .section-copy {
+    gap: 0.9375rem;
+  }
 }
-.preview-photo { aspect-ratio: 594 / 462; }
+.preview-photo {
+  aspect-ratio: 594 / 462;
+}
 
-/* Team: índice, perfiles y brigada */
+/* ------------------- TEAM: ÍNDICE, PERFILES Y BRIGADA ------------------------ */
 .team-intro {
   margin-bottom: 3.5rem;
-  .section-intro { margin-bottom: 0; }
+  .section-intro {
+    margin-bottom: 0;
+  }
 }
-.team-index a { min-height: 3.5rem; padding-block: .625rem; }
+.team-index a {
+  min-height: 3.5rem;
+  padding-block: 0.625rem;
+}
 .lead-profile {
-  grid-template-columns: minmax(0, 0.58fr) minmax(0, 0.62fr); gap: 2.5rem; padding-bottom: 3.75rem; margin-bottom: 3.75rem;
-  .portrait { aspect-ratio: 583 / 490; }
+  grid-template-columns: minmax(0, 0.58fr) minmax(0, 0.62fr);
+  gap: 2.5rem;
+  padding-bottom: 3.75rem;
+  margin-bottom: 3.75rem;
+  .portrait {
+    aspect-ratio: 583 / 490;
+  }
 }
 .team-grid {
   gap: 1.5rem;
-  .portrait { aspect-ratio: 397 / 421; margin-bottom: 1.25rem; }
+  .portrait {
+    aspect-ratio: 397 / 421;
+    margin-bottom: 1.25rem;
+  }
 }
-#brigade-title { margin-top: 1.125rem; }
-.brigade { margin-top: 1.125rem; }
-.brigade img { aspect-ratio: 1240 / 570; }
+#brigade-title {
+  margin-top: 1.125rem;
+}
+.brigade {
+  margin-top: 1.125rem;
+}
+.brigade img {
+  aspect-ratio: 1240 / 570;
+}
 
-/* Menu: carta, guía de alérgenos y platos */
-section[aria-labelledby="tasting-title"] .section-intro { margin-bottom: 2.375rem; }
-.tasting-grid { gap: 1.375rem; margin-block: 2.375rem; }
-.menu-note { margin-bottom: 2.375rem; }
-#signatures-title { margin-top: 2.375rem; }
-.dish-grid { gap: 2.75rem var(--dish-column-gap); margin-top: 2.375rem; }
+/* ------------------- MENU: CARTA, GUÍA DE ALÉRGENOS Y PLATOS ------------------------ */
+section[aria-labelledby="tasting-title"] .section-intro {
+  margin-bottom: 2.375rem;
+}
+.tasting-grid {
+  gap: 1.375rem;
+  margin-block: 2.375rem;
+}
+.menu-note {
+  margin-bottom: 2.375rem;
+}
+#signatures-title {
+  margin-top: 2.375rem;
+}
+.dish-grid {
+  gap: 2.75rem var(--dish-column-gap);
+  margin-top: 2.375rem;
+}
 
-/* Contact: reserva, mapa y galería */
-.contact-grid { grid-template-columns: minmax(0, 0.71fr) minmax(0, 1fr); gap: 3.25rem; }
-.contact-grid .section-copy { gap: .8125rem; }
-.contact-form { padding: 2.0625rem; }
-.fields { gap: 1.125rem 1rem; margin-block: 1.125rem; }
-.fields input, .fields select, .fields textarea { min-height: 3.0625rem; }
-.location-section { padding-block: 4.125rem; }
-.location-grid { grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr); gap: 2.25rem; }
-.location-grid .section-copy { gap: 1rem; }
-.location-map { aspect-ratio: 864 / 400; }
-section[aria-labelledby="gallery-title"] { padding-block: 4.5rem 4.625rem; }
-/* El primer selector localiza la sección de la galería por su título. El espacio permite ajustar la introducción que hay dentro de esa sección. */
-section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bottom: 1.625rem; }
+/* ------------------- CONTACT: RESERVA, MAPA Y GALERÍA ------------------------ */
+.contact-grid {
+  grid-template-columns: minmax(0, 0.71fr) minmax(0, 1fr);
+  gap: 3.25rem;
+}
+.contact-grid .section-copy {
+  gap: 0.8125rem;
+}
+.contact-form {
+  padding: 2.0625rem;
+}
+.fields {
+  gap: 1.125rem 1rem;
+  margin-block: 1.125rem;
+}
+.fields input,
+.fields select,
+.fields textarea {
+  min-height: 3.0625rem;
+}
+.location-section {
+  padding-block: 4.125rem;
+}
+.location-grid {
+  grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);
+  gap: 2.25rem;
+}
+.location-grid .section-copy {
+  gap: 1rem;
+}
+.location-map {
+  aspect-ratio: 864 / 400;
+}
+section[aria-labelledby="gallery-title"] {
+  padding-block: 4.5rem 4.625rem;
+}
+section[aria-labelledby="gallery-title"] .section-intro {
+  gap: 0.5rem;
+  margin-bottom: 1.625rem;
+}
 
-/* Empecé a maquetar en el portátil y usé esa pantalla como referencia.
-   Cuando probé el diseño en el monitor Full HD, ya tenía casi toda la web hecha
-   y vi que algunas medidas no quedaban igual. Por eso añadí este bloque a partir
-   de 1920 px de ancho: ajusto la vista grande y conservo la del portátil como base. */
-/* ==================== ADAPTACIÓN POR TAMAÑO ==================== */
+/* ------------------- ADAPTACIÓN POR TAMAÑO ------------------------ */
 @media screen and (min-width: 1920px) {
   :root {
-    /* Al cambiar el tamaño base, las medidas en rem crecen juntas en escritorio. Uso min para que ese aumento tenga un límite. */
+    /* Al cambiar el tamaño base, las medidas en rem crecen juntas en escritorio. 
+    Uso min para que ese aumento tenga un límite. */
     font-size: min(1.111111vw, 22.5px);
     --gutter: 6.25rem;
     --space: 4.75rem;
@@ -1352,78 +1716,77 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
     --story-offset: 5rem;
   }
 
-  .header-inner { gap: 0; }
-  /* Anido los ajustes de la lista y sus enlaces para tener la navegación en el mismo bloque. */
+  .header-inner {
+    gap: 0;
+  }
   .primary-nav {
-    ul { gap: .75rem; }
+    ul {
+      gap: 0.75rem;
+    }
 
     a {
       min-height: 2.3125rem;
-      padding-inline: .625rem;
+      padding-inline: 0.625rem;
     }
   }
   .btn {
-    gap: .94rem;
-    padding: .375rem .375rem .375rem 1.0625rem;
+    gap: 0.94rem;
+    padding: 0.375rem 0.375rem 0.375rem 1.0625rem;
 
     span {
       width: 2rem;
       height: 2rem;
     }
   }
-  /* Team, Menu y Contact: miniportadas */
+  /* ------------------- TEAM, MENU Y CONTACT: MINIPORTADAS ------------------------ */
   .mini-hero {
     min-height: 19.375rem;
-    align-items: start;
-    padding-top: 4.875rem;
     h1 {
       font-size: 7rem;
-      line-height: 1;
     }
   }
 
-  h2 { font-size: 5.375rem; }
-  .section-copy { gap: 1.125rem; }
+  h2 {
+    font-size: 5.375rem;
+  }
+  .section-copy {
+    gap: 1.125rem;
+  }
   .section-intro {
-    gap: .75rem;
     margin-bottom: 2.375rem;
   }
-  .section-intro > p:not(.eyebrow) { max-width: 35.9375rem; }
-  .eyebrow { gap: .5625rem; }
-  .eyebrow::before { width: 1.5rem; }
-  /* Index: historia y menús */
-  #story { padding-block: 6rem; }
-  #story .split {
-    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
-    gap: 4.75rem;
+  .section-intro > p:not(.eyebrow) {
+    max-width: 35.9375rem;
   }
-  /* En este bloque las proporciones de las fotos salen de sus cajas en Figma. El primer valor es el ancho de referencia y el segundo es la altura. */
-  .story-photo { aspect-ratio: 594 / 480; }
-  .photo-label { margin-top: .75rem; }
-  /* Los corchetes buscan una section con ese valor de aria-labelledby. Así ajusto solo la sección de los menús en Home usando el id de su título. */
-  section[aria-labelledby="dining-title"] { padding-block: 5rem; }
-  .tasting-preview {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
-    gap: 4.75rem;
-    .section-copy { gap: .9375rem; }
+  .eyebrow::before {
+    width: 1.5rem;
   }
-  .preview-photo { aspect-ratio: 594 / 462; }
-  #dining-title { font-size: 4.9375rem; }
-  .preview-menus div { padding-block: .625rem; }
+  /* ------------------- INDEX: HISTORIA Y MENÚS ------------------------ */
+  #dining-title {
+    font-size: 4.9375rem;
+  }
+  .preview-menus div {
+    padding-block: 0.625rem;
+  }
 
-  /* Team: perfiles y brigada */
-  .team-intro { margin-bottom: 3.5rem; }
+  /* ------------------- TEAM: PERFILES Y BRIGADA ------------------------ */
   .lead-profile {
     grid-template-columns: minmax(0, 0.58fr) minmax(0, 0.62fr);
     gap: 2.5rem;
     padding-bottom: 3.75rem;
     margin-bottom: 3.75rem;
-    .portrait { aspect-ratio: 583 / 490; }
-    h3 { font-size: 3.875rem; }
+    .portrait {
+      aspect-ratio: 583 / 490;
+    }
+    h3 {
+      font-size: 3.875rem;
+    }
   }
   .team-grid {
     gap: 1.5rem;
-    h3 { font-size: 2.5625rem; }
+    h3 {
+      font-size: 2.5625rem;
+    }
     .portrait {
       aspect-ratio: 397 / 421;
       margin-bottom: 1.25rem;
@@ -1433,38 +1796,40 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
     font-size: 4.375rem;
     margin-top: 1.125rem;
   }
-  .brigade { margin-top: 1.125rem; }
-  .brigade img { aspect-ratio: 1240 / 570; }
   .brigade figcaption {
     max-width: 37.5rem;
     margin-top: 1.125rem;
   }
 
-  /* Menu: alérgenos y degustación */
-  .allergen-guide { padding: 1rem 1.125rem; }
+  /* ------------------- MENU: ALÉRGENOS Y DEGUSTACIÓN ------------------------ */
+  .allergen-guide {
+    padding: 1rem 1.125rem;
+  }
   .allergen-grid {
-    gap: .5rem;
-    margin-block: .625rem;
-    li { padding: .4375rem .5625rem; }
+    gap: 0.5rem;
+    margin-block: 0.625rem;
+    li {
+      padding: 0.4375rem 0.5625rem;
+    }
     img {
       width: 1.25rem;
       height: 1.25rem;
     }
   }
-  .tasting-grid {
-    gap: 1.375rem;
-    margin-block: 2.375rem;
-  }
   .tasting-card {
     min-height: 40.3125rem;
     padding: 2rem;
   }
-  .tasting-card h3 { font-size: 4.25rem; }
-  .courses { margin-block: 1.5rem; }
+  .tasting-card h3 {
+    font-size: 4.25rem;
+  }
+  .courses {
+    margin-block: 1.5rem;
+  }
   .courses > li {
-    grid-template-columns: 1.5625rem minmax(0,1fr) auto;
-    gap: .5rem;
-    padding-block: .5rem;
+    grid-template-columns: 1.5625rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
   }
   .allergen-tags li {
     min-width: 1.5rem;
@@ -1474,54 +1839,38 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
     width: 1rem;
     height: 1rem;
   }
-  /* Menu: platos de autor */
+  /* ------------------- MENU: PLATOS DE AUTOR ------------------------ */
   #signatures-title {
     font-size: 4.5rem;
     margin-top: 2.375rem;
   }
-  .dish-grid {
-    gap: 2.75rem var(--dish-column-gap);
-    margin-top: 2.375rem;
-  }
 
-  /* Contact: reserva */
-  .contact-grid {
-    grid-template-columns: minmax(0, 0.71fr) minmax(0, 1fr);
-    gap: 3.25rem;
+  /* ------------------- CONTACT: RESERVA ------------------------ */
+  #contact-title {
+    font-size: 5.5rem;
   }
-  .contact-grid .section-copy { gap: .8125rem; }
-  #contact-title { font-size: 5.5rem; }
   .contact-form {
-    padding: 2.0625rem;
     h2 {
       font-size: 3.5rem;
       margin-bottom: 1.125rem;
     }
   }
-  .fields {
-    gap: 1.125rem 1rem;
-    margin-block: 1.125rem;
+  .fields input,
+  .fields select,
+  .fields textarea {
+    padding: 0.5625rem 0.6875rem;
   }
-  .fields input, .fields select, .fields textarea {
-    padding: .5625rem .6875rem;
+  /* ------------------- CONTACT: MAPA Y GALERÍA ------------------------ */
+  #location-title,
+  #gallery-title {
+    font-size: 4.6875rem;
   }
-  /* Contact: mapa y galería */
-  .location-section { padding-block: 4.125rem; }
-  .location-grid {
-    grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);
-    gap: 2.25rem;
+  .gallery-photo {
+    aspect-ratio: 1240 / 490;
   }
-  #location-title, #gallery-title { font-size: 4.6875rem; }
-  .location-map { aspect-ratio: 864 / 400; }
-  section[aria-labelledby="gallery-title"] { padding-block: 4.5rem 4.625rem; }
-  section[aria-labelledby="gallery-title"] .section-intro {
-    gap: .5rem;
-    margin-bottom: 1.625rem;
-  }
-  .gallery-photo { aspect-ratio: 1240 / 490; }
   .slide figcaption {
     min-height: 6.125rem;
-    padding: .8125rem 11.25rem 1rem 1.125rem;
+    padding: 0.8125rem 11.25rem 1rem 1.125rem;
   }
   .slide-controls {
     right: 1.0625rem;
@@ -1532,60 +1881,79 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
     height: 2.75rem;
   }
 
-  /* Compartido: pie */
-  .footer { padding-block: 3rem 2.25rem; }
-  .footer-info { margin-bottom: 1.375rem; }
+  /* ------------------- COMPARTIDO: PIE ------------------------ */
+  .footer-info {
+    margin-bottom: 1.375rem;
+  }
   .footer-brand img {
     width: 8rem;
     height: 4.375rem;
   }
 
-  /* Home: medidas de la cabecera al empezar sobre el hero. */
+  /* ------------------- HOME: MEDIDAS DE LA CABECERA AL EMPEZAR SOBRE EL HERO ------------------------ */
   .home-header {
-    .header-inner { min-height: 6.25rem; }
-    .brand img { width: 7rem; height: 3.875rem; }
-
-    /* El ajuste de la animación solo se aplica si el navegador la admite. */
-    @supports (animation-timeline: view()) and (timeline-scope: --hero-scroll) {
-      --hero-nav-height: 6.25rem;
+    .header-inner {
+      min-height: 6.25rem;
     }
+    .brand img {
+      width: 7rem;
+      height: 3.875rem;
+    }
+
+    --hero-nav-height: 6.25rem;
   }
 }
 
-/* En portátil uso clamp para acotar la altura del hero. Con min el mínimo de la portada tampoco supera la altura disponible de la ventana. */
-/* Portátil: composición de escritorio con medidas fluidas. */
+/* ------------------- PORTÁTIL ------------------------ */
 @media screen and (min-width: 1001px) and (max-width: 1919px) {
-  .hero-inner { min-height: min(100vh, clamp(625px, 50.694vw, 730px)); }
-  .hero-copy { padding-top: clamp(138px, 11.736vw, 169px); }
-  .mini-hero { min-height: clamp(264px, 21.528vw, 310px); }
-  #story .split, .tasting-preview { gap: clamp(38px, 5.278vw, 76px); }
+  .hero-inner {
+    min-height: min(100vh, clamp(625px, 50.694vw, 730px));
+  }
+  .hero-copy {
+    padding-top: clamp(138px, 11.736vw, 169px);
+  }
+  .mini-hero {
+    min-height: clamp(264px, 21.528vw, 310px);
+  }
+  #story .split,
+  .tasting-preview {
+    gap: clamp(38px, 5.278vw, 76px);
+  }
 }
 
-/* Index: portada de escritorio, proporcionada al marco de Figma. */
-/* Uso 100vh para que la portada llene la ventana en escritorio. Clamp pone un mínimo y un máximo al hueco encima del título, así los botones caben también en ventanas con menos altura. */
+/* ------------------- INDEX------------------------ */
 @media screen and (min-width: 1600px) {
   .hero-inner {
-    /* Quito un margen fluido a cada lado para que el texto del hero se alinee con el diseño de escritorio sin quedar pegado al borde. */
     width: calc(100% - 2 * clamp(100px, 6.944vw, 141px));
     min-height: 100vh;
   }
-  .hero .hero-photo { object-position: right 12%; }
+  .hero .hero-photo {
+    object-position: right 12%;
+  }
   .hero::after {
     /* Combino dos degradados. El de arriba ayuda a leer la navegación y el horizontal oscurece el lado del titular sin tapar el plato. */
     background:
-      linear-gradient(180deg, #101010e0, transparent) top / 100% clamp(145px, 10.07vw, 204px) no-repeat,
-      linear-gradient(90deg, #000 0%, #070707 30%, #10101073 51%, transparent 80%);
+      linear-gradient(180deg, #101010e0, transparent) top / 100%
+        clamp(145px, 10.07vw, 204px) no-repeat,
+      linear-gradient(
+        90deg,
+        #000 0%,
+        #070707 30%,
+        #10101073 51%,
+        transparent 80%
+      );
   }
   .hero-copy {
-    /* El espacio encima del titular responde a la altura de la ventana. El máximo también depende del ancho para conservar las proporciones del diseño en escritorio. */
     padding-top: clamp(108px, 23.15vh, clamp(169px, 11.736vw, 238px));
     padding-bottom: 4.625rem;
   }
-  .hero h1 { font-size: clamp(121px, 8.403vw, 170px); }
+  .hero h1 {
+    font-size: clamp(121px, 8.403vw, 170px);
+  }
   .hero-copy {
     em {
       font-size: clamp(107px, 7.431vw, 150px);
-      margin-top: clamp(7px, .486vw, 10px);
+      margin-top: clamp(7px, 0.486vw, 10px);
     }
     p {
       max-width: clamp(376px, 26.111vw, 529px);
@@ -1594,113 +1962,237 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
     }
   }
   .explore {
-    /* Anclo la flecha al borde inferior del hero. Dejo entre 20 y 28 px para que quede separada del borde sin alejarse demasiado. */
     bottom: clamp(20px, 1.389vw, 28px);
-    padding: .65rem .875rem;
+    padding: 0.65rem 0.875rem;
   }
 }
 
-/* En tableta mantengo dos columnas donde la foto y el texto todavía caben bien. Pongo los datos y el formulario de Contact uno debajo del otro. */
-/* Tableta: medidas del marco de 834 px. */
+/* ------------------- TABLET------------------------ */
 @media screen and (min-width: 651px) and (max-width: 1000px) {
-  /* En tableta reduzco los márgenes para dar más sitio al texto y a las fotos. Los mantengo entre 32 y 48 px. */
-  :root { --gutter: clamp(32px, 5.7554vw, 48px); }
-  .hero-inner { min-height: min(100vh, 625px); }
+  :root {
+    --gutter: clamp(32px, 5.7554vw, 48px);
+  }
+  .hero-inner {
+    min-height: min(100vh, 625px);
+  }
   .hero-copy {
     padding-top: 138px;
-    h1 { font-size: clamp(66px, 10.19vw, 85px); }
-    em { font-size: clamp(51px, 7.434vw, 62px); }
-    p { max-width: 285px; }
+    h1 {
+      font-size: clamp(66px, 10.19vw, 85px);
+    }
+    em {
+      font-size: clamp(51px, 7.434vw, 62px);
+    }
+    p {
+      max-width: 285px;
+    }
   }
   .mini-hero {
-    min-height: 264px; padding-top: 76px;
-    h1 { font-size: 83px; }
+    min-height: 264px;
+    padding-top: 76px;
+    h1 {
+      font-size: 83px;
+    }
   }
-  #story .split, .tasting-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px; }
-  .story-photo { aspect-ratio: 350 / 365; }
-  .preview-photo { aspect-ratio: 350 / 360; }
-  #story-title { font-size: clamp(49px, 8.154vw, 68px); }
-  #dining-title { font-size: clamp(47px, 7.194vw, 60px); }
-  #team-title, #tasting-title, #contact-title { font-size: clamp(62px, 10.31vw, 86px); }
-  .team-intro { grid-template-columns: 1fr; gap: 38px; }
-  .team-index { width: 100%; margin: 0; justify-self: start; }
+  #story .split,
+  .tasting-preview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px;
+  }
+  .story-photo {
+    aspect-ratio: 350 / 365;
+  }
+  .preview-photo {
+    aspect-ratio: 350 / 360;
+  }
+  #story-title {
+    font-size: clamp(49px, 8.154vw, 68px);
+  }
+  #dining-title {
+    font-size: clamp(47px, 7.194vw, 60px);
+  }
+  #team-title,
+  #tasting-title,
+  #contact-title {
+    font-size: clamp(62px, 10.31vw, 86px);
+  }
+  .team-intro {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .team-index {
+    width: 100%;
+    margin: 0;
+    justify-self: start;
+  }
   .lead-profile {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    .portrait { aspect-ratio: 347 / 490; }
+    .portrait {
+      aspect-ratio: 347 / 490;
+    }
   }
-  .team-grid .portrait { aspect-ratio: 230 / 244; }
+  .team-grid .portrait {
+    aspect-ratio: 230 / 244;
+  }
   /* En tableta el mockup da más altura a las fotos sin cambiar la distribución de dos columnas. */
-  #signatures-title { font-size: 4.5rem; }
-  .dish-photo { aspect-ratio: 1.5; }
-  .dish h3 { font-size: 2.4375rem; }
-  .featured {
-    .dish-photo { aspect-ratio: 2.08; }
-    h3 { font-size: 3.375rem; }
+  #signatures-title {
+    font-size: 4.5rem;
   }
-  .contact-grid { grid-template-columns: 1fr; gap: 38px; }
-  .location-grid { grid-template-columns: minmax(0, 0.59fr) minmax(0, 1fr); }
-  .location-map { aspect-ratio: 442 / 330; }
+  .dish-photo {
+    aspect-ratio: 1.5;
+  }
+  .dish h3 {
+    font-size: 2.4375rem;
+  }
+  .featured {
+    .dish-photo {
+      aspect-ratio: 2.08;
+    }
+    h3 {
+      font-size: 3.375rem;
+    }
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .location-grid {
+    grid-template-columns: minmax(0, 0.59fr) minmax(0, 1fr);
+  }
+  .location-map {
+    aspect-ratio: 442 / 330;
+  }
 }
 
-/* Móvil: medidas del marco de 390 px. */
+/* ------------------- MÓVIL----------------------- */
 @media screen and (max-width: 650px) {
-  /* En móvil dejo entre 16 y 24 px a cada lado. El margen aumenta un poco en teléfonos más anchos. */
-  :root { --gutter: clamp(16px, 6.154vw, 24px); --space: 45px; }
-  .header-inner { min-height: 61px; }
-  /* En móvil la foto vertical cubre la portada. Oscurezco la parte inferior para poder leer el texto sobre la imagen. */
+  :root {
+    --gutter: clamp(16px, 6.154vw, 24px);
+    --space: 45px;
+  }
+  .header-inner {
+    min-height: 61px;
+  }
+
   .hero-inner {
     min-height: 100vh;
-    /* Uso la altura visible con las barras del navegador abiertas para que los botones queden dentro de la portada. Dejo 100vh como alternativa para navegadores sin svh. */
+    /* Uso la altura visible con las barras del navegador abiertas para que los botones
+     queden dentro de la portada. Dejo 100vh como alternativa para navegadores sin svh. */
     min-height: 100svh;
     align-items: end;
   }
-  .hero .hero-photo { object-position: center; }
+  .hero .hero-photo {
+    object-position: center;
+  }
   .hero::after {
-    background: linear-gradient(180deg, #101010b8, transparent 23%, #10101008 40%, #101010b8 61%, #101010ee 100%);
+    background: linear-gradient(
+      180deg,
+      #101010b8,
+      transparent 23%,
+      #10101008 40%,
+      #101010b8 61%,
+      #101010ee 100%
+    );
   }
   .hero-copy {
-    width: 100%; padding: 6rem 0 4.75rem;
-    p { max-width: 22rem; }
+    width: 100%;
+    padding: 6rem 0 4.75rem;
+    p {
+      max-width: 22rem;
+    }
   }
-  /* Ajusto el título y la frase en cursiva por separado para que puedan bajar de tamaño en teléfonos estrechos. */
+
   .hero-copy {
-    h1 { font-size: clamp(3.05rem, 15vw, 4.1rem); }
-    em { font-size: clamp(2.5rem, 13vw, 3.8rem); }
+    h1 {
+      font-size: clamp(3.05rem, 15vw, 4.1rem);
+    }
+    em {
+      font-size: clamp(2.5rem, 13vw, 3.8rem);
+    }
   }
   .mini-hero {
-    min-height: 230px; align-items: start; padding: 120px 0 24px;
-    h1 { font-size: 65px; }
+    min-height: 230px;
+    align-items: start;
+    padding: 120px 0 24px;
+    h1 {
+      font-size: 65px;
+    }
   }
-  #story { padding-block: 54px; }
-  section[aria-labelledby="dining-title"] { padding-block: 50px; }
-  #story .split, .tasting-preview { grid-template-columns: 1fr; gap: 28px; }
-  #story-title { font-size: 59px; }
-  #dining-title { font-size: clamp(47px, 14.615vw, 57px); }
-  .story-photo { aspect-ratio: 342 / 260; }
-  .tasting-preview .preview-photo { aspect-ratio: 342 / 252; justify-self: center; }
-  .team-intro { gap: 25px; margin-bottom: 40px; }
+  #story {
+    padding-block: 54px;
+  }
+  section[aria-labelledby="dining-title"] {
+    padding-block: 50px;
+  }
+  #story .split,
+  .tasting-preview {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  #story-title {
+    font-size: 59px;
+  }
+  #dining-title {
+    font-size: clamp(47px, 14.615vw, 57px);
+  }
+  .story-photo {
+    aspect-ratio: 342 / 260;
+  }
+  .tasting-preview .preview-photo {
+    aspect-ratio: 342 / 252;
+    justify-self: center;
+  }
+  .team-intro {
+    gap: 25px;
+    margin-bottom: 40px;
+  }
   .lead-profile {
-    grid-template-columns: 1fr; gap: 40px; padding-bottom: 36px; margin-bottom: 36px;
-    .portrait { aspect-ratio: 342 / 360; }
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-bottom: 36px;
+    margin-bottom: 36px;
+    .portrait {
+      aspect-ratio: 342 / 360;
+    }
   }
   .team-grid {
     gap: 32px;
-    .portrait { aspect-ratio: 342 / 270; }
+    .portrait {
+      aspect-ratio: 342 / 270;
+    }
   }
-  #brigade-title { font-size: 44px; }
-  .brigade img { aspect-ratio: 342 / 225; }
-  section[aria-labelledby="tasting-title"] .section-intro { margin-bottom: 25px; }
-  .tasting-grid { margin-block: 25px; }
-  .menu-note { margin-bottom: 25px; }
-  #tasting-title { font-size: 51px; }
-  #signatures-title { font-size: 46px; margin-top: 25px; }
-  .dish h3 { font-size: 2.25rem; }
-  .featured h3 { font-size: 2.8125rem; }
+  #brigade-title {
+    font-size: 44px;
+  }
+  .brigade img {
+    aspect-ratio: 342 / 225;
+  }
+  section[aria-labelledby="tasting-title"] .section-intro {
+    margin-bottom: 25px;
+  }
+  .tasting-grid {
+    margin-block: 25px;
+  }
+  .menu-note {
+    margin-bottom: 25px;
+  }
+  #tasting-title {
+    font-size: 51px;
+  }
+  #signatures-title {
+    font-size: 46px;
+    margin-top: 25px;
+  }
+  .dish h3 {
+    font-size: 2.25rem;
+  }
+  .featured h3 {
+    font-size: 2.8125rem;
+  }
   .dish-grid {
     margin-top: 25px;
     gap: 38px;
     grid-template-columns: 1fr;
-    /* En móvil cada área tiene su propia fila y mantiene el orden del HTML. */
     grid-template-areas:
       "featured"
       "prawn"
@@ -1708,18 +2200,36 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
       "lamb"
       "dessert";
   }
-  .contact-grid, .location-grid { grid-template-columns: 1fr; }
-  .contact-grid { gap: 38px; }
-  .location-grid { gap: 26px; }
-  .contact-form { padding: 19px; }
-  .location-section { padding-block: 45px; }
-  .location-map { aspect-ratio: 342 / 285; }
-  section[aria-labelledby="gallery-title"] { padding-block: 46px 48px; }
-  .gallery-photo { aspect-ratio: 342 / 230; }
-  .footer-info { gap: 16px; }
+  .contact-grid,
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-grid {
+    gap: 38px;
+  }
+  .location-grid {
+    gap: 26px;
+  }
+  .contact-form {
+    padding: 19px;
+  }
+  .location-section {
+    padding-block: 45px;
+  }
+  .location-map {
+    aspect-ratio: 342 / 285;
+  }
+  section[aria-labelledby="gallery-title"] {
+    padding-block: 46px 48px;
+  }
+  .gallery-photo {
+    aspect-ratio: 342 / 230;
+  }
+  .footer-info {
+    gap: 16px;
+  }
 }
 
-/* Doy al botón principal un cambio de color más visible sobre el hero oscuro. */
 .hero-copy .btn-light {
   &:is(:hover, :focus-visible) {
     background-color: var(--light-gold);
@@ -1728,22 +2238,26 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
   }
 }
 
-/* Solo desplazo las flechas cuando hay cursor y el usuario no ha pedido reducir el movimiento. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tasting-card:hover { transform: translateY(-4px); }
-  .team-index a:hover span { transform: translateX(6px); }
-  .slide-controls .arrow:hover { transform: translateY(-3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .tasting-card:hover {
+    transform: translateY(-4px);
+  }
+  .team-index a:hover span {
+    transform: translateX(6px);
+  }
+  .slide-controls .arrow:hover {
+    transform: translateY(-3px);
+  }
 }
 
-/* Si el usuario pide reducir el movimiento, quito el desplazamiento suave y las transiciones largas de esta parte del sitio. */
+/* Con movimiento reducido, los enlaces internos saltan al destino y las transiciones son casi instantáneas. */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
-}
-
-/* Contact: titulo encima del formulario de contacto. */
-/* El título y el formulario usan la misma columna de ancho completo. Por dentro, el formulario sigue repartiendo los campos cortos en dos columnas cuando hay sitio. */
-.message-section .contact-grid {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

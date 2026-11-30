@@ -32,7 +32,7 @@
     <main id="main-content">
       <!-- aria-labelledby usa el texto del h1 como nombre de esta sección para los lectores de pantalla. -->
       <section class="hero" aria-labelledby="hero-title">
-        <!-- Picture permite elegir un encuadre vertical en móvil y conservar la foto original en pantallas grandes. -->
+        <!-- picture permite cambiar de encuadre. Si media se cumple, el navegador usa la foto móvil indicada en srcset del source. En pantallas más anchas usa el src del img. -->
         <picture>
           <source media="(max-width: 650px)" srcset="assets/hero-mobile.jpg">
           <img class="hero-photo" src="assets/hero.jpg" alt="A hand pours sauce over yellow heirloom tomatoes on a black plate" loading="eager" decoding="async">
