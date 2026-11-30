@@ -250,7 +250,10 @@ main .btn {
    (:hover) o cuando el botón recibe foco visible con el teclado (:focus-visible).
    Así evito repetir la regla. Su especificidad es la de la opción más específica. */
 .btn:is(:hover, :focus-visible) {
-  background-color: var(--black);
+  background-color: var(--light-gold);
+  border-color: var(--light-gold);
+  color: var(--black);
+  box-shadow: 0 4px 18px #78583138;
 }
 .btn-light {
   background: var(--paper);
@@ -262,15 +265,21 @@ main .btn {
   color: var(--paper);
 }
 .btn-light:is(:hover, :focus-visible) {
-  background-color: #dce6df;
+  box-shadow: 0 4px 18px #d6b27b40;
 }
 .btn-outline {
   border-color: var(--paper);
   background: var(--black);
   color: var(--paper);
 }
+/* El botón de reserva mantiene el fondo oscuro y resalta el borde, el texto y la flecha. */
 .btn-outline:is(:hover, :focus-visible) {
   background-color: var(--ink);
+  color: var(--light-gold);
+  box-shadow: 0 0 16px #d6b27b40;
+}
+.btn-outline:is(:hover, :focus-visible) span {
+  background-color: var(--light-gold);
 }
 .site-header {
   background: var(--black);
@@ -553,7 +562,6 @@ main .btn {
       padding-inline: 3rem;
       justify-content: center;
       text-align: center;
-      color: var(--paper);
       border-color: var(--light-gold);
 
       span {
@@ -2265,14 +2273,6 @@ section[aria-labelledby="gallery-title"] .section-intro {
   }
   .footer-info {
     gap: 16px;
-  }
-}
-
-.hero-copy .btn-light {
-  &:is(:hover, :focus-visible) {
-    background-color: var(--light-gold);
-    border-color: var(--light-gold);
-    box-shadow: 0 4px 18px #d6b27b40;
   }
 }
 
