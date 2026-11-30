@@ -169,7 +169,8 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   text-decoration: none;
   font: 600 .8125rem/1.2 var(--body);
   cursor: pointer;
-  transition: background .18s, color .18s;
+  /* Declaro la transición en el botón para suavizar tanto la entrada como la salida del hover. */
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 .btn span {
   display: grid;
@@ -183,7 +184,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 /* Separacion entre los botones y el contenido de cada seccion. */
 main .btn { margin-block: .75rem .375rem; }
-.btn:hover { background: var(--black); }
+.btn:is(:hover, :focus-visible) { background-color: var(--black); }
 .btn-light {
   background: var(--paper);
   color: var(--black);
@@ -193,13 +194,13 @@ main .btn { margin-block: .75rem .375rem; }
   background: var(--ink);
   color: var(--paper);
 }
-.btn-light:hover { background: #dce6df; }
+.btn-light:is(:hover, :focus-visible) { background-color: #dce6df; }
 .btn-outline {
   border-color: var(--paper);
   background: var(--black);
   color: var(--paper);
 }
-.btn-outline:hover { background: var(--ink); }
+.btn-outline:is(:hover, :focus-visible) { background-color: var(--ink); }
 .site-header {
   background: var(--black);
   color: var(--paper);
@@ -242,12 +243,16 @@ main .btn { margin-block: .75rem .375rem; }
   font-size: .875rem;
   white-space: nowrap;
 }
-/* El subrayado indica qué enlace señalas y en qué página estás. Los 4 px lo separan de las letras. */
-/* Las comas aplican la regla a los tres selectores. :hover se activa al pasar el ratón y [aria-current="page"] selecciona el enlace marcado como página actual. */
-.primary-nav a:hover, .primary-nav [aria-current="page"], .footer-nav a:hover {
-  text-decoration: underline;
+/* Dejo el subrayado transparente para que pueda aparecer poco a poco al pasar el ratón o navegar con el teclado. */
+.primary-nav li a, .footer-nav a {
+  text-decoration: underline transparent;
   text-underline-offset: 4px;
+  transition: color .25s ease, text-decoration-color .25s ease, background-color .25s ease;
+
+  &:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 }
+/* aria-current marca la página actual y mantiene su subrayado visible. */
+.primary-nav a[aria-current="page"] { text-decoration-color: currentColor; }
 /* Index: cabecera fija */
 .home-header {
   position: fixed;
@@ -400,6 +405,12 @@ main .btn { margin-block: .75rem .375rem; }
       border-bottom: 1px solid var(--light-line);
       font: 400 clamp(2rem, 9vw, 2.75rem)/1.12 var(--heading);
       text-decoration: none;
+
+      /* En el menú móvil destaco toda la fila con un fondo suave. */
+      &:is(:hover, :focus-visible) {
+        color: var(--light-gold);
+        background-color: #d6b27b1c;
+      }
     }
 
     a[aria-current="page"] {
@@ -547,6 +558,15 @@ main .btn { margin-block: .75rem .375rem; }
   text-decoration: none;
   color: var(--paper);
 }
+.explore, .back-top {
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+
+  &:is(:hover, :focus-visible) {
+    background-color: var(--ink);
+    border-color: var(--light-gold);
+    color: var(--light-gold);
+  }
+}
 .explore {
   position: absolute;
   right: 0;
@@ -632,10 +652,17 @@ main .btn { margin-block: .75rem .375rem; }
     border-bottom: 1px solid var(--line);
     font: 400 1.75rem/1.1 var(--heading);
     text-decoration: none;
-  }
+    transition: color .25s ease, border-color .25s ease;
 
-  a:hover, a span {
-    color: var(--gold);
+    &:is(:hover, :focus-visible) {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    span {
+      color: var(--gold);
+      transition: transform .25s ease;
+    }
   }
 }
 
@@ -797,6 +824,19 @@ main .btn { margin-block: .75rem .375rem; }
 }
 .dark .allergen-tags li { border-color: var(--light-line); }
 .dark .allergen-tags img { filter: brightness(0) invert(.93); }
+/* Resalto la etiqueta al pasar el cursor con un fondo suave y un borde dorado. */
+:is(.allergen-grid, .allergen-tags) > li {
+  transition: background-color .22s ease, border-color .22s ease;
+
+  &:hover {
+    background-color: #78583118;
+    border-color: var(--gold);
+  }
+}
+.dark .allergen-tags > li:hover {
+  background-color: #d6b27b26;
+  border-color: var(--light-gold);
+}
 .allergen-labels {
   gap: 6px;
   margin-top: 10px;
@@ -817,26 +857,51 @@ main .btn { margin-block: .75rem .375rem; }
 }
 /* Menu: platos de autor */
 .dish-grid {
+  --dish-column-gap: 1.375rem;
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 42px 22px;
+  /* Repito el área destacada en la primera fila para que el plato ocupe las dos columnas. */
+  grid-template-areas:
+    "featured featured"
+    "prawn turbot"
+    "lamb dessert";
+  gap: 42px var(--dish-column-gap);
   margin-top: 34px;
+
+  /* El primero usa featured. :nth-child coloca los demás según su posición en el HTML. */
+  > .featured { grid-area: featured; }
+  > .dish:nth-child(2) { grid-area: prawn; }
+  > .dish:nth-child(3) { grid-area: turbot; }
+  > .dish:nth-child(4) { grid-area: lamb; }
+  > .dish:nth-child(5) { grid-area: dessert; }
 }
-/* El plato destacado va desde la primera hasta la última línea de la cuadrícula, así ocupa el ancho de dos platos. */
-.featured { grid-column: 1 / -1; }
 .dish-photo {
+  /* En el mockup la foto ocupa un 94 % de la tarjeta y el texto puede usar todo su ancho. */
   width: 94%;
   aspect-ratio: 1.67;
   object-fit: cover;
   border-radius: 8px;
-  margin-bottom: 13px;
+  margin-bottom: 1rem;
 }
-.featured .dish-photo { aspect-ratio: 2.48; }
-.featured h3 { font-size: clamp(2.75rem,4.8vw,4.3rem); }
-.dish p {
-  max-width: 70ch;
-  margin-top: 7px;
-  font-size: .9375rem;
+/* Vega Gold ocupa dos columnas y usa el encuadre panorámico del mockup de escritorio. */
+.featured .dish-photo {
+  /* La foto derecha deja libre el 6 % de su columna. Resto ese mismo hueco para que ambos bordes coincidan. */
+  width: calc(100% - (100% - var(--dish-column-gap)) * .03);
+  aspect-ratio: 2.48;
+}
+.dish {
+  h3 { font-size: 3rem; line-height: 1.06; }
+
+  p {
+    margin-top: .5rem;
+    color: #eff4f1de;
+    font-size: .9375rem;
+    line-height: 1.43;
+  }
+}
+.featured {
+  h3 { font-size: 4.3125rem; }
+  p { max-width: 40rem; }
 }
 
 /* ==================== CONTACT (contact.html) ==================== */
@@ -1001,10 +1066,13 @@ main .btn { margin-block: .75rem .375rem; }
   cursor: pointer;
   font-size: 1.35rem;
   user-select: none;
-}
-.arrow:hover {
-  background: var(--ink);
-  border-color: var(--paper);
+  transition: background-color .22s ease, border-color .22s ease, color .22s ease, transform .22s ease;
+
+  &:hover {
+    background-color: var(--light-gold);
+    border-color: var(--light-gold);
+    color: var(--black);
+  }
 }
 .slide-count {
   min-width: 42px;
@@ -1094,7 +1162,7 @@ main .btn { margin-block: .75rem .375rem; }
   }
   .header-inner { min-height: 64px; }
   .section-copy, .section-intro { gap: 12px; }
-  .split, .lead-profile, .team-grid, .tasting-grid, .dish-grid, .location-grid { grid-template-columns: 1fr; }
+  .split, .lead-profile, .team-grid, .tasting-grid, .location-grid { grid-template-columns: 1fr; }
   .explore { bottom: 16px; }
   .explore span { display: none; }
   /* Team, Menu y Contact: miniportadas */
@@ -1137,7 +1205,9 @@ main .btn { margin-block: .75rem .375rem; }
     gap: 7px;
   }
   .courses .allergen-tags { max-width: 105px; }
-  .featured .dish-photo { aspect-ratio: 1.24; }
+  /* En móvil los encuadres son más altos para seguir las proporciones del mockup. */
+  .dish-photo { aspect-ratio: 1.52; }
+  .featured .dish-photo { width: 94%; aspect-ratio: 1.24; }
   /* Contact: reserva, mapa y galería */
   /* En móvil dejo un campo por fila para que las etiquetas y las cajas tengan anchura suficiente. */
   .fields { grid-template-columns: 1fr; }
@@ -1229,7 +1299,7 @@ section[aria-labelledby="tasting-title"] .section-intro { margin-bottom: 2.375re
 .tasting-grid { gap: 1.375rem; margin-block: 2.375rem; }
 .menu-note { margin-bottom: 2.375rem; }
 #signatures-title { margin-top: 2.375rem; }
-.dish-grid { gap: 2.75rem 1.375rem; margin-top: 2.375rem; }
+.dish-grid { gap: 2.75rem var(--dish-column-gap); margin-top: 2.375rem; }
 
 /* Contact: reserva, mapa y galería */
 .contact-grid { grid-template-columns: minmax(0, 0.71fr) minmax(0, 1fr); gap: 3.25rem; }
@@ -1390,15 +1460,9 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
     margin-top: 2.375rem;
   }
   .dish-grid {
-    gap: 2.75rem 1.375rem;
+    gap: 2.75rem var(--dish-column-gap);
     margin-top: 2.375rem;
   }
-  .dish-photo {
-    aspect-ratio: 609 / 365;
-    margin-bottom: 1rem;
-  }
-  .featured .dish-photo { aspect-ratio: 1240 / 500; }
-  .featured h3 { font-size: 4.3125rem; }
 
   /* Contact: reserva */
   .contact-grid {
@@ -1545,6 +1609,14 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
     .portrait { aspect-ratio: 347 / 490; }
   }
   .team-grid .portrait { aspect-ratio: 230 / 244; }
+  /* En tableta el mockup da más altura a las fotos sin cambiar la distribución de dos columnas. */
+  #signatures-title { font-size: 4.5rem; }
+  .dish-photo { aspect-ratio: 1.5; }
+  .dish h3 { font-size: 2.4375rem; }
+  .featured {
+    .dish-photo { aspect-ratio: 2.08; }
+    h3 { font-size: 3.375rem; }
+  }
   .contact-grid { grid-template-columns: 1fr; gap: 38px; }
   .location-grid { grid-template-columns: minmax(0, 0.59fr) minmax(0, 1fr); }
   .location-map { aspect-ratio: 442 / 330; }
@@ -1602,7 +1674,20 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
   .menu-note { margin-bottom: 25px; }
   #tasting-title { font-size: 51px; }
   #signatures-title { font-size: 46px; margin-top: 25px; }
-  .dish-grid { margin-top: 25px; gap: 38px; }
+  .dish h3 { font-size: 2.25rem; }
+  .featured h3 { font-size: 2.8125rem; }
+  .dish-grid {
+    margin-top: 25px;
+    gap: 38px;
+    grid-template-columns: 1fr;
+    /* En móvil cada área tiene su propia fila y mantiene el orden del HTML. */
+    grid-template-areas:
+      "featured"
+      "prawn"
+      "turbot"
+      "lamb"
+      "dessert";
+  }
   .contact-grid, .location-grid { grid-template-columns: 1fr; }
   .contact-grid { gap: 38px; }
   .location-grid { gap: 26px; }
@@ -1612,6 +1697,21 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
   section[aria-labelledby="gallery-title"] { padding-block: 46px 48px; }
   .gallery-photo { aspect-ratio: 342 / 230; }
   .footer-info { gap: 16px; }
+}
+
+/* Doy al botón principal un cambio de color más visible sobre el hero oscuro. */
+.hero-copy .btn-light {
+  &:is(:hover, :focus-visible) {
+    background-color: var(--light-gold);
+    border-color: var(--light-gold);
+    box-shadow: 0 4px 18px #d6b27b40;
+  }
+}
+
+/* Solo desplazo las flechas cuando hay cursor y el usuario no ha pedido reducir el movimiento. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .team-index a:hover span { transform: translateX(6px); }
+  .slide-controls .arrow:hover { transform: translateY(-3px); }
 }
 
 /* Si el usuario pide reducir el movimiento, quito el desplazamiento suave y las transiciones largas de esta parte del sitio. */
