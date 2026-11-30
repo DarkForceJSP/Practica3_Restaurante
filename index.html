@@ -28,6 +28,7 @@
         </nav>
       </div>
     </header>
+    <!-- El id recibe el enlace de salto al contenido y permite pasar directamente al main desde el teclado. -->
     <main id="main-content">
       <!-- aria-labelledby usa el texto del h1 como nombre de esta sección para los lectores de pantalla. -->
       <section class="hero" aria-labelledby="hero-title">
@@ -40,6 +41,7 @@
           <div class="hero-copy">
             <h1 id="hero-title">Andalusia,<br><em>course by course.</em></h1>
             <p><span class="highlight">Seasonal tasting menus</span> shaped by <span class="highlight">the coast, the mountains</span> and the people who grow our food.</p>
+            <!-- La flecha es decorativa. Con aria-hidden el lector de pantalla anuncia el texto del enlace sin leer el símbolo. -->
             <a class="btn btn-light" href="menu.html">Explore the menu<span aria-hidden="true">↗</span></a>
           </div>
           <a class="explore" href="#story" aria-label="Explore Triore"><span>Explore Triore</span> ↓</a>
