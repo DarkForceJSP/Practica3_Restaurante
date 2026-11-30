@@ -776,6 +776,22 @@ main .btn { margin-block: .75rem .375rem; }
   background: var(--black);
   border-color: var(--light-line);
 }
+/* Destaco las dos tarjetas al pasar el cursor. */
+.tasting-card {
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+@media (hover: hover) {
+  .tasting-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 22px #272d2c26;
+  }
+
+  .tasting-card.dark:hover {
+    border-color: var(--light-gold);
+  }
+}
+
 .tasting-card h3 {
   font-size: clamp(3rem,4.7vw,4.25rem);
   margin-bottom: 10px;
@@ -1710,6 +1726,7 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
 
 /* Solo desplazo las flechas cuando hay cursor y el usuario no ha pedido reducir el movimiento. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tasting-card:hover { transform: translateY(-4px); }
   .team-index a:hover span { transform: translateX(6px); }
   .slide-controls .arrow:hover { transform: translateY(-3px); }
 }
