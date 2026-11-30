@@ -93,12 +93,14 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 .section-intro { margin-bottom: clamp(24px, 3.6vw, 50px); }
 .section-copy > p, .section-intro > p:not(.eyebrow) { max-width: 59ch; }
+/* La foto y el texto van en dos columnas. Con minmax(0, 1fr) ambas pueden encogerse aunque tengan contenido ancho. */
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 5.3vw, 76px);
   align-items: center;
 }
+/* Oculto el elemento a la vista, pero sigue disponible para lectores de pantalla y puede recibir el foco si es interactivo. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -171,6 +173,8 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   color: var(--black);
   font-size: 1rem;
 }
+/* Separacion entre los botones y el contenido de cada seccion. */
+main .btn { margin-block: .75rem .375rem; }
 .btn:hover { background: var(--black); }
 .btn-light {
   background: var(--paper);
@@ -242,6 +246,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 
 /* Index: la cabecera cambia al salir del hero */
+/* Activo el efecto solo si el navegador admite las animaciones ligadas al scroll. El hero marca el avance y la cabecera se oscurece y se hace más baja justo antes de llegar a Our Story. */
 @supports (animation-timeline: view()) and (timeline-scope: --hero-scroll) {
   body {
     timeline-scope: --hero-scroll;
@@ -354,39 +359,74 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
     position: fixed;
     inset: 0;
     z-index: 2;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     overflow: auto;
-    padding: 76px var(--gutter) 24px;
-    background: var(--black);
+    padding: clamp(88px, 15svh, 134px) var(--gutter) 28px;
+    background: radial-gradient(ellipse at top right, var(--ink), var(--black) 75%);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transform: translateX(100%);
     transition: transform .3s ease, opacity .3s ease;
 
+    /* El menú abierto usa la tipografía de los títulos y deja una fila amplia para cada enlace. */
     ul {
       display: block;
-      margin: 0 0 16px;
+      margin: 0 0 28px;
       border-top: 1px solid var(--light-line);
     }
 
     li a {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      padding: 10px 0;
+      gap: 16px;
+      padding: 12px 10px;
       border-bottom: 1px solid var(--light-line);
+      font: 400 clamp(2rem, 9vw, 2.75rem)/1.12 var(--heading);
       text-decoration: none;
     }
 
     a[aria-current="page"] {
       color: var(--light-gold);
+      background: #d6b27b12;
+      box-shadow: inset 2px 0 var(--light-gold);
     }
 
     .nav-arrow {
-      display: inline;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--light-line);
+      border-radius: 50%;
+      font: 500 .875rem/1 var(--body);
+    }
+
+    /* El margen automático baja el botón cuando sobra espacio. En pantallas bajas el panel se puede desplazar. */
+    > .btn {
+      position: relative;
+      display: flex;
+      flex-shrink: 0;
+      width: 100%;
+      margin-top: auto;
+      padding-inline: 3rem;
+      justify-content: center;
+      text-align: center;
+      color: var(--paper);
+      border-color: var(--light-gold);
+
+      /* Saco la flecha del flujo para que su ancho no desplace el texto. */
+      span {
+        position: absolute;
+        inset-inline-end: .375rem;
+      }
     }
   }
 
+  /* El JavaScript añade menu-open al body. A partir de ahí el CSS muestra el panel y convierte las tres barras del botón en una cruz. */
   body.menu-open {
     overflow: hidden;
 
@@ -415,6 +455,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 
 /* ==================== PORTADAS COMPARTIDAS ==================== */
 
+/* Aíslo las capas para que la foto y el degradado queden detrás del texto sin escapar de la portada. */
 .hero, .mini-hero {
   position: relative;
   isolation: isolate;
@@ -461,6 +502,8 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   position: relative;
 }
 .hero-copy { padding-block: 105px 74px; }
+/* Dejo un poco más de aire entre el texto del hero y el botón. */
+.hero-copy .btn { margin-top: 1.25rem; }
 .hero-copy em {
   font-weight: 400;
   font-size: .885em;
@@ -488,6 +531,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 /* Index: contenido */
 
+/* Al seguir el enlace a Our Story, dejo un hueco arriba para que la cabecera fija no tape el inicio de la sección. */
 #story { scroll-margin-top: var(--story-offset); }
 .story-photo, .preview-photo {
   width: 94%;
@@ -501,6 +545,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   width: 100%;
   margin-block: 2px;
 }
+/* El nombre usa el espacio libre y el precio solo ocupa lo que mide. Así los precios quedan alineados a la derecha. */
 .preview-menus div {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -525,6 +570,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 /* ==================== TEAM (team.html) ==================== */
 
 /* Introducción e índice del equipo */
+/* Divido la introducción en dos columnas para separar el texto del índice de enlaces al equipo. */
 .team-intro {
   display: grid;
   grid-template-columns: minmax(0, 583fr) minmax(0, 617fr);
@@ -580,6 +626,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 
 
 /* Chef y perfiles */
+/* Coloco el retrato del chef al lado de su biografía y doy un poco más de ancho al texto. */
 .lead-profile {
   display: grid;
   grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
@@ -594,6 +641,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   object-position: center 10%;
 }
 .lead-profile h3 { font-size: clamp(2.55rem, 4.3vw, 3.9rem); }
+/* Los otros tres perfiles van en columnas iguales para que sus fotos y nombres se lean como un grupo. */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0, 1fr));
@@ -622,12 +670,13 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 
 /* Guía de alérgenos */
 
-.allergen-guide, .reservation {
+.allergen-guide, .contact-form {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 18px;
   background: var(--paper);
 }
+/* Reparto la leyenda en cinco columnas en pantallas anchas y reduzco el número de columnas cuando hay menos sitio. */
 .allergen-grid {
   display: grid;
   grid-template-columns: repeat(5,minmax(0,1fr));
@@ -650,6 +699,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 .allergen-guide p { font-size: .8125rem; }
 /* Menu: menús degustación */
+/* Pongo los dos menús degustación uno al lado del otro. Las tarjetas se estiran hasta la altura de la más larga. */
 .tasting-grid {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
@@ -682,6 +732,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 .tasting-card > p:not(.menu-meta) { font-size: .875rem; }
 .courses { margin-block: 24px; }
+/* Cada pase tiene tres columnas: un hueco para el número, el nombre que puede saltar de línea y el espacio justo para los iconos. */
 .courses > li {
   display: grid;
   grid-template-columns: 25px minmax(0,1fr) auto;
@@ -737,6 +788,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   gap: 42px 22px;
   margin-top: 34px;
 }
+/* El plato destacado va desde la primera hasta la última línea de la cuadrícula, así ocupa el ancho de dos platos. */
 .featured { grid-column: 1 / -1; }
 .dish-photo {
   width: 94%;
@@ -757,8 +809,9 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 
 /* Información y formulario */
 
-#reservation { scroll-margin-top: 80px; }
+#reservation, #contact-message { scroll-margin-top: 80px; }
 
+/* En reservas, reparto el espacio entre la información y el formulario, con más sitio para los campos. */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
@@ -783,12 +836,13 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   overflow-wrap: anywhere;
 }
 .contact-details a:hover { text-decoration: underline; }
-.reservation { padding: clamp(19px,2.8vw,34px); }
-.reservation h2 {
+.contact-form { padding: clamp(19px,2.8vw,34px); }
+.contact-form h2 {
   font-size: clamp(2.75rem,4vw,3.5rem);
   margin-bottom: 8px;
 }
-/* Contact: campos de reserva */
+/* Contact: campos de los formularios */
+/* Agrupo los campos cortos de dos en dos. Los largos, como el mensaje, cruzan las dos columnas con la clase wide. */
 .fields {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
@@ -822,6 +876,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 .location-section { padding-top: clamp(24px,3vw,50px); }
 /* Contact: ubicación y mapa */
+/* Dejo una columna estrecha para la dirección y otra más ancha para que el mapa se pueda leer. */
 .location-grid {
   display: grid;
   grid-template-columns: minmax(0, .41fr) minmax(0,1fr);
@@ -854,6 +909,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   border: 0;
   isolation: isolate;
 }
+/* La galería pone las fotos en fila y este marco oculta las que quedan fuera. Cada foto ocupa el ancho de una vista completa. */
 .viewport {
   overflow: hidden;
   border-radius: 8px;
@@ -921,6 +977,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   outline: 2px solid var(--light-gold);
   outline-offset: 4px;
 }
+/* El radio marcado indica qué foto toca mostrar. Con ~ selecciono los elementos que vienen después del radio para desplazar la tira y mostrar las flechas de esa foto. */
 #slide1:checked ~ .viewport .slider { transform: translateX(-0%); }
 #slide1:checked ~ .controls1 { display: flex; }
 #slide2:checked ~ .viewport .slider { transform: translateX(-100%); }
@@ -940,6 +997,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   padding-block: clamp(35px,4.4vw,60px) 35px;
   background-color: var(--black);
 }
+/* Uso dos columnas que se reparten el hueco para los datos y una tercera que se ajusta al ancho del botón. */
 .footer-info {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
@@ -969,13 +1027,14 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 .back-top {
   display: flex;
   width: fit-content;
-  margin: 24px auto 0;
+  margin: 32px auto 0;
 }
 
 /* Escritorio Full HD: referencia visual 1920 × 1080. El portátil usa los estilos base. */
 /* ==================== ADAPTACIÓN POR TAMAÑO ==================== */
 @media screen and (min-width: 1920px) {
   :root {
+    /* Al cambiar el tamaño base, las medidas en rem crecen juntas en escritorio. Uso min para que ese aumento tenga un límite. */
     font-size: min(1.111111vw, 22.5px);
     --gutter: 6.25rem;
     --space: 4.75rem;
@@ -998,30 +1057,6 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   .btn span {
     width: 2rem;
     height: 2rem;
-  }
-  /* Index: hero */
-  .hero-inner { align-items: start; }
-  .hero .hero-photo { object-position: right 12%; }
-  .hero::after { background: linear-gradient(90deg, #000 0%, #070707 30%, #10101073 51%, transparent 80%); }
-  .hero-copy { padding: 10.5625rem 0 4.625rem; }
-  .hero h1 {
-    font-size: 7.5625rem;
-    line-height: 1.04;
-  }
-  .hero h1 br { display: none; }
-  .hero-copy em {
-    display: block;
-    margin-top: .4375rem;
-    font-size: 6.6875rem;
-  }
-  .hero-copy p {
-    max-width: 23.5rem;
-    margin-block: .4375rem;
-    line-height: 1.5;
-  }
-  .explore {
-    bottom: 1.25rem;
-    padding: .65rem .875rem;
   }
   /* Team, Menu y Contact: miniportadas */
   .mini-hero {
@@ -1145,8 +1180,8 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   }
   .contact-grid .section-copy { gap: .8125rem; }
   #contact-title { font-size: 5.5rem; }
-  .reservation { padding: 2.0625rem; }
-  .reservation h2 {
+  .contact-form { padding: 2.0625rem; }
+  .contact-form h2 {
     font-size: 3.5rem;
     margin-bottom: 1.125rem;
   }
@@ -1210,17 +1245,6 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   .header-inner { min-height: 64px; }
   .section-copy, .section-intro { gap: 12px; }
   .split, .lead-profile, .team-grid, .tasting-grid, .dish-grid, .location-grid { grid-template-columns: 1fr; }
-  /* Index: hero */
-  .hero-inner { align-items: end; }
-  .hero .hero-photo {
-    height: 320px;
-    object-position: 80% top;
-  }
-  .hero::after { background: linear-gradient(180deg,transparent 22%,#10101075 43%,var(--black) 53%); }
-  .hero-copy { padding-block: 0 76px; }
-  .hero-copy h1 { font-size: clamp(3.05rem,15vw,4.1rem); }
-  .hero-copy em { font-size: 1em; }
-  .hero-copy p { margin-top: 12px; }
   .explore { bottom: 16px; }
   .explore span { display: none; }
   /* Team, Menu y Contact: miniportadas */
@@ -1263,6 +1287,7 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
   .courses .allergen-tags { max-width: 105px; }
   .featured .dish-photo { aspect-ratio: 1.24; }
   /* Contact: reserva, mapa y galería */
+  /* En móvil dejo un campo por fila para que las etiquetas y las cajas tengan anchura suficiente. */
   .fields { grid-template-columns: 1fr; }
   .location-map { aspect-ratio: 1.2; }
   .gallery-photo { aspect-ratio: 1.49; }
@@ -1342,7 +1367,7 @@ section[aria-labelledby="tasting-title"] .section-intro { margin-bottom: 2.375re
 /* Contact: reserva, mapa y galería */
 .contact-grid { grid-template-columns: minmax(0, 494fr) minmax(0, 694fr); gap: 3.25rem; }
 .contact-grid .section-copy { gap: .8125rem; }
-.reservation { padding: 2.0625rem; }
+.contact-form { padding: 2.0625rem; }
 .fields { gap: 1.125rem 1rem; margin-block: 1.125rem; }
 .fields input, .fields select, .fields textarea { min-height: 3.0625rem; }
 .location-section { padding-block: 4.125rem; }
@@ -1359,6 +1384,7 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
   .home-header .brand img { width: 7rem; height: 3.875rem; }
 }
 
+/* En portátil uso clamp para acotar la altura del hero. Con min el mínimo de la portada tampoco supera la altura disponible de la ventana. */
 /* Portátil: composición de escritorio con medidas fluidas. */
 @media screen and (min-width: 1001px) and (max-width: 1919px) {
   .hero-inner { min-height: min(100vh, clamp(625px, 50.694vw, 730px)); }
@@ -1367,6 +1393,40 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
   #story .split, .tasting-preview { gap: clamp(38px, 5.278vw, 76px); }
 }
 
+/* Index: portada de escritorio, proporcionada al marco de Figma. */
+/* Uso 100vh para que la portada llene la ventana en escritorio. Clamp pone un mínimo y un máximo al hueco encima del título, así los botones caben también en ventanas con menos altura. */
+@media screen and (min-width: 1600px) {
+  .hero-inner {
+    width: calc(100% - 2 * clamp(100px, 6.944vw, 141px));
+    min-height: 100vh;
+  }
+  .hero .hero-photo { object-position: right 12%; }
+  .hero::after {
+    background:
+      linear-gradient(180deg, #101010e0, transparent) top / 100% clamp(145px, 10.07vw, 204px) no-repeat,
+      linear-gradient(90deg, #000 0%, #070707 30%, #10101073 51%, transparent 80%);
+  }
+  .hero-copy {
+    padding-top: clamp(108px, 23.15vh, clamp(169px, 11.736vw, 238px));
+    padding-bottom: 4.625rem;
+  }
+  .hero h1 { font-size: clamp(121px, 8.403vw, 170px); }
+  .hero-copy em {
+    font-size: clamp(107px, 7.431vw, 150px);
+    margin-top: clamp(7px, .486vw, 10px);
+  }
+  .hero-copy p {
+    max-width: clamp(376px, 26.111vw, 529px);
+    font-size: clamp(16px, 1.111vw, 22.5px);
+    line-height: 1.5;
+  }
+  .explore {
+    bottom: clamp(20px, 1.389vw, 28px);
+    padding: .65rem .875rem;
+  }
+}
+
+/* En tableta mantengo dos columnas donde la foto y el texto todavía caben bien. Pongo los datos y el formulario de Contact uno debajo del otro. */
 /* Tableta: medidas del marco de 834 px. */
 @media screen and (min-width: 651px) and (max-width: 1000px) {
   :root { --gutter: clamp(32px, 5.7554vw, 48px); }
@@ -1397,15 +1457,20 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
 @media screen and (max-width: 650px) {
   :root { --gutter: clamp(16px, 6.154vw, 24px); --space: 45px; }
   .header-inner { min-height: 61px; }
-  .hero {
-    --hero-photo-height: clamp(220px, calc(100vh - 330px), 320px);
+  /* En móvil la foto vertical cubre la portada. Oscurezco la parte inferior para poder leer el texto sobre la imagen. */
+  .hero-inner {
+    min-height: 100vh;
+    min-height: 100svh;
+    align-items: end;
   }
-  .hero-inner { min-height: min(100vh, 650px); align-items: start; }
-  .hero .hero-photo { height: var(--hero-photo-height); }
-  .hero-copy { flex-shrink: 0; width: calc(100% + var(--gutter)); padding: var(--hero-photo-height) 0 59px; }
-  .hero-copy p { max-width: calc(100% - var(--gutter)); }
-  .hero-copy h1 { font-size: clamp(47px, 16.667vw, 65px); }
-  .hero-copy em { font-size: clamp(44px, 15.641vw, 61px); }
+  .hero .hero-photo { object-position: center; }
+  .hero::after {
+    background: linear-gradient(180deg, #101010b8, transparent 23%, #10101008 40%, #101010b8 61%, #101010ee 100%);
+  }
+  .hero-copy { width: 100%; padding: 6rem 0 4.75rem; }
+  .hero-copy p { max-width: 22rem; }
+  .hero-copy h1 { font-size: clamp(3.05rem, 15vw, 4.1rem); }
+  .hero-copy em { font-size: clamp(2.5rem, 13vw, 3.8rem); }
   .mini-hero { min-height: 230px; align-items: start; padding: 120px 0 24px; }
   .mini-hero h1 { font-size: 65px; }
   #story { padding-block: 54px; }
@@ -1431,7 +1496,7 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
   .contact-grid, .location-grid { grid-template-columns: 1fr; }
   .contact-grid { gap: 38px; }
   .location-grid { gap: 26px; }
-  .reservation { padding: 19px; }
+  .contact-form { padding: 19px; }
   .location-section { padding-block: 45px; }
   .location-map { aspect-ratio: 342 / 285; }
   section[aria-labelledby="gallery-title"] { padding-block: 46px 48px; }
@@ -1442,4 +1507,11 @@ section[aria-labelledby="gallery-title"] .section-intro { gap: .5rem; margin-bot
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* Contact: titulo encima del formulario de contacto. */
+/* El título y el formulario usan la misma columna de ancho completo. Por dentro, el formulario sigue repartiendo los campos cortos en dos columnas cuando hay sitio. */
+.message-section .contact-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
 }

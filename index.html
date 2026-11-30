@@ -13,6 +13,7 @@
     <header class="site-header home-header">
       <div class="container header-inner">
         <a class="brand" href="index.html" aria-label="Triore home"><img src="assets/logo.svg" width="112" height="62" alt="Triore"></a>
+        <!-- aria-controls enlaza el botón con el menú. aria-expanded indica si está abierto y el JavaScript lo actualiza al pulsar. -->
         <button class="menu-toggle" type="button" id="nav-icon" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -28,15 +29,20 @@
       </div>
     </header>
     <main id="main-content">
+      <!-- aria-labelledby usa el texto del h1 como nombre de esta sección para los lectores de pantalla. -->
       <section class="hero" aria-labelledby="hero-title">
-        <img class="hero-photo" src="assets/hero.jpg" alt="A hand pours sauce over yellow heirloom tomatoes on a black plate" loading="eager" decoding="async">
+        <!-- Picture permite elegir un encuadre vertical en móvil y conservar la foto original en pantallas grandes. -->
+        <picture>
+          <source media="(max-width: 650px)" srcset="assets/hero-mobile.jpg">
+          <img class="hero-photo" src="assets/hero.jpg" alt="A hand pours sauce over yellow heirloom tomatoes on a black plate" loading="eager" decoding="async">
+        </picture>
         <div class="container hero-inner">
           <div class="hero-copy">
             <h1 id="hero-title">Andalusia,<br><em>course by course.</em></h1>
             <p><span class="highlight">Seasonal tasting menus</span> shaped by <span class="highlight">the coast, the mountains</span> and the people who grow our food.</p>
             <a class="btn btn-light" href="menu.html">Explore the menu<span aria-hidden="true">↗</span></a>
           </div>
-          <a class="explore" href="#story"><span>Explore Triore</span> ↓</a>
+          <a class="explore" href="#story" aria-label="Explore Triore"><span>Explore Triore</span> ↓</a>
         </div>
       </section>
       <section class="section grain" id="story" aria-labelledby="story-title">
@@ -46,8 +52,10 @@
             <h2 id="story-title">From market<br>to table.</h2>
             <p>Triore began with <span class="highlight">Sunday lunches in Granada</span>. In 2018, chef Nicolás Rivas and restaurant director Elena Vega opened a dining room to share the <span class="highlight">Andalusian cooking</span> they grew up with.</p>
             <p>Every week, <span class="highlight">growers in the Vega</span> and <span class="highlight">fishers on the Costa Tropical</span> bring us the ingredients that shape our menus.</p>
+            <p>That rhythm carries through to the table. A dish might start with tomatoes at their sweetest, take on a little smoke over the fire and finish with the sharpness of a pickle. The details change with the market, while the flavors stay rooted in <span class="highlight">southern Spain</span>.</p>
             <a class="btn" href="team.html">Meet the team<span aria-hidden="true">↗</span></a>
           </div>
+          <!-- Figure agrupa la foto del comedor con el pie que la describe. -->
           <figure>
             <img class="story-photo" src="assets/dining-room.png" alt="Candlelit dining room with stone arches" loading="lazy" decoding="async">
             <figcaption class="photo-label">The dining room / Granada</figcaption>
@@ -60,6 +68,8 @@
           <div class="section-copy">
             <p class="eyebrow"><span>02</span> The tasting menus</p>
             <h2 id="dining-title">Two ways to dine.</h2>
+            <p>The Season distills the harvest into six courses. The Full Table takes a longer route through the same ingredients, with more time for the dishes that connect the coast and the mountains. Both can be paired with wines chosen for each course.</p>
+            <!-- La lista dl relaciona cada menú (dt) con su precio (dd). -->
             <dl class="preview-menus">
               <div><dt>The Season</dt><dd>€95</dd><dd>Six courses · optional wine pairing</dd></div>
               <div><dt>The Full Table</dt><dd>€135</dd><dd>Nine courses · optional wine pairing</dd></div>
@@ -91,7 +101,7 @@
           </ul>
         </nav>
         <p class="copyright">© Triore Restaurant</p>
-        <a class="back-top" href="#top">↑ &nbsp; Back to top</a>
+        <a class="back-top" href="#top">↑ Back to top</a>
       </div>
     </footer>
   </body>

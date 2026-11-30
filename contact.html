@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Find Triore in Granada, explore the restaurant gallery and try the reservation form.">
+    <meta name="description" content="Find Triore in Granada, explore the restaurant gallery and try the reservation and contact forms.">
     <title>Contact · Triore</title>
     <link rel="stylesheet" href="style.css">
     <script src="js/burguer.js" defer></script>
@@ -32,20 +32,42 @@
         <img class="hero-photo" src="assets/contact-hero.png" alt="A candlelit table for two beside an arched window" loading="eager" decoding="async">
         <div class="container"><h1 id="page-title">Contact</h1></div>
       </section>
+      <section class="section grain message-section" aria-labelledby="message-title">
+        <div class="container contact-grid">
+          <div class="section-copy">
+            <h2 id="message-title">Get in touch</h2>
+            <p>Have a question about Triore, our menus or your visit? Send us a message here. For a question about an upcoming dinner, include the date and any details that will help us understand your request.</p>
+          </div>
+          <!-- Aria-labelledby enlaza con el título del formulario y aria-describedby con la nota de demostración. Las etiquetas usan for para enlazar con el id de cada campo. Required y el tipo email permiten al navegador validar los datos. -->
+          <form class="contact-form" id="contact-message" action="#contact-message" method="get" aria-labelledby="message-title" aria-describedby="message-note">
+            <p>Fields marked * are <span class="highlight">required</span>.</p>
+            <div class="fields">
+              <div class="form-field"><label for="contact-name">Full name *</label><input id="contact-name" type="text" placeholder="Enter your name" autocomplete="name" required></div>
+              <div class="form-field"><label for="contact-email">Email address *</label><input id="contact-email" type="email" placeholder="name@example.com" autocomplete="email" required></div>
+              <div class="form-field"><label for="contact-phone">Phone number</label><input id="contact-phone" type="tel" placeholder="Optional" autocomplete="tel"></div>
+              <div class="form-field"><label for="contact-subject">Subject *</label><input id="contact-subject" type="text" required></div>
+              <div class="form-field wide"><label for="contact-text">Message *</label><textarea id="contact-text" rows="5" required></textarea></div>
+            </div>
+            <button class="btn" type="submit">Send message <span aria-hidden="true">&#8599;</span></button>
+            <p class="form-note" id="message-note">Demo form. No message is sent.</p>
+          </form>
+        </div>
+      </section>
       <section class="section grain" aria-labelledby="contact-title">
         <div class="container contact-grid">
           <div class="section-copy">
             <p class="eyebrow"><span>01</span> Dinner reservations</p>
             <h2 id="contact-title">Join us<br>for dinner.</h2>
-            <p>For special occasions, <span class="highlight">groups of seven or more</span>, or <span class="highlight">accessibility requests</span>, reach us directly.</p>
+            <p>For special occasions, <span class="highlight">groups of seven or more</span>, or <span class="highlight">accessibility requests</span>, reach us directly. When planning your visit, let us know about dietary requirements so the team can discuss the tasting menus with you.</p>
+            <!-- Uso dt para cada dato de contacto y dd para su valor, por ejemplo el horario y las horas de apertura. -->
             <dl class="contact-details">
               <dt>Address</dt><dd>12 Calle del Laurel<br>18009 Granada, Spain</dd>
               <dt>Dinner service</dt><dd>Wednesday–Saturday · 19:00–23:00<br>Last seating at 21:00</dd>
               <dt>Reservations</dt><dd><a href="mailto:reservations@triore.example">reservations@triore.example</a><br><a href="tel:+34958000000">+34 958 000 000</a></dd>
             </dl>
           </div>
-          <!-- Static classroom prototype. Fields have no name, so personal details stay out of the URL. -->
-          <form class="reservation" id="reservation" action="#reservation" method="get" aria-labelledby="reservation-title">
+          <!-- El botón valida la reserva y vuelve al formulario. Los campos carecen de name para que los datos personales queden fuera de la URL. -->
+          <form class="contact-form" id="reservation" action="#reservation" method="get" aria-labelledby="reservation-title">
             <h2 id="reservation-title">Reserve a table</h2>
             <p>Fields marked * are <span class="highlight">required</span>.</p>
             <div class="fields">
@@ -66,7 +88,7 @@
           <div class="section-copy">
             <p class="eyebrow"><span>02</span> Location</p>
             <h2 id="location-title">Find us</h2>
-            <p>Triore brings <span class="highlight">seasonal Andalusian dining</span> to the heart of <span class="highlight">Granada</span>.</p>
+            <p>Triore brings <span class="highlight">seasonal Andalusian dining</span> to the heart of <span class="highlight">Granada</span>. Use the address below to plan your journey, and keep the dinner service hours handy when choosing a time.</p>
             <div class="address">
               <strong class="small-title">Triore Restaurant</strong>
               <p>12 Calle del Laurel<br>18009 Granada, Spain</p>
@@ -84,8 +106,9 @@
           <div class="section-intro">
             <p class="eyebrow"><span>03</span> Photo gallery</p>
             <h2 id="gallery-title">Inside Triore</h2>
-            <p>A look at the <span class="highlight">dining room</span> and the <span class="highlight">people behind each service</span>.</p>
+            <p>A look at the <span class="highlight">dining room</span> and the <span class="highlight">people behind each service</span>. The gallery takes you from the kitchen pass to the cellar and through the dining room as the team gets ready for the evening.</p>
           </div>
+          <!-- Los radios comparten name para que solo haya una foto seleccionada. Cada flecha es un label cuyo for activa el radio de la foto anterior o siguiente. -->
           <div class="carousel" role="group" aria-label="Restaurant photo gallery">
             <input class="sr-only slide-choice" type="radio" name="slide" id="slide1" aria-label="Show The dining room" checked>
             <input class="sr-only slide-choice" type="radio" name="slide" id="slide2" aria-label="Show A table for two">
