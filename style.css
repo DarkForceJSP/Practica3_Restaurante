@@ -184,6 +184,9 @@ h3 { font-size: clamp(2rem, 3.35vw, 3rem); }
 }
 /* Separacion entre los botones y el contenido de cada seccion. */
 main .btn { margin-block: .75rem .375rem; }
+/* :is() agrupa alternativas. Aquí aplico el mismo fondo cuando paso el cursor
+   (:hover) o cuando el botón recibe foco visible con el teclado (:focus-visible).
+   Así evito repetir la regla. Su especificidad es la de la opción más específica. */
 .btn:is(:hover, :focus-visible) { background-color: var(--black); }
 .btn-light {
   background: var(--paper);
@@ -841,6 +844,7 @@ main .btn { margin-block: .75rem .375rem; }
 .dark .allergen-tags li { border-color: var(--light-line); }
 .dark .allergen-tags img { filter: brightness(0) invert(.93); }
 /* Resalto la etiqueta al pasar el cursor con un fondo suave y un borde dorado. */
+/* Agrupo las dos listas de alérgenos para compartir el efecto entre sus li directos. */
 :is(.allergen-grid, .allergen-tags) > li {
   transition: background-color .22s ease, border-color .22s ease;
 
