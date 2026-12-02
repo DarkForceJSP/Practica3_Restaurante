@@ -39,7 +39,7 @@
         </picture>
         <div class="container hero-inner">
           <div class="hero-copy">
-            <h1 id="hero-title">Andalusia,<br><em>course by course.</em></h1>
+            <h1 id="hero-title">Andalusia,<br><em>course <span class="hero-heading-accent">by course.</span></em></h1>
             <p><span class="highlight">Seasonal tasting menus</span> shaped by <span class="highlight">the coast, the mountains</span> and the people who grow our food.</p>
             <!-- La flecha es decorativa. Con aria-hidden el lector de pantalla anuncia el texto del enlace sin leer el símbolo. -->
             <a class="btn btn-light" href="menu.html">Explore the menu<span aria-hidden="true">↗</span></a>
@@ -51,7 +51,7 @@
         <div class="container split">
           <div class="section-copy">
             <p class="eyebrow"><span>01</span> Our story</p>
-            <h2 id="story-title">From market<br>to table.</h2>
+            <h2 id="story-title">From market<br><span class="highlight">to table</span>.</h2>
             <p>Triore began with <span class="highlight">Sunday lunches in Granada</span>. In 2018, chef Nicolás Rivas and restaurant director Elena Vega opened a dining room to share the <span class="highlight">Andalusian cooking</span> they grew up with.</p>
             <p>Every week, <span class="highlight">growers in the Vega</span> and <span class="highlight">fishers on the Costa Tropical</span> bring us the ingredients that shape our menus.</p>
             <p>That rhythm carries through to the table. A dish might start with tomatoes at their sweetest, take on a little smoke over the fire and finish with the sharpness of a pickle. The details change with the market, while the flavors stay rooted in <span class="highlight">southern Spain</span>.</p>
@@ -66,10 +66,13 @@
       </section>
       <section class="section dark grain" aria-labelledby="dining-title">
         <div class="container split tasting-preview">
-          <img class="preview-photo" src="assets/turbot-home.png" alt="Charcoal turbot with baby leeks and sherry butter" loading="lazy" decoding="async">
+          <figure class="tasting-photo">
+            <img class="preview-photo" src="assets/turbot-home.png" alt="Charcoal turbot with baby leeks and sherry butter" loading="lazy" decoding="async">
+            <figcaption class="photo-label">From the tasting menu · Charcoal turbot</figcaption>
+          </figure>
           <div class="section-copy">
             <p class="eyebrow"><span>02</span> The tasting menus</p>
-            <h2 id="dining-title">Two ways to dine.</h2>
+            <h2 id="dining-title">Two ways <span class="heading-accent">to dine.</span></h2>
             <p>The Season distills the harvest into six courses. The Full Table takes a longer route through the same ingredients, with more time for the dishes that connect the coast and the mountains. Both can be paired with wines chosen for each course.</p>
             <!-- La lista dl relaciona cada menú (dt) con su precio (dd). -->
             <dl class="preview-menus">
@@ -77,6 +80,54 @@
               <div><dt>The Full Table</dt><dd>€135</dd><dd>Nine courses · optional wine pairing</dd></div>
             </dl>
             <a class="btn btn-light" href="menu.html">Explore the menus<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="section grain home-team" aria-labelledby="home-team-title">
+        <div class="container split">
+          <div class="section-copy home-team-heading">
+            <p class="eyebrow"><span>03</span> The people</p>
+            <h2 id="home-team-title">A craft<br><em class="highlight">we share.</em></h2>
+          </div>
+          <figure class="home-team-photo">
+            <img src="assets/home-team.png" alt="The Triore kitchen team tasting a dish before dinner" loading="lazy" decoding="async">
+            <figcaption class="photo-label">The kitchen brigade · Triore</figcaption>
+          </figure>
+          <div class="section-copy home-team-copy">
+            <p>At Triore, dinner is a shared effort. Chef Nicolás Rivas and the kitchen team build the menu around what’s in season. Elena Vega and the dining room team shape the pace of the evening around each table.</p>
+            <p>We bring the same care to the first welcome as to the final course. That’s how we share the Andalusian cooking we grew up with.</p>
+            <a class="btn" href="team.html">Meet the team<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="section dark grain faq" aria-labelledby="visit-title">
+        <div class="container split">
+          <div class="section-copy">
+            <p class="eyebrow"><span>04</span> Plan your visit</p>
+            <h2 id="visit-title">Before <span class="heading-accent">you visit</span></h2>
+          </div>
+          <div class="faq-list">
+            <!-- Como en Visual Poetry, summary contiene la pregunta y details guarda la respuesta. Al compartir name, al abrir una pregunta se cierra la anterior. Como ninguna pregunta lleva el atributo open, todas empiezan cerradas. -->
+            <details class="faq-item" name="visit-faq">
+              <summary>How long does dinner take?</summary>
+              <p>Allow around <span class="highlight">two to three hours</span> for the tasting menu.</p>
+            </details>
+            <details class="faq-item" name="visit-faq">
+              <summary>Can you accommodate dietary needs?</summary>
+              <p>Please let us know about <span class="highlight">dietary requirements</span> when you book so the team can discuss the menus with you.</p>
+            </details>
+            <details class="faq-item" name="visit-faq">
+              <summary>Is wine pairing available?</summary>
+              <p>Yes. Both tasting menus can be <span class="highlight">paired with wines</span> selected for each course.</p>
+            </details>
+            <details class="faq-item" name="visit-faq">
+              <summary>Which evenings are you open?</summary>
+              <p>Dinner is served <span class="highlight">Wednesday to Saturday</span>, from 19:00 to 23:00. Last seating is at 21:00.</p>
+            </details>
+            <details class="faq-item" name="visit-faq">
+              <summary>Where is Triore located?</summary>
+              <p>You’ll find us at <span class="highlight">12 Calle del Laurel</span>, 18009 Granada, Spain. See <a href="contact.html#location-title">Contact</a> for the map.</p>
+            </details>
           </div>
         </div>
       </section>

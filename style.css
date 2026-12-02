@@ -33,7 +33,11 @@ button,
 input,
 select,
 textarea {
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  line-height: inherit;
 }
 
 :root {
@@ -44,6 +48,16 @@ textarea {
   --light-gold: #d6b27b;
   --line: #272d2c38;
   --light-line: #eff4f146;
+  --heading-gold: #c6a572;
+  --soft-text: #eff4f1de;
+  --gold-glow: #d6b27b40;
+  --dark-overlay: #101010b8;
+  --photo-radius: 12px;
+  --panel-radius: 8px;
+  --control-size: 44px;
+  --arrow-disc-size: 32px;
+  --small-text: 0.8125rem;
+  --hover-duration: 0.25s;
   --heading: "Instrument Serif", Georgia, serif;
   --body: "Inter", Arial, sans-serif;
   --gutter: clamp(20px, 2.22vw, 42px);
@@ -52,6 +66,7 @@ textarea {
   --compact-logo-width: 82px;
   --compact-logo-height: 45px;
   --story-offset: 80px;
+  --hero-min-height: min(100vh, 45.625rem);
   --texture: url("assets/grain.svg");
 }
 
@@ -68,7 +83,10 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1rem/1.55 var(--body);
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
 }
 ::selection {
   background: var(--light-gold);
@@ -92,6 +110,13 @@ a {
 .dark .highlight,
 .hero .highlight {
   color: var(--light-gold);
+}
+/* Los títulos del mockup usan un dorado más suave que las palabras resaltadas dentro de un párrafo. */
+.dark .heading-accent {
+  color: var(--heading-gold);
+}
+.hero-heading-accent {
+  color: #fff;
 }
 
 h1,
@@ -134,6 +159,7 @@ h3 {
 .section-intro {
   display: grid;
   gap: 16px;
+  /* Evito que los títulos, párrafos y botones se estiren a todo el ancho de la cuadrícula. */
   justify-items: start;
 }
 .section-intro {
@@ -199,9 +225,18 @@ h3 {
 }
 .small-title,
 .photo-label {
-  font: 600 0.68rem/1.5 var(--body);
+  font-family: var(--body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
   text-transform: uppercase;
   letter-spacing: 0.14em;
+}
+.photo-label {
+  color: var(--gold);
+}
+.dark .photo-label {
+  color: var(--light-gold);
 }
 .photo-label,
 .map-caption {
@@ -221,22 +256,26 @@ h3 {
   background: var(--ink);
   color: var(--paper);
   text-decoration: none;
-  font: 600 0.8125rem/1.2 var(--body);
+  font-family: var(--body);
+  font-size: var(--small-text);
+  font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
   @media (prefers-reduced-motion: no-preference) {
     /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
     transition:
-      background-color 0.25s ease,
-      color 0.25s ease,
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
+      background-color var(--hover-duration) ease,
+      color var(--hover-duration) ease,
+      border-color var(--hover-duration) ease,
+      box-shadow var(--hover-duration) ease;
   }
 }
 .btn span {
   display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
+  align-items: center;
+  justify-items: center;
+  width: var(--arrow-disc-size);
+  height: var(--arrow-disc-size);
   border-radius: 50%;
   background: var(--paper);
   color: var(--black);
@@ -244,7 +283,8 @@ h3 {
 }
 /* Separacion entre los botones y el contenido de cada seccion. */
 main .btn {
-  margin-block: 0.75rem 0.375rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.375rem;
 }
 /* :is() agrupa alternativas. Aquí aplico el mismo fondo cuando paso el cursor
    (:hover) o cuando el botón recibe foco visible con el teclado (:focus-visible).
@@ -265,7 +305,7 @@ main .btn {
   color: var(--paper);
 }
 .btn-light:is(:hover, :focus-visible) {
-  box-shadow: 0 4px 18px #d6b27b40;
+  box-shadow: 0 4px 18px var(--gold-glow);
 }
 .btn-outline {
   border-color: var(--paper);
@@ -276,7 +316,7 @@ main .btn {
 .btn-outline:is(:hover, :focus-visible) {
   background-color: var(--ink);
   color: var(--light-gold);
-  box-shadow: 0 0 16px #d6b27b40;
+  box-shadow: 0 0 16px var(--gold-glow);
 }
 .btn-outline:is(:hover, :focus-visible) span {
   background-color: var(--light-gold);
@@ -286,6 +326,11 @@ main .btn {
   color: var(--paper);
   position: relative;
   z-index: 2;
+}
+/* La cabecera conserva su sitio en la página y se queda arriba al bajar. */
+.site-header:not(.home-header) {
+  position: sticky;
+  top: 0;
 }
 .header-inner {
   display: flex;
@@ -331,9 +376,9 @@ main .btn {
   @media (prefers-reduced-motion: no-preference) {
     /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
     transition:
-      color 0.25s ease,
-      text-decoration-color 0.25s ease,
-      background-color 0.25s ease;
+      color var(--hover-duration) ease,
+      text-decoration-color var(--hover-duration) ease,
+      background-color var(--hover-duration) ease;
   }
 
   &:is(:hover, :focus-visible) {
@@ -346,30 +391,15 @@ main .btn {
 }
 /* ------------------- INDEX: CABECERA FIJA ------------------------ */
 .home-header {
+  --hero-nav-height: 100px;
   position: fixed;
   inset: 0 0 auto;
   width: 100%;
   z-index: 3;
 }
 
-/* ------------------- INDEX: LA CABECERA CAMBIA AL SALIR DEL HERO ------------------------ */
-.home-header {
-  --hero-nav-height: 100px;
-}
-
 /* El nav parte de su estilo oscuro y compacto. Solo cambia con el scroll si el usuario permite el movimiento. */
 @media (prefers-reduced-motion: no-preference) {
-  /* La cabecera cambia gradualmente con el scroll solo si el usuario no ha pedido reducir el movimiento. */
-  /* La línea de tiempo se define en el hero, pero la usa la cabecera, que está fuera de esa sección. Con timeline-scope ambas pueden compartirla. */
-  body {
-    timeline-scope: --hero-scroll;
-  }
-
-  .hero {
-    /* Esta línea de tiempo avanza según la posición del hero al hacer scroll vertical. */
-    view-timeline: --hero-scroll block;
-  }
-
   .home-header {
     animation: fondo-nav auto linear both;
   }
@@ -378,19 +408,15 @@ main .btn {
     animation: altura-nav auto linear both;
   }
 
-  /* Para conseguir este efecto había que averiguar cómo usar el scroll como reloj de una animación CSS.
-     El hero define --hero-scroll con view-timeline. Como la cabecera fija está fuera del hero,
-     timeline-scope permite compartir esa línea de tiempo y animation-timeline la conecta con ambas animaciones.
-     fondo-nav cambia de transparente a negro y altura-nav reduce la altura. animation-range toma como
-     referencia la salida del hero (exit) y resta --story-offset para que el cambio termine cuando
-     Our Story llega debajo de la cabecera. Restar otros 64 px al inicio hace que el cambio sea gradual.
-     El efecto se invierte al volver arriba porque el avance depende de la posición del scroll. */
+  /* Como en Boost, uso view() y separo el inicio y el final.
+     Sumo 100vh porque view() cuenta desde que la cabecera entra por abajo.
+     A esa distancia le añado el 35 % del hero para empezar a compactarla.
+     Al final resto el hueco de la cabecera para que esté lista al llegar a Our Story. */
   .home-header,
   .home-header .header-inner {
-    /* Las dos animaciones siguen la misma línea de tiempo del hero. */
-    animation-timeline: --hero-scroll;
-    animation-range: exit calc(100% - var(--story-offset) - 64px) exit
-      calc(100% - var(--story-offset));
+    animation-timeline: view();
+    animation-range-start: calc(100vh + var(--hero-min-height) * 0.35);
+    animation-range-end: calc(100vh + var(--hero-min-height) - var(--story-offset));
   }
 }
 
@@ -403,6 +429,10 @@ main .btn {
 @keyframes fondo-nav {
   from {
     background-color: transparent;
+  }
+  /* Cuando el botón del hero se acerca al logo, el fondo ya es casi sólido. Quito el resto de la transparencia poco a poco. */
+  40% {
+    background-color: #101010f0;
   }
   to {
     background-color: var(--black);
@@ -437,8 +467,8 @@ main .btn {
 .menu-toggle {
   display: none;
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: var(--control-size);
+  height: var(--control-size);
   flex-shrink: 0;
   padding: 0;
   border: 1px solid var(--light-line);
@@ -526,7 +556,10 @@ main .btn {
       gap: 16px;
       padding: 12px 10px;
       border-bottom: 1px solid var(--light-line);
-      font: 400 clamp(2rem, 9vw, 2.75rem)/1.12 var(--heading);
+      font-family: var(--heading);
+      font-size: clamp(2rem, 9vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.12;
       text-decoration: none;
 
       /* En el menú móvil destaco toda la fila con un fondo suave. */
@@ -544,12 +577,16 @@ main .btn {
 
     .nav-arrow {
       display: grid;
-      place-items: center;
-      width: 32px;
-      height: 32px;
+      align-items: center;
+      justify-items: center;
+      width: var(--arrow-disc-size);
+      height: var(--arrow-disc-size);
       border: 1px solid var(--light-line);
       border-radius: 50%;
-      font: 500 0.875rem/1 var(--body);
+      font-family: var(--body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1;
     }
 
     /* Dentro de .primary-nav, > .btn apunta al botón que cuelga directamente del menú. Los enlaces que están dentro de la lista siguen su propia regla. */
@@ -566,7 +603,7 @@ main .btn {
 
       span {
         position: absolute;
-        inset-inline-end: 0.375rem;
+        right: 0.375rem;
       }
     }
   }
@@ -681,7 +718,8 @@ main .btn {
   }
   p {
     max-width: 370px;
-    margin-block: 15px 13px;
+    margin-top: 15px;
+    margin-bottom: 13px;
   }
 }
 .explore,
@@ -692,7 +730,10 @@ main .btn {
   padding: 0.6rem 0.95rem;
   border: 1px solid var(--light-line);
   border-radius: 24px;
-  font: 600 0.75rem/1.3 var(--body);
+  font-family: var(--body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
   text-decoration: none;
   color: var(--paper);
 }
@@ -701,9 +742,9 @@ main .btn {
   @media (prefers-reduced-motion: no-preference) {
     /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
     transition:
-      background-color 0.25s ease,
-      border-color 0.25s ease,
-      color 0.25s ease;
+      background-color var(--hover-duration) ease,
+      border-color var(--hover-duration) ease,
+      color var(--hover-duration) ease;
   }
 
   &:is(:hover, :focus-visible) {
@@ -716,7 +757,7 @@ main .btn {
   position: absolute;
   right: 0;
   bottom: 22px;
-  background: #101010b8;
+  background: var(--dark-overlay);
 }
 /* ------------------- INDEX: CONTENIDO ------------------------ */
 
@@ -740,7 +781,8 @@ main .btn {
 /* ------------------- INDEX: TWO WAYS TO DINE ------------------------ */
 .preview-menus {
   width: 100%;
-  margin-block: 2px;
+  margin-top: 2px;
+  margin-bottom: 2px;
 }
 .preview-menus div {
   display: grid;
@@ -753,17 +795,166 @@ main .btn {
   border-bottom: 1px solid var(--light-line);
 }
 .preview-menus dt {
-  color: var(--light-gold);
-  font: 2.15rem/1.1 var(--heading);
+  color: var(--heading-gold);
+  font-family: var(--heading);
+  font-size: 2.15rem;
+  font-weight: 400;
+  line-height: 1.1;
 }
 .preview-menus dd:last-child {
   grid-column: 1 / -1;
-  font-size: 0.8125rem;
+  font-size: var(--small-text);
 }
 .portrait,
 .brigade img {
   width: 94%;
   object-fit: cover;
+}
+
+/* ------------------- INDEX: EQUIPO Y PREGUNTAS FRECUENTES ------------------------ */
+
+/* Uso áreas para poner la foto junto al texto en escritorio y llevar el título encima de la foto en móvil. */
+.home-team .split {
+  grid-template-columns: minmax(0, 0.57fr) minmax(0, 0.43fr);
+  grid-template-areas:
+    "team-photo team-heading"
+    "team-photo team-copy";
+  gap: 1rem 2.75rem;
+  align-items: start;
+}
+.home-team-heading {
+  grid-area: team-heading;
+}
+.home-team-photo {
+  grid-area: team-photo;
+  align-self: center;
+}
+.home-team-photo img {
+  width: 100%;
+  aspect-ratio: 1.62;
+  object-fit: cover;
+}
+.home-team-copy {
+  grid-area: team-copy;
+}
+.home-team-copy p {
+  line-height: 1.5;
+}
+.home-team h2 {
+  font-size: clamp(3.35rem, 6vw, 5rem);
+}
+.tasting-photo {
+  width: 94%;
+}
+.tasting-photo .preview-photo {
+  width: 100%;
+}
+
+.faq .split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 2.5rem;
+}
+#visit-title .heading-accent {
+  display: block;
+}
+.faq-list {
+  border-top: 1px solid var(--light-line);
+
+  .faq-item {
+    border-bottom: 1px solid var(--light-line);
+    padding-block: 0.7rem;
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      list-style: none;
+      cursor: pointer;
+      font-family: var(--heading);
+      font-size: clamp(1.55rem, 2.1vw, 1.875rem);
+      font-weight: 400;
+      line-height: 1.12;
+
+      /* Como en Visual Poetry, pongo el signo en ::after. La cuadrícula lo centra y el relleno inferior corrige su posición visual. */
+      &::after {
+        content: "+";
+        display: grid;
+        align-items: center;
+        justify-items: center;
+        flex: none;
+        width: 1.875rem;
+        height: 1.875rem;
+        padding-bottom: 2px;
+        border: 1px solid #d6b27b66;
+        border-radius: 50%;
+        color: var(--light-gold);
+        font-family: var(--body);
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+      }
+    }
+
+    p {
+      margin-top: 0.5rem;
+      color: var(--soft-text);
+    }
+
+    /* Cuando details está abierto, sustituyo el signo por un menos. */
+    &[open] summary::after {
+      content: "−";
+    }
+
+    /* Igual que en Visual Poetry: dejo que la altura pase de cero a auto y mantengo visible el contenido durante el cierre. */
+    @media (prefers-reduced-motion: no-preference) {
+      interpolate-size: allow-keywords;
+
+      /* Content cambia al instante. La escala suaviza el cambio del indicador sin mover su centro. */
+      summary::after {
+        transition: transform var(--hover-duration) ease;
+      }
+
+      &[open] summary::after {
+        transform: scale(0.9);
+      }
+
+      &::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition:
+          block-size 0.3s ease-in-out,
+          content-visibility 0.3s ease-in-out allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+}
+
+/* Repito el marco redondeado en las fotos de contenido. Las portadas mantienen su recorte. */
+.story-photo,
+.preview-photo,
+.home-team-photo img,
+.portrait,
+.brigade img,
+.dish-photo,
+.gallery-photo {
+  border-radius: var(--photo-radius);
+}
+.profile-photo {
+  margin-bottom: 1rem;
+}
+.team-grid .profile-photo .portrait {
+  margin-bottom: 0;
+}
+.brigade-copy {
+  max-width: 38rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
 }
 
 /* ------------------- TEAM (team.html) ------------------------ */
@@ -804,13 +995,16 @@ main .btn {
     gap: 18px;
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
-    font: 400 1.75rem/1.1 var(--heading);
+    font-family: var(--heading);
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.1;
     text-decoration: none;
     @media (prefers-reduced-motion: no-preference) {
       /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
       transition:
-        color 0.25s ease,
-        border-color 0.25s ease;
+        color var(--hover-duration) ease,
+        border-color var(--hover-duration) ease;
     }
 
     &:is(:hover, :focus-visible) {
@@ -822,7 +1016,7 @@ main .btn {
       color: var(--gold);
       @media (prefers-reduced-motion: no-preference) {
         /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
-        transition: transform 0.25s ease;
+        transition: transform var(--hover-duration) ease;
       }
     }
   }
@@ -873,9 +1067,10 @@ main .btn {
   font-size: 0.9375rem;
 }
 .profile .role {
-  font-size: 0.8125rem;
+  font-size: var(--small-text);
   font-weight: 600;
-  margin-block: 5px 8px;
+  margin-top: 5px;
+  margin-bottom: 8px;
 }
 /* ------------------- TEAM: BRIGADA DE COCINA ------------------------ */
 .brigade {
@@ -883,10 +1078,6 @@ main .btn {
 }
 .brigade img {
   aspect-ratio: 2.18;
-}
-.brigade figcaption {
-  font-size: 0.8125rem;
-  margin-top: 12px;
 }
 
 /* ------------------- MENU (menu.html) ------------------------ */
@@ -896,7 +1087,7 @@ main .btn {
 .allergen-guide,
 .contact-form {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--panel-radius);
   padding: 18px;
   background: var(--paper);
 }
@@ -905,7 +1096,8 @@ main .btn {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  margin-block: 11px;
+  margin-top: 11px;
+  margin-bottom: 11px;
   li {
     display: flex;
     align-items: center;
@@ -923,7 +1115,7 @@ main .btn {
   object-fit: contain;
 }
 .allergen-guide p {
-  font-size: 0.8125rem;
+  font-size: var(--small-text);
 }
 /* ------------------- MENU: MENÚS DEGUSTACIÓN ------------------------ */
 .tasting-grid {
@@ -931,7 +1123,8 @@ main .btn {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 22px;
-  margin-block: 36px;
+  margin-top: 36px;
+  margin-bottom: 36px;
 }
 .tasting-card {
   display: flex;
@@ -943,9 +1136,9 @@ main .btn {
   @media (prefers-reduced-motion: no-preference) {
     /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
     transition:
-      border-color 0.25s ease,
-      box-shadow 0.25s ease,
-      transform 0.25s ease;
+      border-color var(--hover-duration) ease,
+      box-shadow var(--hover-duration) ease,
+      transform var(--hover-duration) ease;
   }
 }
 .tasting-card.dark {
@@ -972,14 +1165,15 @@ main .btn {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 7px;
-  font-size: 0.8125rem;
+  font-size: var(--small-text);
 }
 /* El > limita la regla a los párrafos que cuelgan directamente de la tarjeta. :not(.menu-meta) excluye el párrafo con los datos del menú. */
 .tasting-card > p:not(.menu-meta) {
   font-size: 0.875rem;
 }
 .courses {
-  margin-block: 24px;
+  margin-top: 24px;
+  margin-bottom: 24px;
 }
 /* El signo > significa «hijo directo». Aplico la cuadrícula a cada pase de la lista .courses. Los li de la lista de alérgenos están un nivel más abajo y conservan su propio estilo. */
 .courses > li {
@@ -1018,6 +1212,7 @@ main .btn {
 }
 /* brightness(0) pone el icono en negro e invert(.93) lo vuelve gris claro para que se lea sobre el fondo oscuro. */
 .dark .allergen-tags img {
+  /* Aclaro los iconos de alérgenos para que se lean sobre el fondo oscuro de los platos. */
   filter: brightness(0) invert(0.93);
 }
 /* Resalto la etiqueta al pasar el cursor con un fondo suave y un borde dorado. */
@@ -1055,7 +1250,8 @@ main .btn {
 }
 .menu-note {
   max-width: 62ch;
-  margin-block: 0 20px;
+  margin-top: 0;
+  margin-bottom: 20px;
 }
 /* ------------------- MENU: PLATOS DE AUTOR ------------------------ */
 .dish-grid {
@@ -1091,12 +1287,13 @@ main .btn {
   width: 94%;
   aspect-ratio: 1.67;
   object-fit: cover;
-  border-radius: 8px;
   margin-bottom: 1rem;
 }
 /* Vega Gold ocupa dos columnas y usa el encuadre panorámico del mockup de escritorio. */
 .featured .dish-photo {
-  /* La foto derecha deja libre el 6 % de su columna. Resto ese mismo hueco para que ambos bordes coincidan. */
+  /* Resto el hueco entre columnas al ancho total para quedarme solo con el ancho de las dos columnas.
+     La foto derecha deja libre el 6 % de una columna. Como una columna es la mitad de ese ancho,
+     aplico el 3 % (0.03) a las dos juntas. Así los bordes derechos de las fotos coinciden. */
   width: calc(100% - (100% - var(--dish-column-gap)) * 0.03);
   aspect-ratio: 2.48;
 }
@@ -1108,7 +1305,7 @@ main .btn {
 
   p {
     margin-top: 0.5rem;
-    color: #eff4f1de;
+    color: var(--soft-text);
     font-size: 0.9375rem;
     line-height: 1.43;
   }
@@ -1126,10 +1323,15 @@ main .btn {
 
 /* ------------------- INFORMACIÓN Y FORMULARIO ------------------------ */
 
-/* Al abrir un enlace directo a un formulario, dejo 80 px de espacio arriba para que su inicio quede por debajo de la cabecera. */
+/* Dejo la altura de la cabecera y un poco de aire al saltar a un destino. */
+.site-header:not(.home-header) + main,
+#head-chef,
+#dining-room-team,
+#kitchen-brigade,
+#location-title,
 #reservation,
 #contact-message {
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(var(--compact-nav-height) + 1rem);
 }
 
 /* En reservas, reparto el espacio entre la información y el formulario, con más sitio para los campos. */
@@ -1180,7 +1382,8 @@ main .btn {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-block: 16px 20px;
+  margin-top: 16px;
+  margin-bottom: 20px;
 }
 .fields {
   .wide {
@@ -1188,7 +1391,7 @@ main .btn {
   }
   label {
     display: block;
-    font-size: 0.8125rem;
+    font-size: var(--small-text);
     font-weight: 600;
     margin-bottom: 6px;
   }
@@ -1218,6 +1421,29 @@ main .btn {
   font-size: 0.75rem;
   margin-top: 12px;
 }
+/* La tarjeta de reserva comparte el fondo de la sección. Los campos son un poco más oscuros para distinguirlos. */
+.reservation-section {
+  .contact-details,
+  .contact-form {
+    border-color: var(--light-line);
+  }
+  .contact-form {
+    background: var(--ink);
+  }
+  .fields input,
+  .fields select,
+  .fields textarea {
+    /* color-scheme hace que el selector de fecha y los controles nativos se dibujen para un fondo oscuro. Tuve que investigarlo */
+    color-scheme: dark;
+    color: var(--paper);
+    background: #1010107a;
+    border-color: #eff4f15c;
+  }
+  .fields input::placeholder,
+  .fields textarea::placeholder {
+    color: #eff4f1d1;
+  }
+}
 .location-section {
   padding-top: clamp(24px, 3vw, 50px);
 }
@@ -1234,7 +1460,7 @@ main .btn {
   border-top: 1px solid var(--line);
 }
 .map-caption {
-  font-size: 0.8125rem;
+  font-size: var(--small-text);
   margin-top: 12px;
 }
 
@@ -1247,16 +1473,12 @@ main .btn {
 
 .carousel {
   max-width: 94%;
-  margin-inline: auto;
   position: relative;
   min-width: 0;
-  padding: 0;
-  border: 0;
-  isolation: isolate;
 }
 .viewport {
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--panel-radius);
   background: var(--black);
 }
 .slider {
@@ -1264,7 +1486,7 @@ main .btn {
   width: 100%;
   @media (prefers-reduced-motion: no-preference) {
     /* Si el usuario no ha pedido reducir el movimiento, transition suaviza los cambios. Si lo ha pedido, se aplican de golpe. */
-    transition: transform 0.42s ease;
+    transition: transform 0.6s ease;
   }
 }
 .slide {
@@ -1285,10 +1507,12 @@ main .btn {
   }
   p {
     margin-top: 4px;
-    font-size: 0.8125rem;
+    font-size: var(--small-text);
   }
 }
 .slide-controls {
+  /* Como en CSS Slider, coloco las flechas encima de la tira con z-index. */
+  z-index: 1;
   position: absolute;
   right: 17px;
   bottom: 22px;
@@ -1298,9 +1522,10 @@ main .btn {
 }
 .arrow {
   display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  align-items: center;
+  justify-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
   border: 1px solid var(--light-line);
   border-radius: 50%;
   cursor: pointer;
@@ -1403,7 +1628,7 @@ main .btn {
   padding-block: 9px;
 }
 .footer-nav a {
-  font-size: 0.8125rem;
+  font-size: var(--small-text);
 }
 .copyright {
   font-size: 0.75rem;
@@ -1486,8 +1711,11 @@ main .btn {
   .story-photo {
     aspect-ratio: 1.32;
   }
-  .tasting-preview .preview-photo {
+  .tasting-photo {
+    /* En móvil el texto se lee primero. Pongo la foto en la segunda fila para que quede debajo. */
     grid-row: 2;
+  }
+  .tasting-preview .preview-photo {
     aspect-ratio: 1.32;
   }
   /* ------------------- TEAM: PERFILES Y BRIGADA ------------------------ */
@@ -1599,7 +1827,7 @@ main .btn {
 /* ------------------- INDEX: PORTADA, HISTORIA Y MENÚS ------------------------ */
 /* Elijo el menor valor como altura mínima para que la portada base no reserve más altura que la ventana. Si el contenido necesita más sitio, la caja aún puede crecer. */
 .hero-inner {
-  min-height: min(100vh, 45.625rem);
+  min-height: var(--hero-min-height);
   align-items: start;
 }
 .hero-copy {
@@ -1618,7 +1846,8 @@ main .btn {
   }
   p {
     max-width: 23.5rem;
-    margin-block: 0.4375rem;
+    margin-top: 0.4375rem;
+    margin-bottom: 0.4375rem;
   }
 }
 #story {
@@ -1694,7 +1923,8 @@ section[aria-labelledby="tasting-title"] .section-intro {
 }
 .tasting-grid {
   gap: 1.375rem;
-  margin-block: 2.375rem;
+  margin-top: 2.375rem;
+  margin-bottom: 2.375rem;
 }
 .menu-note {
   margin-bottom: 2.375rem;
@@ -1720,7 +1950,8 @@ section[aria-labelledby="tasting-title"] .section-intro {
 }
 .fields {
   gap: 1.125rem 1rem;
-  margin-block: 1.125rem;
+  margin-top: 1.125rem;
+  margin-bottom: 1.125rem;
 }
 .fields input,
 .fields select,
@@ -1853,7 +2084,8 @@ section[aria-labelledby="gallery-title"] .section-intro {
   }
   .allergen-grid {
     gap: 0.5rem;
-    margin-block: 0.625rem;
+    margin-top: 0.625rem;
+    margin-bottom: 0.625rem;
     li {
       padding: 0.4375rem 0.5625rem;
     }
@@ -1870,7 +2102,8 @@ section[aria-labelledby="gallery-title"] .section-intro {
     font-size: 4.25rem;
   }
   .courses {
-    margin-block: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
   }
   .courses > li {
     grid-template-columns: 1.5625rem minmax(0, 1fr) auto;
@@ -1952,8 +2185,8 @@ section[aria-labelledby="gallery-title"] .section-intro {
 
 /* ------------------- PORTÁTIL ------------------------ */
 @media screen and (min-width: 1001px) and (max-width: 1919px) {
-  .hero-inner {
-    min-height: min(100vh, clamp(625px, 50.694vw, 730px));
+  :root {
+    --hero-min-height: min(100vh, clamp(625px, 50.694vw, 730px));
   }
   .hero-copy {
     padding-top: clamp(138px, 11.736vw, 169px);
@@ -1969,9 +2202,11 @@ section[aria-labelledby="gallery-title"] .section-intro {
 
 /* ------------------- INDEX------------------------ */
 @media screen and (min-width: 1600px) {
+  :root {
+    --hero-min-height: 100vh;
+  }
   .hero-inner {
     width: calc(100% - 2 * clamp(100px, 6.944vw, 141px));
-    min-height: 100vh;
   }
   .hero .hero-photo {
     object-position: right 12%;
@@ -2016,10 +2251,14 @@ section[aria-labelledby="gallery-title"] .section-intro {
 /* ------------------- TABLET------------------------ */
 @media screen and (min-width: 651px) and (max-width: 1000px) {
   :root {
+    --hero-min-height: min(100vh, 625px);
     --gutter: clamp(32px, 5.7554vw, 48px);
   }
-  .hero-inner {
-    min-height: min(100vh, 625px);
+  .home-team-photo img {
+    aspect-ratio: 1.2;
+  }
+  .faq .split {
+    gap: 1.75rem;
   }
   .hero-copy {
     padding-top: 138px;
@@ -2115,6 +2354,8 @@ section[aria-labelledby="gallery-title"] .section-intro {
   :root {
     --gutter: clamp(16px, 6.154vw, 24px);
     --space: 45px;
+    --photo-radius: 10px;
+    --hero-min-height: 100svh;
   }
   .header-inner {
     min-height: 61px;
@@ -2133,10 +2374,10 @@ section[aria-labelledby="gallery-title"] .section-intro {
   .hero::after {
     background: linear-gradient(
       180deg,
-      #101010b8,
+      var(--dark-overlay),
       transparent 23%,
       #10101008 40%,
-      #101010b8 61%,
+      var(--dark-overlay) 61%,
       #101010ee 100%
     );
   }
@@ -2163,6 +2404,28 @@ section[aria-labelledby="gallery-title"] .section-intro {
     h1 {
       font-size: 65px;
     }
+  }
+  /* El orden del HTML ya es el de lectura en móvil: título, foto y texto. */
+  .home-team .split,
+  .faq .split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .home-team .split {
+    grid-template-areas: "team-heading" "team-photo" "team-copy";
+  }
+  .home-team h2 {
+    font-size: 3.375rem;
+  }
+  .home-team-photo img {
+    aspect-ratio: 1.53;
+  }
+  #visit-title .heading-accent {
+    display: inline;
+  }
+  .tasting-photo {
+    /* Centro este elemento dentro de su columna. El resto de elementos sigue alineado según su propia regla. */
+    justify-self: center;
   }
   #story {
     padding-block: 54px;
@@ -2217,7 +2480,8 @@ section[aria-labelledby="gallery-title"] .section-intro {
     margin-bottom: 25px;
   }
   .tasting-grid {
-    margin-block: 25px;
+    margin-top: 25px;
+    margin-bottom: 25px;
   }
   .menu-note {
     margin-bottom: 25px;
