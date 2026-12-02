@@ -39,9 +39,9 @@
             <h2 id="message-title">Get in touch</h2>
             <p>Have a question about Triore, our menus or your visit? Send us a message here. For a question about an upcoming dinner, include the date and any details that will help us understand your request.</p>
           </div>
-          <!-- Aria-labelledby enlaza con el título del formulario y aria-describedby con la nota de demostración. Las etiquetas usan for para enlazar con el id de cada campo. Required y el tipo email permiten al navegador validar los datos. -->
+          <!-- Aria-labelledby enlaza con el título del formulario. Las etiquetas usan for para enlazar con el id de cada campo. Required y el tipo email permiten al navegador validar los datos. -->
           <!-- El formulario es de prueba. Al validar, vuelve a este punto de la página. Los campos no tienen name para que el texto que escribas no se añada a la URL. -->
-          <form class="contact-form" id="contact-message" action="#contact-message" method="get" aria-labelledby="message-title" aria-describedby="message-note">
+          <form class="contact-form" id="contact-message" action="#contact-message" method="get" aria-labelledby="message-title">
             <p>Fields marked * are <span class="highlight">required</span>.</p>
             <!-- La clase wide se usa para los campos que necesitan toda la fila. Los demás se pueden colocar en parejas en pantallas anchas. -->
             <div class="fields">
@@ -52,7 +52,6 @@
               <div class="form-field wide"><label for="contact-text">Message *</label><textarea id="contact-text" rows="5" required></textarea></div>
             </div>
             <button class="btn" type="submit">Send message <span aria-hidden="true">&#8599;</span></button>
-            <p class="form-note" id="message-note">Demo form. No message is sent.</p>
           </form>
         </div>
       </section>
@@ -83,7 +82,7 @@
               <div class="form-field wide"><label for="requests">Dietary requirements or requests</label><textarea id="requests" rows="2" placeholder="Optional"></textarea></div>
             </div>
             <button class="btn btn-light" type="submit">Request reservation <span aria-hidden="true">↗</span></button>
-            <p class="form-note">Demo form. No reservation request is sent.</p>
+            <p class="form-note">Your table is confirmed once you <span class="highlight">receive an email from us</span>.</p>
           </form>
         </div>
       </section>
